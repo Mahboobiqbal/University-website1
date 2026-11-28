@@ -6,7 +6,7 @@ import { InnerPageLayout } from "@/components/layout/inner-page-layout";
 export const metadata = {
   title: "Campuses | University of Swat",
   description:
-    "Find information about the University of Swat Main Campus, Women Campus, and Shangla Campus.",
+    "Find information about the University of Swat Main Campus and Women Campus.",
 };
 
 const campuses = [
@@ -28,15 +28,6 @@ const campuses = [
     image:
       "/uos/campus-detail.jpg",
     href: "https://uswat.edu.pk/women-campus/",
-  },
-  {
-    id: "shangla-campus",
-    name: "Shangla Campus",
-    category: "Campus information",
-    description:
-      "The University of Swat publishes information about its Shangla Campus. Refer to the official campus page for current announcements and details.",
-    image: "/uos/campus-main.jpg",
-    href: "https://uswat.edu.pk/shangla-campus/",
   },
 ];
 

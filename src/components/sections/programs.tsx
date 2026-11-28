@@ -7,6 +7,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { PROGRAMS } from "@/data/home";
 import { useLanguage } from "@/components/providers/language-provider";
+import { t } from "@/lib/i18n";
 
 export const ProgramsSection = () => {
   const { language } = useLanguage();
@@ -18,7 +19,7 @@ export const ProgramsSection = () => {
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
               <Image
                 src={PROGRAMS.image}
-                alt="Students learning at University of Swat"
+                alt={t(language, "Students learning at University of Swat")}
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -32,7 +33,7 @@ export const ProgramsSection = () => {
               animate={{ opacity: 1, y: 0 }}
               className="top-line text-2xl lg:text-3xl font-semibold text-charcoal mb-4"
             >
-              {language === "ur" ? "ہمارے تعلیمی پروگرام" : PROGRAMS.heading}
+              {t(language, PROGRAMS.heading)}
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -40,9 +41,7 @@ export const ProgramsSection = () => {
               transition={{ delay: 0.15 }}
               className="text-lg text-gray-600 font-light leading-relaxed mb-8 max-w-[520px]"
             >
-              {language === "ur"
-                ? "جامعہ سوات کے شعبہ جات میں زیرِ تعلیم BS، MPhil/MS اور PhD پروگرام دریافت کریں۔"
-                : PROGRAMS.subtext}
+              {t(language, PROGRAMS.subtext)}
             </motion.p>
 
             <motion.div
@@ -57,13 +56,7 @@ export const ProgramsSection = () => {
                   href={btn.href}
                   className="group inline-flex items-center justify-between gap-3 px-5 py-3.5 rounded-md border border-brand text-brand text-sm font-medium hover:bg-brand hover:text-white transition-all duration-300"
                 >
-                  {language === "ur"
-                    ? btn.label.includes("Undergraduate")
-                      ? "انڈرگریجویٹ پروگرام"
-                      : btn.label.includes("MS")
-                        ? "MS/MPhil پروگرام"
-                        : "پی ایچ ڈی پروگرام"
-                    : btn.label}
+                  {t(language, btn.label)}
                   <ChevronRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-1" />
                 </Link>
               ))}
@@ -78,7 +71,7 @@ export const ProgramsSection = () => {
                 href={PROGRAMS.viewAll.href}
                 className="inline-flex items-center justify-center px-10 py-3 rounded-md border border-brand text-brand text-sm font-medium hover:bg-brand hover:text-white transition-all duration-300"
               >
-                {language === "ur" ? "تمام پروگرام دیکھیں" : PROGRAMS.viewAll.label}
+                {t(language, PROGRAMS.viewAll.label)}
               </Link>
             </motion.div>
           </div>

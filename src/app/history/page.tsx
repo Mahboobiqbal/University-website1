@@ -11,6 +11,9 @@ import {
   Landmark,
   Quote,
   ScrollText,
+  HeartHandshake,
+  Trophy,
+  Users,
 } from "lucide-react";
 import { InnerPageLayout } from "@/components/layout/inner-page-layout";
 import { VC_MESSAGE } from "@/data/home";
@@ -41,6 +44,41 @@ const objectives = [
 ];
 
 const coreValues = ["Commitment", "Creativity", "Excellence", "Responsibility", "Leadership", "Service"];
+
+const studentActivities = [
+  {
+    icon: Trophy,
+    title: "Sports and recreation",
+    description:
+      "Students can take part in athletic programs, campus sports, and inter-university competitions supported by the Directorate of Sports.",
+    href: "/administration/sports",
+    link: "Explore sports",
+  },
+  {
+    icon: Users,
+    title: "Clubs and student leadership",
+    description:
+      "The Youth Development Centre supports student clubs, leadership workshops, volunteering, and personal development.",
+    href: "/administration/ydc",
+    link: "Explore student development",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Community engagement",
+    description:
+      "Student initiatives connect learning with service, including literacy and community-focused activities with local partners.",
+    href: "/news/university-of-swat-joins-hands-with-nchd-for-each-one-teach-one",
+    link: "Read about a student initiative",
+  },
+  {
+    icon: CalendarDays,
+    title: "Events and campus life",
+    description:
+      "Seminars, workshops, awareness sessions, and university events create opportunities to learn and connect beyond the classroom.",
+    href: "/events",
+    link: "See university events",
+  },
+];
 
 const initials = (name: string) =>
   name
@@ -144,11 +182,10 @@ export default function HistoryPage() {
                 </p>
                 <p>
                   The first academic session, 2010–11, began with seven disciplines and around 272 students. Through
-                  successive years the university grew to more than 20 teaching departments, dozens of undergraduate,
-                  graduate and doctoral programmes, and two sub-campuses — the Women Campus and Shangla Campus. Phase-I
-                  of the Charbagh campus is now complete, with academic blocks, hostels, a library, a mosque, an
-                  examination section, an administration block, staff residences and the supporting roads and boundary
-                  wall.
+                  successive years the university grew to more than 20 teaching departments and dozens of
+                  undergraduate, graduate and doctoral programmes. Phase-I of the Charbagh campus is now complete,
+                  with academic blocks, hostels, a library, a mosque, an examination section, an administration block,
+                  staff residences, supporting roads and a boundary wall.
                 </p>
               </div>
               <aside className="min-w-0 space-y-5">
@@ -174,7 +211,6 @@ export default function HistoryPage() {
                   <ul className="mt-3 space-y-2 text-sm text-gray-600">
                     <li>Public sector university, chartered by the Government of Khyber Pakhtunkhwa</li>
                     <li>Main campus: Charbagh, Swat</li>
-                    <li>Sub-campuses: Women Campus and Shangla Campus</li>
                     <li>Affiliations: HEC and PEC</li>
                   </ul>
                 </div>
@@ -203,6 +239,39 @@ export default function HistoryPage() {
                   </div>
                   <h3 className="mt-3 font-medium text-charcoal">{milestone.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-gray-600">{milestone.description}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section id="student-experience" className="mb-12 scroll-mt-28">
+            <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-brand">
+              <span className="h-px w-8 bg-brand" aria-hidden="true" />
+              Life at Swat
+            </p>
+            <h2 className="mt-2 text-2xl font-semibold text-charcoal md:text-3xl">
+              Learning beyond the classroom
+            </h2>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-gray-600">
+              University life includes opportunities to build friendships, develop leadership, stay active, and
+              contribute to the wider community alongside academic study.
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {studentActivities.map((activity) => (
+                <article
+                  key={activity.title}
+                  className="border border-[#e7e5df] bg-white p-5 transition-colors hover:border-brand"
+                >
+                  <activity.icon aria-hidden="true" size={21} className="text-brand" />
+                  <h3 className="mt-3 font-medium text-charcoal">{activity.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-gray-600">{activity.description}</p>
+                  <Link
+                    href={activity.href}
+                    className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-brand hover:underline"
+                  >
+                    {activity.link}
+                    <ArrowRight aria-hidden="true" size={14} />
+                  </Link>
                 </article>
               ))}
             </div>

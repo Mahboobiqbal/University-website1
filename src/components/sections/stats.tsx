@@ -1,53 +1,71 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { Counter } from "@/components/ui/counter";
 import { STATS } from "@/data/home";
 import { useLanguage } from "@/components/providers/language-provider";
+import { t } from "@/lib/i18n";
 
 export const StatsSection = () => {
   const { language } = useLanguage();
-  return (
-    <section className="bg-[#f7f8fa] py-12 lg:py-16">
-      <div className="max-w-[1280px] mx-auto px-4 lg:px-6">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-y-10 gap-x-4 items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="col-span-2 md:col-span-1"
-          >
-            <h2 className="text-xl lg:text-2xl font-semibold text-charcoal leading-tight">
-              {language === "ur" ? "اعداد و شمار" : STATS.heading}
-            </h2>
-          </motion.div>
+  const prefersReducedMotion = useReducedMotion();
+  const containerVariants: Variants = {
+    hidden: {},
+    visible: {
+      transition: {
+        delayChildren: prefersReducedMotion ? 0 : 0.08,
+        staggerChildren: prefersReducedMotion ? 0 : 0.16,
+      },
+    },
+  };
+  const itemVariants: Variants = {
+    hidden: { opacity: 0, y: prefersReducedMotion ? 0 : 64 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: prefersReducedMotion ? 0 : 0.7,
+        ease: "easeOut",
+      },
+    },
+  };
 
-          {STATS.counters.map((stat, i) => (
+  return (
+    <section
+      aria-label={t(language, STATS.subtext)}
+      className="bg-[#f5f4e9] py-12 sm:py-16 lg:py-20"
+    >
+      <div className="max-w-[1280px] mx-auto px-4 lg:px-6">
+        <motion.div
+          className="grid grid-cols-2 gap-y-8 sm:gap-y-12 lg:grid-cols-4 lg:gap-y-0"
+          initial={prefersReducedMotion ? false : "hidden"}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          variants={containerVariants}
+        >
+          {STATS.counters.map((stat, index) => (
             <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 + i * 0.1 }}
-              className="text-center"
+              key={stat.label}
+              variants={itemVariants}
+              className="relative flex min-h-40 flex-col items-center justify-center px-2 py-6 text-center sm:px-5 lg:min-h-56"
             >
               <Counter
                 value={stat.value}
                 suffix={stat.suffix}
-                label={
-                  language === "ur"
-                    ? stat.label === "Teaching Departments"
-                      ? "تعلیمی شعبہ جات"
-                      : stat.label === "Academic Programs"
-                        ? "تعلیمی پروگرام"
-                        : stat.label === "Established"
-                          ? "قائم"
-                          : "زیرِ سوات کیمپس"
-                    : stat.label
-                }
+                label={t(language, stat.label)}
               />
+              {index < STATS.counters.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className={`absolute right-0 top-1/2 h-14 w-px -translate-y-1/2 rotate-[35deg] bg-brand/25 ${
+                    index % 2 === 0 ? "block" : "hidden"
+                  } lg:block`}
+                />
+              )}
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

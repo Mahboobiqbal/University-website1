@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { Header } from "./header";
 import { LanguageProvider } from "@/components/providers/language-provider";
 
@@ -13,6 +13,10 @@ vi.mock("next/navigation", () => ({
   usePathname: () => getPathname(),
   useRouter: () => ({ push }),
 }));
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 function renderHeader() {
   return render(
@@ -47,12 +51,28 @@ describe("Header", () => {
 
   it("shows complaint suggestions while typing", async () => {
     const user = userEvent.setup();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          results: [
+            {
+              title: "Submit a Complaint",
+              href: "/complaints",
+              category: "Student Support",
+              description: "Send a complaint to the relevant University office.",
+            },
+          ],
+        }),
+      })
+    );
     renderHeader();
 
     await user.click(screen.getAllByRole("button", { name: "Open search" })[0]);
     await user.type(screen.getByRole("searchbox", { name: "Search keywords" }), "complaint");
 
-    expect(screen.getByRole("option", { name: /Submit a Complaint/ })).toHaveAttribute(
+    expect(await screen.findByRole("option", { name: /Submit a Complaint/ })).toHaveAttribute(
       "href",
       "/complaints"
     );

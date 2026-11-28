@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { LanguageProvider } from "@/components/providers/language-provider";
 import { Chatbot } from "@/components/chat/chatbot";
+import { ColorSwitcher } from "@/components/ui/color-switcher";
 
 const roboto = Roboto({
   variable: "--font-body",
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="flex-1">{children}</main>
           <Footer />
           <Chatbot />
+          <ColorSwitcher />
         </LanguageProvider>
       </body>
     </html>

@@ -6,6 +6,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useOptionalLanguage } from "@/components/providers/language-provider";
+import { t } from "@/lib/i18n";
 
 export interface BreadcrumbItem {
   label: string;
@@ -25,6 +27,7 @@ export const InnerPageLayout: React.FC<InnerPageLayoutProps> = ({
   contentClassName,
   breadcrumbs,
 }) => {
+  const { language } = useOptionalLanguage();
   const pathname = usePathname() || "/";
   const segments = pathname.split("/").filter(Boolean);
   const parentLabels: Record<string, string> = {
@@ -47,20 +50,20 @@ export const InnerPageLayout: React.FC<InnerPageLayoutProps> = ({
       .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
       .join(" ");
   const lastSegment = segments[segments.length - 1] || "University";
-  const pageLabel =
+    const pageLabel =
     segments[0] === "department" && segments[1]
-      ? `Department of ${formatLabel(segments[1])}`
+      ? `${t(language, "Department")} ${formatLabel(segments[1])}`
       : segments[0] === "programs" && segments[1]
       ? formatLabel(segments[1])
-      : routeLabels[lastSegment] || formatLabel(lastSegment);
+      : t(language, routeLabels[lastSegment] || formatLabel(lastSegment));
   const hasAcademicParent = ["department", "departments", "faculties", "programs"].includes(
     segments[0]
   );
   const parentLabel =
     segments[0] === "programs" && segments.length > 1
-      ? "Programs"
+      ? t(language, "Programs")
       : hasAcademicParent || segments.length > 1
-      ? parentLabels[segments[0]]
+      ? t(language, parentLabels[segments[0]] ?? "")
       : undefined;
   const parentHref =
     segments[0] === "programs" && segments.length > 1
@@ -79,7 +82,7 @@ export const InnerPageLayout: React.FC<InnerPageLayoutProps> = ({
         <nav aria-label="Breadcrumb" className="mb-5">
           <ol className="flex flex-wrap items-center gap-2 text-xs font-medium text-gray-500 sm:text-sm">
             {(breadcrumbs ?? [
-              { label: "Home", href: "/" },
+              { label: t(language, "Home"), href: "/" },
               ...(parentLabel ? [{ label: parentLabel, href: parentHref }] : []),
               { label: pageLabel },
             ]).map((item, index) => (

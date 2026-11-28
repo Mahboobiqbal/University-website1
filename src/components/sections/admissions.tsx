@@ -20,6 +20,8 @@ import {
   ADMISSION_NOTICES,
   slugifyAdmissionProgram,
 } from "@/data/admissions";
+import { useLanguage } from "@/components/providers/language-provider";
+import { t } from "@/lib/i18n";
 
 type AdmissionLevel = "Undergraduate" | "MS/MPhil" | "PhD";
 
@@ -124,6 +126,7 @@ const faqs = [
 ];
 
 export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
+  const { language } = useLanguage();
   const [openAnnouncement, setOpenAnnouncement] = React.useState(0);
   const [level, setLevel] = React.useState("");
   const [department, setDepartment] = React.useState("");
@@ -193,7 +196,7 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
       <section className="relative isolate overflow-hidden bg-[#17231d] py-12 text-white lg:py-16">
         <Image
           src="/class-picture.jpg"
-          alt="University of Swat students"
+          alt={t(language, "University of Swat students")}
           fill
           loading="lazy"
           sizes="100vw"
@@ -204,10 +207,10 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
         <div className="relative mx-auto max-w-[1280px] px-4 lg:px-6">
           <div className="text-center">
             <h2 className="text-3xl font-semibold uppercase tracking-[0.08em] sm:text-4xl">
-              Admissions
+              {t(language, "Admissions")}
             </h2>
             <p className="mt-3 text-sm font-medium sm:text-base">
-              Your Journey Towards Academic Excellence Starts Here!
+              {t(language, "Your Journey Towards Academic Excellence Starts Here!")}
             </p>
           </div>
           <div className="mt-8 grid overflow-hidden border-y border-white/55 md:grid-cols-3">
@@ -221,14 +224,14 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
                   <GraduationCap aria-hidden="true" size={23} />
                 </span>
                 <span className="text-lg font-bold uppercase tracking-wide sm:text-xl">
-                  {category.label}
+                  {t(language, category.label)}
                 </span>
-                <span className="mt-1 text-sm text-white/80">{category.description}</span>
+                <span className="mt-1 text-sm text-white/80">{t(language, category.description)}</span>
               </Link>
             ))}
           </div>
           <p className="mt-5 text-center text-sm font-semibold tracking-wide text-white">
-            Follow the requirements published for your programme and admission intake.
+            {t(language, "Follow the requirements published for your programme and admission intake.")}
           </p>
         </div>
       </section>
@@ -241,7 +244,7 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
           <div className="relative min-h-[420px] overflow-hidden">
             <Image
               src="/class-picture.jpg"
-              alt="University of Swat admission information"
+              alt={t(language, "University of Swat admission information")}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
@@ -249,16 +252,16 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
             <div className="absolute inset-0 bg-[#17231d]/20" />
             <div className="absolute bottom-0 left-0 max-w-md bg-[#233623] p-6 text-white sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">
-                Official University of Swat information
+                {t(language, "Official University of Swat information")}
               </p>
               <h3 className="mt-2 text-2xl font-light sm:text-3xl">
-                Find the program that fits your goals
+                {t(language, "Find the program that fits your goals")}
               </h3>
               <Link
                 href="/admissions/undergraduate"
                 className="mt-5 inline-flex items-center gap-2 border-b border-white/70 pb-1 text-sm font-medium"
               >
-                Explore programs <ArrowRight aria-hidden="true" size={16} />
+                {t(language, "Explore programs")} <ArrowRight aria-hidden="true" size={16} />
               </Link>
             </div>
           </div>
@@ -274,9 +277,9 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
                     className="flex w-full items-center justify-between gap-4 py-5 text-left text-sm font-semibold sm:text-base"
                   >
                     <span>
-                      {item.title}
+                      {t(language, item.title)}
                       <span className="mt-1 block text-xs font-normal text-white/60">
-                        {item.status}
+                        {t(language, item.status)}
                       </span>
                     </span>
                     <ChevronDown
@@ -287,14 +290,14 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
                   </button>
                   {open && (
                     <div className="pb-5 text-sm leading-relaxed text-white/75">
-                      <p>{item.body}</p>
+                      <p>{t(language, item.body)}</p>
                       <a
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="mt-3 inline-flex items-center gap-1 font-medium text-white underline underline-offset-4"
                       >
-                        Read official notice <ArrowUpRight aria-hidden="true" size={14} />
+                        {t(language, "Read official notice")} <ArrowUpRight aria-hidden="true" size={14} />
                       </a>
                     </div>
                   )}
@@ -309,9 +312,9 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
         <div className="mx-auto max-w-[1280px]">
           <div className="mb-8">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
-              How to apply
+              {t(language, "How to apply")}
             </p>
-            <h3 className="text-3xl font-light text-charcoal">Admission process</h3>
+            <h3 className="text-3xl font-light text-charcoal">{t(language, "Admission process")}</h3>
           </div>
           <ol className="grid gap-px border border-gray-200 bg-gray-200 sm:grid-cols-2 lg:grid-cols-5">
             {[
@@ -323,12 +326,12 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
             ].map(([number, title]) => (
               <li key={number} className="min-h-36 bg-white p-5">
                 <span className="text-sm font-semibold text-brand">{number}</span>
-                <h4 className="mt-5 font-medium text-charcoal">{title}</h4>
+                <h4 className="mt-5 font-medium text-charcoal">{t(language, title)}</h4>
               </li>
             ))}
           </ol>
           <p className="mt-5 text-sm leading-relaxed text-gray-600">
-            Selection, tests, and interviews are determined by the current official notice for each programme and level. Do not apply postgraduate test rules to undergraduate admissions.
+            {t(language, "Selection, tests, and interviews are determined by the current official notice for each programme and level. Do not apply postgraduate test rules to undergraduate admissions.")}
           </p>
         </div>
       </section>
@@ -337,46 +340,46 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
         <div className="mx-auto max-w-[1280px]">
           <div className="mb-8 max-w-2xl">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
-              Program finder
+              {t(language, "Program finder")}
             </p>
-            <h3 className="text-3xl font-light text-charcoal">Find your program</h3>
+            <h3 className="text-3xl font-light text-charcoal">{t(language, "Find your program")}</h3>
           </div>
           <div className="grid gap-3 border border-gray-200 bg-[#f7f8fa] p-4 md:grid-cols-[180px_1fr_1fr_auto]">
             <label className="text-xs font-medium text-gray-500">
-              Degree level
+              {t(language, "Degree level")}
               <select
                 value={level}
                 onChange={(event) => setLevel(event.target.value)}
                 className="mt-2 h-12 w-full border border-gray-200 bg-white px-3 text-sm text-charcoal outline-none focus:border-brand"
               >
-                <option value="">All levels</option>
+                <option value="">{t(language, "All levels")}</option>
                 <option value="undergraduate">BS</option>
                 <option value="ms-mphil">MS/MPhil</option>
                 <option value="phd">PhD</option>
               </select>
             </label>
             <label className="text-xs font-medium text-gray-500">
-              Department
+              {t(language, "Department")}
               <select
                 value={department}
                 onChange={(event) => setDepartment(event.target.value)}
                 className="mt-2 h-12 w-full border border-gray-200 bg-white px-3 text-sm text-charcoal outline-none focus:border-brand"
               >
-                <option value="">All departments</option>
+                <option value="">{t(language, "All departments")}</option>
                 {departments.map((name) => (
                   <option key={name} value={name}>{name}</option>
                 ))}
               </select>
             </label>
             <label className="text-xs font-medium text-gray-500">
-              Program name
+              {t(language, "Program name")}
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 onKeyDown={(event) => {
                   if (event.key === "Enter") runProgramSearch();
                 }}
-                placeholder="Search programs"
+                placeholder={t(language, "Search programs")}
                 className="mt-2 h-12 w-full border border-gray-200 bg-white px-3 text-sm text-charcoal outline-none placeholder:text-gray-400 focus:border-brand"
               />
             </label>
@@ -386,12 +389,12 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
                 onClick={runProgramSearch}
                 className="inline-flex h-12 items-center gap-2 bg-brand px-5 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
               >
-                <Search aria-hidden="true" size={16} /> Search
+                <Search aria-hidden="true" size={16} /> {t(language, "Search")}
               </button>
               <button
                 type="button"
                 onClick={clearProgramSearch}
-                aria-label="Clear program filters"
+                aria-label={t(language, "Clear program filters")}
                 className="inline-flex h-12 w-12 items-center justify-center border border-gray-200 text-gray-500 transition-colors hover:border-brand hover:text-brand"
               >
                 <X aria-hidden="true" size={17} />
@@ -407,7 +410,7 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
               <article key={`${program.department}-${program.name}`} className="border border-gray-200 p-5 flex flex-col justify-between">
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-wider text-brand">
-                    {program.level}
+                    {t(language, program.level)}
                   </span>
                   <h4 className="mt-3 min-h-12 text-lg font-medium leading-snug text-charcoal">
                     <Link
@@ -424,13 +427,13 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
                     href={`/programs/${slugifyProgramName(program.name)}`}
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-brand hover:underline"
                   >
-                    About Program &rarr;
+                    {t(language, "About Program")} &rarr;
                   </Link>
                   <Link
                     href={program.href}
                     className="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-brand"
                   >
-                    Admissions <ArrowUpRight aria-hidden="true" size={13} />
+                    {t(language, "Admissions")} <ArrowUpRight aria-hidden="true" size={13} />
                   </Link>
                 </div>
               </article>
@@ -442,22 +445,22 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
       <section className="grid lg:grid-cols-2">
         <div id="undergraduate" className="px-6 py-14 sm:px-10 lg:px-[clamp(3rem,7vw,7rem)]">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
-            Undergraduate
+            {t(language, "Undergraduate")}
           </p>
-          <h3 className="text-3xl font-light text-charcoal">BS Admissions</h3>
-          <p className="mt-5 font-semibold text-[#233623]">Check the current undergraduate admission notice</p>
+          <h3 className="text-3xl font-light text-charcoal">{t(language, "BS Admissions")}</h3>
+          <p className="mt-5 font-semibold text-[#233623]">{t(language, "Check the current undergraduate admission notice")}</p>
           <p className="mt-3 leading-relaxed text-gray-600">
-            BS applicants should review the programme availability, eligibility, selection process, required documents, fees, and deadlines in the official intake notice.
+            {t(language, "BS applicants should review the programme availability, eligibility, selection process, required documents, fees, and deadlines in the official intake notice.")}
           </p>
         </div>
         <div id="postgraduate" className="bg-[#233623] px-6 py-14 text-white sm:px-10 lg:px-[clamp(3rem,7vw,7rem)]">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/65">
-            Postgraduate
+            {t(language, "Postgraduate")}
           </p>
-          <h3 id="phd" className="text-3xl font-light">MS/MPhil & PhD Admissions</h3>
-          <p className="mt-5 font-semibold text-white">Programme-specific test requirements</p>
+          <h3 id="phd" className="text-3xl font-light">{t(language, "MS/MPhil & PhD Admissions")}</h3>
+          <p className="mt-5 font-semibold text-white">{t(language, "Programme-specific test requirements")}</p>
           <p className="mt-3 leading-relaxed text-white/75">
-            MS/MPhil and PhD test requirements, subjects, exemptions, and evaluation stages must be confirmed from the relevant current admission notice.
+            {t(language, "MS/MPhil and PhD test requirements, subjects, exemptions, and evaluation stages must be confirmed from the relevant current admission notice.")}
           </p>
         </div>
       </section>
@@ -466,9 +469,9 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
         <div className="mx-auto grid max-w-[1280px] gap-8 lg:grid-cols-2">
           <div>
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
-              Document checklist
+              {t(language, "Document checklist")}
             </p>
-            <h3 className="text-3xl font-light text-charcoal">Prepare your documents</h3>
+            <h3 className="text-3xl font-light text-charcoal">{t(language, "Prepare your documents")}</h3>
             <div className="mt-6 flex flex-wrap gap-2">
               {(["Undergraduate", "MS/MPhil", "PhD"] as AdmissionLevel[]).map((item) => (
                 <button
@@ -484,7 +487,7 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
                       : "border-gray-200 bg-white text-charcoal"
                   }`}
                 >
-                  {item}
+                  {t(language, item)}
                 </button>
               ))}
             </div>
@@ -497,39 +500,39 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
                     onChange={() => toggleDocument(documentName)}
                     className="h-4 w-4 accent-[#74201e]"
                   />
-                  {documentName}
+                  {t(language, documentName)}
                 </label>
               ))}
             </div>
           </div>
           <div>
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
-              Scholarships
+              {t(language, "Scholarships")}
             </p>
-            <h3 className="text-3xl font-light text-charcoal">Financial assistance</h3>
+            <h3 className="text-3xl font-light text-charcoal">{t(language, "Financial assistance")}</h3>
             <div className="mt-6 grid gap-4">
               {[
                 ["KPEF Merit-cum-Inaffordability Scheme 2025–26", "The University published this scheme in November 2026. Verify the notice for eligibility and application-window status."],
                   ["HEC Need-Based Scholarships", "HEC need-based schemes are announced through separate University notices. Check the latest announcement before applying."],
               ].map(([title, body]) => (
                 <div key={title} className="border-l-2 border-brand bg-white p-5">
-                  <h4 className="font-medium text-charcoal">{title}</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-600">{body}</p>
+                  <h4 className="font-medium text-charcoal">{t(language, title)}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-gray-600">{t(language, body)}</p>
                 </div>
               ))}
             </div>
             <div className="mt-6 grid grid-cols-2 gap-3 text-sm">
               <Link href="/admissions/information/important-dates" className="flex items-center gap-2 border border-gray-200 bg-white p-4 text-charcoal hover:border-brand hover:text-brand">
-                <CalendarDays aria-hidden="true" size={17} /> Admission schedule
+                <CalendarDays aria-hidden="true" size={17} /> {t(language, "Admission schedule")}
               </Link>
               <Link href="/admissions/information/sample-papers" className="flex items-center gap-2 border border-gray-200 bg-white p-4 text-charcoal hover:border-brand hover:text-brand">
-                <FileText aria-hidden="true" size={17} /> Downloads
+                <FileText aria-hidden="true" size={17} /> {t(language, "Downloads")}
               </Link>
               <Link href="/admissions/information/scholarships" className="flex items-center gap-2 border border-gray-200 bg-white p-4 text-charcoal hover:border-brand hover:text-brand">
-                <BadgeCheck aria-hidden="true" size={17} /> Find a program
+                <BadgeCheck aria-hidden="true" size={17} /> {t(language, "Find a program")}
               </Link>
               <Link href="/admissions/information/contact" className="flex items-center gap-2 border border-gray-200 bg-white p-4 text-charcoal hover:border-brand hover:text-brand">
-                <Mail aria-hidden="true" size={17} /> Contact admissions
+                <Mail aria-hidden="true" size={17} /> {t(language, "Contact admissions")}
               </Link>
             </div>
           </div>
@@ -539,9 +542,9 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
       <section className="bg-white px-4 py-14 lg:px-6 lg:py-20">
         <div className="mx-auto max-w-[1280px]">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
-            Frequently asked questions
+            {t(language, "Frequently asked questions")}
           </p>
-          <h3 className="mb-8 text-3xl font-light text-charcoal">Admissions FAQ</h3>
+          <h3 className="mb-8 text-3xl font-light text-charcoal">{t(language, "Admissions FAQ")}</h3>
           <div className="border-t border-gray-200">
             {faqs.map((faq, index) => {
               const open = openFaq === index;
@@ -553,10 +556,10 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
                     aria-expanded={open}
                     className="flex w-full items-center justify-between gap-4 py-5 text-left font-medium text-charcoal"
                   >
-                    {faq.question}
+                    {t(language, faq.question)}
                     <ChevronDown aria-hidden="true" size={18} className={`shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
                   </button>
-                  {open && <p className="pb-5 text-sm leading-relaxed text-gray-600">{faq.answer}</p>}
+                  {open && <p className="pb-5 text-sm leading-relaxed text-gray-600">{t(language, faq.answer)}</p>}
                 </div>
               );
             })}

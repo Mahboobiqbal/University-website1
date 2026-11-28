@@ -27,7 +27,6 @@ Your primary role is to assist students, applicants, parents, researchers, and v
    - Faculty of Medicine & Allied Health Sciences
 4. Campuses:
    - Main Campus: Charbagh, Swat (Houses principal faculties, Central Library, and administration)
-   - Shangla Sub-Campus: Alpuri, Shangla
    - Women Sub-Campus: Saidu Sharif / Kanju
 5. Fees & Financial Aid:
    - Competitive public sector fee structure.
@@ -106,7 +105,7 @@ Admissions at the University of Swat open biannually for **Fall** (major intake)
 
 #### 2. Application Procedure
 1. Visit the online admissions portal at **uswat.edu.pk**.
-2. Select your desired campus (**Main Campus Charbagh**, **Shangla Sub-Campus**, or **Women Sub-Campus**).
+2. Select your desired campus (**Main Campus Charbagh** or **Women Sub-Campus**).
 3. Upload required academic certificates, CNIC/B-Form, and passport-size photographs.
 4. Deposit the application processing fee at designated bank branches using the generated challan.
 5. Check the portal for entry test schedules, merit lists, and interview dates.
@@ -239,7 +238,6 @@ The University of Swat provides an affordable public-sector fee schedule with ex
     q.includes("where") ||
     q.includes("address") ||
     q.includes("charbagh") ||
-    q.includes("shangla") ||
     q.includes("hostel") ||
     q.includes("facility")
   ) {
@@ -251,9 +249,7 @@ The University of Swat operates across the picturesque Swat Valley with dedicate
 1. **Main Campus (Charbagh, Swat)**
    - Houses the central administration, major teaching faculties, state-of-the-art laboratories, and the central library.
    - Location: Main G.T. Road, Charbagh, Swat, Khyber Pakhtunkhwa.
-2. **Shangla Sub-Campus (Alpuri)**
-   - Provides higher education opportunities to students of the Shangla district in computer science, management, and basic sciences.
-3. **Women Sub-Campus**
+2. **Women Sub-Campus**
    - Dedicated environment promoting women's education in core humanities, social sciences, and natural sciences.
 
 **Campus Amenities:**
@@ -397,7 +393,7 @@ The **University of Swat Central Library** is located at the Main Campus, Charba
 - **Admissions**: Application dates, merit criteria, eligibility for BS, MPhil, and PhD programs.
 - **Academic Programs**: Detailed curricula and duration for our 49+ undergraduate and postgraduate degrees.
 - **Departments & Faculty**: Directory of our 22 teaching departments across 6 faculties.
-- **Campus Details**: Information regarding Main Campus (Charbagh), Shangla, and Women Sub-Campuses.
+- **Campus Details**: Information regarding the Main Campus (Charbagh) and Women Campus.
 - **Fees & Financial Aid**: Semester fee schedules, HEC Need-Based Scholarships, and fee challans.
 - **University Contacts**: Direct emails and phone numbers for admissions, exams, and offices.
 

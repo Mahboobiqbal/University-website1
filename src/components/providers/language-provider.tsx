@@ -71,3 +71,8 @@ export function useLanguage() {
   if (!context) throw new Error("useLanguage must be used within LanguageProvider");
   return context;
 }
+
+export function useOptionalLanguage(): LanguageContextValue {
+  const context = React.useContext(LanguageContext);
+  return context ?? { language: "en", setLanguage: () => {} };
+}

@@ -6,29 +6,32 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { NEWS } from "@/data/home";
+import { useLanguage } from "@/components/providers/language-provider";
+import { t, tDate } from "@/lib/i18n";
 
 export const NewsSection = () => {
+  const { language } = useLanguage();
   return (
     <section className="bg-[#f7f7f5] py-16 lg:py-24">
       <div className="mx-auto max-w-[1280px] px-4 lg:px-6">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4 lg:mb-14">
           <div>
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
-              University updates
+              {t(language, "University updates")}
             </p>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               className="text-3xl font-light text-charcoal sm:text-4xl"
             >
-              {NEWS.heading}
+              {t(language, NEWS.heading)}
             </motion.h2>
           </div>
           <Link
             href="/news"
             className="inline-flex items-center gap-2 border-b border-brand pb-2 text-sm font-medium text-brand transition-colors hover:text-brand-hover"
           >
-            View all news <ArrowRight aria-hidden="true" size={16} />
+            {t(language, "View all news")} <ArrowRight aria-hidden="true" size={16} />
           </Link>
         </div>
 
@@ -39,7 +42,7 @@ export const NewsSection = () => {
         >
           <Link
             href={NEWS.featured.href}
-            aria-label={`Read ${NEWS.featured.title}`}
+            aria-label={`${t(language, "Read more")} ${t(language, NEWS.featured.title)}`}
             className="relative min-h-[260px] overflow-hidden lg:min-h-[360px]"
           >
             <Image
@@ -52,26 +55,26 @@ export const NewsSection = () => {
           </Link>
           <div className="flex flex-col justify-center p-6 lg:p-10">
             <span className="mb-3 text-xs font-semibold uppercase tracking-wider text-brand">
-              Featured story
+              {t(language, "Featured story")}
             </span>
             <Link href={NEWS.featured.href} className="group/title">
               <h3 className="mb-4 text-xl font-medium leading-snug text-charcoal transition-colors group-hover/title:text-brand lg:text-2xl">
-                {NEWS.featured.title}
+                {t(language, NEWS.featured.title)}
               </h3>
             </Link>
             <p className="mb-6 line-clamp-3 leading-relaxed text-gray-600">
-              {NEWS.featured.excerpt}
+              {t(language, NEWS.featured.excerpt)}
             </p>
             <div className="flex items-center justify-between gap-4">
               <span className="text-sm text-gray-500">
                 <span className="font-medium text-charcoal">{NEWS.featured.date}</span>{" "}
-                {NEWS.featured.month}
+                {tDate(language, NEWS.featured.month)}
               </span>
               <Link
                 href={NEWS.featured.href}
                 className="inline-flex items-center gap-1 text-sm font-medium text-brand"
               >
-                Read more <ArrowRight aria-hidden="true" size={15} />
+                {t(language, "Read more")} <ArrowRight aria-hidden="true" size={15} />
               </Link>
             </div>
           </div>
@@ -100,10 +103,10 @@ export const NewsSection = () => {
                 </div>
                 <div className="p-5">
                   <span className="text-xs text-gray-500">
-                    {item.date} {item.month}
+                    {item.date} {tDate(language, item.month)}
                   </span>
                   <h3 className="mt-2 line-clamp-3 text-sm font-medium leading-snug text-charcoal transition-colors group-hover:text-brand">
-                    {item.title}
+                    {t(language, item.title)}
                   </h3>
                 </div>
               </Link>

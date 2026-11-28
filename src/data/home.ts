@@ -1,7 +1,7 @@
 export const HERO = {
-  headline: "Rooted in Swat. Ready for the World.",
+  headline: "BUILD YOUR FUTURE",
   subtext:
-    "Founded in 2010, the University of Swat serves the Swat Valley and wider region through teaching, research, and community engagement.",
+    "Founded in 2010, the University of Swat serves the Swat Valley and wider region through teaching, research.",
   learnMore: "Learn More",
   scroll: "SCROLL",
   social: [
@@ -66,66 +66,72 @@ export const STATS = {
   counters: [
     { label: "Teaching Departments", value: "22", suffix: "", note: "University overview" },
     { label: "Academic Programs", value: "49", suffix: "", note: "University overview" },
-    { label: "Established", value: "2010", suffix: "", note: "University of Swat" },
+    { label: "Students", value: "10000", suffix: "", note: "University of Swat" },
     { label: "Sub-campuses", value: "2", suffix: "", note: "In addition to the main campus" },
   ],
 };
 
 export const EVENTS = {
-  heading: "Recent Events",
+  label: "Events and Insights",
+  heading: "Events And Latest News",
   items: [
     {
-      day: "08",
-      endDate: "10",
+      day: "20",
       month: "Nov",
       year: "2026",
-      title: "International Conference: One Planet One Health; Nature, Climate & Humanity",
-      image: "/uos/qec-seminar.jpg",
-      href: "/events/one-planet-one-health",
+      title: "Vice Chancellor to Address International Conference on Humanities 5.0 in Bangladesh",
+      location: "University of Swat / Bangladesh",
+      excerpt:
+        "The Vice Chancellor of the University of Swat will address the inaugural session of the International Conference on Humanities 5.0 in Bangladesh.",
+      image: "/uos/news/news-vc-bangladesh.jpg",
+      href: "https://uswat.edu.pk/2026/11/vice-chancellor-of-the-university-of-swat-to-address-inaugural-session-of-international-conference-on-humanities-5-0-in-bangladesh/",
     },
     {
-      day: "12",
+      day: "20",
       month: "Nov",
       year: "2026",
-      title: "Seminar on Anti Drug Awareness",
-      image: "/uos/seminar.jpg",
-      href: "/events/seminar-anti-drug-awareness",
+      title: "University of Swat Signs MoU with International Islamic University Chittagong",
+      location: "University of Swat, Main Campus",
+      excerpt:
+        "A major international milestone as University of Swat signed an MoU with International Islamic University Chittagong, Bangladesh.",
+      image: "/uos/news/news-mou-iiuc.jpg",
+      href: "https://uswat.edu.pk/2026/11/university-of-swat-achieves-major-international-milestone-signs-mou-with-international-islamic-university-chittagong-bangladesh/",
     },
     {
-      day: "12",
+      day: "19",
       month: "Nov",
       year: "2026",
-      title: "University of Swat Joins Hands with NCHD for \"Each One Teach One\"",
-      image: "/uos/academic-council.jpg",
-      href: "/events/each-one-teach-one",
+      title: "University of Swat and University of Dhaka to Sign MoU for Collaboration",
+      location: "University of Swat, Main Campus",
+      excerpt:
+        "The universities will collaborate on joint academic and research activities through a new memorandum of understanding.",
+      image: "/uos/news/news-mou-dhaka.jpg",
+      href: "https://uswat.edu.pk/2026/11/university-of-swat-and-university-of-dhaka-to-sign-mou-for-joint-academic-and-research-collaboration/",
     },
     {
-      day: "12",
+      day: "19",
       month: "Nov",
       year: "2026",
-      title: "One-Day Seminar on \"Robot Trader: Algorithmic Trading for a Smarter Financial Future\"",
-      image: "/uos/campus-detail.jpg",
-      href: "/events/robot-trader-seminar",
+      title: "Field Excursion - Department of Geology",
+      location: "University of Swat",
+      excerpt:
+        "The Department of Geology organized a field excursion to provide students with practical learning and field exposure.",
+      image: "/uos/news/news-geology-field.jpg",
+      href: "https://uswat.edu.pk/2026/11/field-excursion-department-of-geology/",
     },
     {
-      day: "06",
+      day: "19",
       month: "Nov",
       year: "2026",
-      title: "MoU with Sri Lankan NIIBS on Gandhara Civilization",
-      image: "/uos/convocation.jpg",
-      href: "/events/gandhara-civilization-mou",
-    },
-    {
-      day: "22",
-      month: "Oct",
-      year: "2026",
-      title: "University of Swat Solarization Project Launch",
-      image: "/uos/campus-main.jpg",
-      href: "/events/solarization-project",
+      title: "University of Swat Signs MoU with Helping Hand for Relief and Development (HHRD)",
+      location: "University of Swat, Main Campus",
+      excerpt:
+        "The partnership will create student volunteer, internship, leadership, and community-service opportunities.",
+      image: "/uos/news/news-hhrd.jpg",
+      href: "https://uswat.edu.pk/2026/11/university-of-swat-signs-mou-with-helping-hand-for-relief-and-development-hhrd/",
     },
   ],
-  academicCalendar: { label: "View Academic Calendar", href: "/events" },
-  viewAll: { label: "View All Events", href: "/events" },
+  viewAll: { label: "View All Events", href: "https://uswat.edu.pk/category/latestnews/" },
 };
 
 export const NEWS = {
@@ -136,7 +142,7 @@ export const NEWS = {
     month: "Nov 2026",
     excerpt:
       "The partnership is intended to create student volunteer, internship, leadership, and community-service opportunities.",
-    image: "/uos/academic-council.jpg",
+    image: "/uos/news/news-34rg.jpg",
     href: "/news/university-of-swat-signs-mou-with-helping-hand-for-relief-and-development-hhrd",
     officialHref:
       "https://uswat.edu.pk/2026/11/university-of-swat-signs-mou-with-helping-hand-for-relief-and-development-hhrd/",
@@ -148,7 +154,7 @@ export const NEWS = {
       month: "Nov 2026",
       excerpt:
         "At a student session at the University of Swat, the Higher Education Advisor spoke about persistence, curiosity, resilience, and collaboration.",
-      image: "/uos/convocation.jpg",
+      image: "/uos/news/news-123f.jpg",
       href: "/news/sustained-effort-courage-and-honesty-are-essential-for-a-bright-future-dr-syed-aamer-abdullah",
       officialHref:
         "https://uswat.edu.pk/2026/11/sustained-effort-courage-and-honesty-are-essential-for-a-bright-future-dr-syed-aamer-abdullah/",
@@ -159,7 +165,7 @@ export const NEWS = {
       month: "Nov 2026",
       excerpt:
         "The announced agreement will establish a university-based digital preparation program with accessible online coaching and specialist lectures.",
-      image: "/uos/academic-council.jpg",
+      image: "/uos/news/news-10.jpg",
       href: "/news/university-of-swat-has-signed-a-mou-with-house-of-commons-academy-islamabad-to-establish-and-operate-a-dedicated-university-based-digital-civil-services-preparation-program",
       officialHref:
         "https://uswat.edu.pk/2026/11/university-of-swat-has-signed-a-mou-with-house-of-commons-academy-islamabad-to-establish-and-operate-a-dedicated-university-based-digital-civil-services-preparation-program/",
@@ -170,17 +176,17 @@ export const NEWS = {
       month: "Nov 2026",
       excerpt:
         "The Office of the Provost and District Youth Affairs, Swat, held an awareness seminar for students at the university's Theatre Hall.",
-      image: "/uos/seminar.jpg",
+      image: "/uos/news/news-9.jpg",
       href: "/news/seminar-on-anti-drug-awareness",
       officialHref: "https://uswat.edu.pk/2026/11/seminar-on-anti-drug-awareness/",
     },
     {
-      title: "University of Swat and NCHD launch “Each One Teach One” literacy initiative",
+      title: "University of Swat and NCHD launch �?oEach One Teach One�?? literacy initiative",
       date: "12",
       month: "Nov 2026",
       excerpt:
         "The agreement with the National Commission for Human Development will involve university students in a literacy initiative.",
-      image: "/uos/campus-main.jpg",
+      image: "/uos/news/news-4.jpg",
       href: "/news/university-of-swat-joins-hands-with-nchd-for-each-one-teach-one",
       officialHref:
         "https://uswat.edu.pk/2026/11/university-of-swat-joins-hands-with-nchd-for-each-one-teach-one/",
@@ -190,19 +196,59 @@ export const NEWS = {
 };
 
 export const LIFE = {
-  heading: "Life at University of Swat",
-  subtext:
-    "Our community embodies excellence and fosters the guiding values of leadership, innovation and discovery.",
-  button: { label: "Discover more", href: "/campuses" },
-  sliderImages: [
-    "/uos/campus-main.jpg",
-    "/uos/campus-detail.jpg",
-    "/uos/convocation.jpg",
+  heading: "Life at the University of Swat",
+  videos: [
+    { id: "7710605565160049941", title: "University of Swat Sports Gala tug-of-war" },
+    { id: "7710596711873432853", title: "University of Swat student and campus video 2" },
+    { id: "7710578824810876181", title: "University of Swat student and campus video 3" },
+    { id: "7710502546330225941", title: "University of Swat student and campus video 4" },
   ],
-  stats: [
-    { label: "Students", value: "3000" },
-    { label: "Faculty", value: "300" },
-    { label: "Alumni", value: "5000" },
+  button: {
+    label: "Watch more videos",
+    href: "https://www.tiktok.com/@universityofswat2010",
+  },
+};
+
+export const ALUMNI = {
+  label: "Alumni",
+  heading: "Our Alumni",
+  cta: { label: "Discover More Alumni", href: "/alumni" },
+  stories: [
+    {
+      name: "Muhammad Anas",
+      role: "BS Computer Science Graduate",
+      quote:
+        "The University of Swat gave me the foundation to think critically, build practical skills, and pursue my goals with confidence.",
+      image: "/alumni/alumni-1.jpg",
+    },
+    {
+      name: "Ayesha Rahman",
+      role: "MPhil Education Graduate",
+      quote:
+        "My time at the university shaped my academic journey and inspired me to contribute meaningfully to my community through education.",
+      image: "/alumni/alumni-2.jpg",
+    },
+    {
+      name: "Sanaullah Khan",
+      role: "BS Economics Graduate",
+      quote:
+        "The supportive faculty and learning environment at University of Swat prepared me for professional challenges and lifelong growth.",
+      image: "/alumni/alumni-3.jpg",
+    },
+    {
+      name: "Hira Bibi",
+      role: "BS Botany Graduate",
+      quote:
+        "University of Swat helped me discover my potential and gave me the confidence to take on new academic and professional opportunities.",
+      image: "/alumni/alumni-4.jpg",
+    },
+    {
+      name: "Fazal Karim",
+      role: "MPhil Management Sciences Graduate",
+      quote:
+        "The guidance from faculty and the values I learned at University of Swat continue to shape my career and leadership journey.",
+      image: "/alumni/alumni-5.jpg",
+    },
   ],
 };
 
@@ -252,12 +298,12 @@ export const ABOUT = {
 export const QUICK_ACCESS = {
   heading: "Quick Access",
   tiles: [
-    { label: "Administrative Offices", href: "https://uswat.edu.pk/maincampus/", external: true, image: "/uos/campus-main.jpg" },
-    { label: "Examinations", href: "http://exam.uswat.edu.pk/", external: true, image: "/uos/academic-council.jpg" },
-    { label: "Quality Enhancement Cell", href: "https://uswat.edu.pk/quality-enhancement-cell/", external: true, image: "/uos/qec-seminar.jpg" },
-    { label: "ORIC", href: "https://uswat.edu.pk/oric-2/", external: true, image: "/uos/academic-council.jpg" },
+    { label: "Administrative Offices", href: "https://uswat.edu.pk/maincampus/", external: true, image: "/uos/offices/admin.jpg" },
+    { label: "Examinations", href: "http://exam.uswat.edu.pk/", external: true, image: "/uos/offices/exam.jpg" },
+    { label: "Quality Enhancement Cell", href: "https://uswat.edu.pk/quality-enhancement-cell/", external: true, image: "/uos/offices/qec.jpeg" },
+    { label: "ORIC", href: "https://uswat.edu.pk/oric-2/", external: true, image: "/uos/offices/oric.jpeg" },
     { label: "Main Campus", href: "/campuses", image: "/uos/campus-main.jpg" },
-    { label: "Women Campus", href: "/campuses", image: "/uos/campus-detail.jpg" },
+    { label: "Women Campus", href: "/campuses", image: "/uos/offices/women-campus.jpg" },
   ],
 };
 

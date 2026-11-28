@@ -8,7 +8,6 @@ const studentLife = NAVIGATION.main.find((item) => item.label === "Student Life"
 const campusLinks = [
   { label: "Main Campus", href: "/campuses#main-campus" },
   { label: "Women Campus", href: "/campuses#women-campus" },
-  { label: "Shangla Campus", href: "/campuses#shangla-campus" },
   { label: "Central Library", href: "/library" },
   { label: "Alumni Association", href: "/alumni" },
 ];

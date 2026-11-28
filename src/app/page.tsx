@@ -6,6 +6,7 @@ import { StatsSection } from "@/components/sections/stats";
 import { EventsSection } from "@/components/sections/events";
 import { NewsSection } from "@/components/sections/news";
 import { LifeSection } from "@/components/sections/life";
+import { AlumniSection } from "@/components/sections/alumni";
 import { RankingSection } from "@/components/sections/ranking";
 import { TabsList } from "@/components/sections/tabs-list";
 import { QuickAccessSection } from "@/components/sections/quick-access";
@@ -25,10 +26,11 @@ export default function HomePage() {
       <AdmissionsSection compact />
       <UniversityGuideMapSection />
       <NewsSection />
+      <VCMessageSection />
       <TabsList />
       <QuickAccessSection />
-      <VCMessageSection />
       <LifeSection />
+      <AlumniSection />
       <RankingSection />
     </div>
   );

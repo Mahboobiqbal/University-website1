@@ -4,121 +4,126 @@ import * as React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { EVENTS } from "@/data/home";
+import { useLanguage } from "@/components/providers/language-provider";
+import { t, tDate } from "@/lib/i18n";
 
 export const EventsSection = () => {
+  const { language } = useLanguage();
   const scrollerRef = React.useRef<HTMLDivElement>(null);
-  const [dropdownOpen, setDropdownOpen] = React.useState(false);
+  const [paused, setPaused] = React.useState(false);
 
-  const scrollBy = (dir: number) => {
+  const scrollBy = React.useCallback((dir: number) => {
     const el = scrollerRef.current;
     if (!el) return;
-    el.scrollBy({ left: dir * (el.clientWidth * 0.8), behavior: "smooth" });
-  };
+    const amount = Math.max(el.clientWidth * 0.8, 320);
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (dir > 0 && el.scrollLeft >= maxScroll - 10) {
+      el.scrollTo({ left: 0, behavior: "smooth" });
+      return;
+    }
+    if (dir < 0 && el.scrollLeft <= 10) {
+      el.scrollTo({ left: maxScroll, behavior: "smooth" });
+      return;
+    }
+    el.scrollBy({ left: dir * amount, behavior: "smooth" });
+  }, []);
+
+  React.useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(() => scrollBy(1), 4500);
+    return () => window.clearInterval(id);
+  }, [paused, scrollBy]);
 
   return (
-    <section id="events" className="py-16 lg:py-24 bg-white">
-      <div className="max-w-[1280px] mx-auto px-4 lg:px-6">
-        <div className="flex flex-wrap justify-between items-center gap-4 mb-10 lg:mb-14">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="top-line text-2xl lg:text-3xl font-semibold text-charcoal"
-          >
-            {EVENTS.heading}
-          </motion.h2>
-
-          <div className="flex items-center gap-3">
-            <div className="relative">
-              <button
-                onClick={() => setDropdownOpen((v) => !v)}
-                aria-label="Event options"
-                className="w-11 h-11 rounded-md bg-brand text-white flex items-center justify-center hover:bg-brand-hover transition-colors"
-              >
-                <CalendarDays className="w-5 h-5" />
-              </button>
-              {dropdownOpen && (
-                <div className="absolute right-0 top-full mt-2 w-64 bg-white border border-gray-200 rounded-lg shadow-xl p-2 z-20">
-                  <Link
-                    href={EVENTS.academicCalendar.href}
-                    className="flex items-center gap-2 px-4 py-3 rounded-md bg-brand text-white text-sm font-medium hover:bg-brand-hover transition-colors"
-                  >
-                    {EVENTS.academicCalendar.label}
-                  </Link>
-                  <Link
-                    href={EVENTS.viewAll.href}
-                    className="flex items-center gap-2 px-4 py-3 mt-2 rounded-md border border-brand text-brand text-sm font-medium hover:bg-brand hover:text-white transition-colors"
-                  >
-                    {EVENTS.viewAll.label}
-                  </Link>
-                </div>
-              )}
-            </div>
-            <button
-              onClick={() => scrollBy(-1)}
-              aria-label="Previous events"
-              className="hidden sm:flex w-10 h-10 rounded-full border border-gray-300 text-charcoal items-center justify-center hover:border-brand hover:text-brand transition-colors"
+    <section id="events" className="overflow-hidden bg-white py-16 lg:py-24">
+      <div className="mx-auto max-w-[1440px] px-4 lg:px-6">
+        <div className="mb-10 flex flex-col gap-5 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+              {t(language, EVENTS.label)}
+            </p>
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              className="text-3xl font-light text-charcoal sm:text-4xl lg:text-5xl"
             >
-              <ChevronLeft className="w-5 h-5" />
+              {t(language, EVENTS.heading)}
+            </motion.h2>
+          </div>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => scrollBy(-1)}
+              aria-label={t(language, "Previous events")}
+              className="hidden h-11 w-11 items-center justify-center border border-gray-300 text-charcoal transition-colors hover:border-brand hover:bg-brand hover:text-white sm:inline-flex"
+            >
+              <ChevronLeft size={18} />
             </button>
             <button
+              type="button"
               onClick={() => scrollBy(1)}
-              aria-label="Next events"
-              className="hidden sm:flex w-10 h-10 rounded-full border border-gray-300 text-charcoal items-center justify-center hover:border-brand hover:text-brand transition-colors"
+              aria-label={t(language, "Next events")}
+              className="hidden h-11 w-11 items-center justify-center border border-gray-300 text-charcoal transition-colors hover:border-brand hover:bg-brand hover:text-white sm:inline-flex"
             >
-              <ChevronRight className="w-5 h-5" />
+              <ChevronRight size={18} />
             </button>
           </div>
         </div>
 
         <div
           ref={scrollerRef}
-          className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 [&::-webkit-scrollbar]:hidden"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={() => setPaused(false)}
+          className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [&::-webkit-scrollbar]:hidden"
           style={{ scrollbarWidth: "none" }}
         >
           {EVENTS.items.map((event, i) => (
-            <motion.div
-              key={i}
+            <motion.article
+              key={`${event.href}-${event.title}`}
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.06 }}
-              className="snap-start shrink-0 w-[300px] sm:w-[380px] lg:w-[410px]"
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ delay: i * 0.05 }}
+              className="group w-[300px] shrink-0 snap-start sm:w-[360px] lg:w-[390px]"
             >
-              <Link
-                href={event.href}
-                className="group block h-full rounded-lg overflow-hidden border border-gray-200 bg-white hover:shadow-lg transition-shadow duration-300"
-              >
-                <div className="relative h-44 w-full overflow-hidden">
+              <Link href={event.href} target={event.href.startsWith("http") ? "_blank" : undefined} rel={event.href.startsWith("http") ? "noopener noreferrer" : undefined} className="block h-full border border-gray-200 bg-white transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(35,54,35,0.1)]">
+                <div className="relative h-[320px] overflow-hidden bg-[#233623] sm:h-[360px]">
                   <Image
                     src={event.image}
-                    alt={event.title}
+                    alt={t(language, event.title)}
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="410px"
+                    sizes="(max-width: 640px) 300px, (max-width: 1024px) 360px, 390px"
                   />
+                  <div className="absolute left-0 top-0 bg-brand px-4 py-3 text-white shadow-md">
+                    <div className="text-2xl font-semibold leading-none">{event.day}</div>
+                    <div className="mt-1 text-[11px] font-medium uppercase tracking-[0.14em] text-white/90">
+                      {tDate(language, event.month)}, {event.year}
+                    </div>
+                  </div>
                 </div>
-                <div className="p-5 flex gap-4">
-                  <div className="shrink-0 text-center w-14 pt-0.5">
-                    <span className="block text-3xl font-light text-brand leading-none">
-                      {event.day}
-                    </span>
-                    <span className="block text-xs font-medium text-charcoal mt-1">
-                      {event.month}
-                    </span>
-                    <span className="block text-[11px] text-gray-500 italic">{event.year}</span>
-                  </div>
-                  <div>
-                    <h3 className="text-base font-medium text-charcoal leading-snug group-hover:text-brand transition-colors line-clamp-3">
-                      {event.title}
-                    </h3>
-                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-brand">
-                      Read more <ChevronRight className="w-3 h-3" />
-                    </span>
-                  </div>
+
+                <div className="p-6">
+                  <p className="mb-3 text-xs font-medium uppercase tracking-[0.12em] text-gray-500">
+                    {t(language, event.location)}
+                  </p>
+                  <h3 className="line-clamp-2 min-h-[3.5rem] text-xl font-medium leading-snug text-charcoal transition-colors group-hover:text-brand">
+                    {t(language, event.title)}
+                  </h3>
+                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-gray-600">
+                    {t(language, event.excerpt)}
+                  </p>
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-brand">
+                    {t(language, "Read More")} <ArrowRight aria-hidden="true" size={16} />
+                  </span>
                 </div>
               </Link>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>

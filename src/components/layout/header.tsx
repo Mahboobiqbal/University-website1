@@ -20,12 +20,10 @@ import {
 import { cn } from "@/lib/utils";
 import { NAVIGATION } from "@/data/navigation";
 import { IMAGES } from "@/data/images";
-import { DEPARTMENTS, getAllPrograms } from "@/data/departments";
-import { FACULTIES } from "@/data/faculties";
-import { NEWS } from "@/data/home";
 import { useLanguage } from "@/components/providers/language-provider";
+import { t } from "@/lib/i18n";
 
-const ACCENT = "#74201e";
+const ACCENT = "var(--brand)";
 const ICON_SIZE = 17;
 const ICON_STROKE = 1.75;
 
@@ -47,7 +45,31 @@ type SearchSuggestion = {
   title: string;
   href: string;
   category: string;
+  description: string;
 };
+
+function isSearchSuggestionResponse(
+  value: unknown
+): value is { results: SearchSuggestion[] } {
+  if (!value || typeof value !== "object" || !("results" in value)) return false;
+  const { results } = value;
+  return (
+    Array.isArray(results) &&
+    results.every(
+      (item) =>
+        item &&
+        typeof item === "object" &&
+        "title" in item &&
+        typeof item.title === "string" &&
+        "href" in item &&
+        typeof item.href === "string" &&
+        "category" in item &&
+        typeof item.category === "string" &&
+        "description" in item &&
+        typeof item.description === "string"
+    )
+  );
+}
 
 function UniversityWordmark({ drawer = false, dark = false }: { drawer?: boolean; dark?: boolean }) {
   return (
@@ -121,6 +143,8 @@ export const Header = () => {
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [searchSuggestions, setSearchSuggestions] = useState<SearchSuggestion[]>([]);
+  const [searchSuggestionError, setSearchSuggestionError] = useState("");
   const searchTriggerRef = useRef<HTMLButtonElement | null>(null);
   const [langOpen, setLangOpen] = useState(false);
   const [userOpen, setUserOpen] = useState(false);
@@ -128,58 +152,41 @@ export const Header = () => {
   const [headerHeight, setHeaderHeight] = useState(143);
   const headerRef = useRef<HTMLElement>(null);
 
-  const searchSuggestions = React.useMemo<SearchSuggestion[]>(() => {
-    const query = searchQuery.trim().toLocaleLowerCase();
-    if (!query) return [];
+  useEffect(() => {
+    const query = searchQuery.trim();
+    if (!searchOpen || !query) {
+      return;
+    }
 
-    const pageSuggestions: SearchSuggestion[] = [
-      { title: "About the University", href: "/about", category: "University" },
-      { title: "Admissions", href: "/admissions", category: "Admissions" },
-      { title: "Campuses", href: "/campuses", category: "University" },
-      { title: "Academic Programs", href: "/programs", category: "Academics" },
-      { title: "Faculties and Departments", href: "/faculties", category: "Academics" },
-      { title: "Research and Innovation", href: "/research", category: "Research" },
-      { title: "University Events", href: "/events", category: "Campus life" },
-      { title: "Newsroom", href: "/news", category: "News" },
-      { title: "Central Library", href: "/library", category: "Resources" },
-      { title: "Downloads", href: "/downloads", category: "Resources" },
-      { title: "Contact", href: "/contact", category: "University" },
-      { title: "Submit a Complaint", href: "/complaints", category: "Student Support" },
-      { title: "Administration", href: "/administration", category: "University" },
-    ];
+    const controller = new AbortController();
 
-    const suggestions: SearchSuggestion[] = [
-      ...DEPARTMENTS.map((department) => ({
-        title: department.name,
-        href: department.href,
-        category: "Department",
-      })),
-      ...getAllPrograms().map((program) => ({
-        title: program.name,
-        href: program.href,
-        category: "Program",
-      })),
-      ...FACULTIES.map((faculty) => ({
-        title: faculty.name,
-        href: "/faculties",
-        category: "Faculty",
-      })),
-      ...[NEWS.featured, ...NEWS.list].map((article) => ({
-        title: article.title,
-        href: article.href,
-        category: "News",
-      })),
-      ...pageSuggestions,
-    ];
+    const timer = setTimeout(() => {
+      fetch(`/api/search?q=${encodeURIComponent(query)}`, { signal: controller.signal })
+        .then(async (response) => {
+          if (!response.ok) {
+            throw new Error(`Search suggestions request failed (${response.status}).`);
+          }
+          const payload: unknown = await response.json();
+          if (!isSearchSuggestionResponse(payload)) {
+            throw new Error("Search suggestions response had an invalid format.");
+          }
+          if (controller.signal.aborted) return;
+          setSearchSuggestions(payload.results);
+        })
+        .catch((error: unknown) => {
+          if (controller.signal.aborted) return;
+          console.error("Search suggestions request failed:", error);
+          setSearchSuggestionError(
+            "Suggestions are unavailable. Press Enter to search all site content."
+          );
+        });
+    }, 160);
 
-    return suggestions
-      .filter((item) => item.title.toLocaleLowerCase().includes(query))
-      .filter(
-        (item, index, items) =>
-          items.findIndex((candidate) => candidate.href === item.href && candidate.title === item.title) === index
-      )
-      .slice(0, 8);
-  }, [searchQuery]);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [searchOpen, searchQuery]);
 
   const restoreSearchFocus = React.useCallback(() => {
     const stored = searchTriggerRef.current;
@@ -192,12 +199,16 @@ export const Header = () => {
 
   const closeSearch = React.useCallback(() => {
     setSearchOpen(false);
+    setSearchSuggestions([]);
+    setSearchSuggestionError("");
     restoreSearchFocus();
   }, [restoreSearchFocus]);
 
   const openSearch = (trigger?: HTMLButtonElement) => {
     if (trigger) searchTriggerRef.current = trigger;
     setSearchQuery("");
+    setSearchSuggestions([]);
+    setSearchSuggestionError("");
     setSearchOpen(true);
   };
 
@@ -271,26 +282,13 @@ export const Header = () => {
 
   const atHeroTop = isHome && !scrolled && !mobileOpen && !highContrast;
 
-  const urduNavLabels: Record<string, string> = {
-    About: "تعارف",
-    "Life at University": "جامعہ میں زندگی",
-    Academics: "تعلیم",
-    Research: "تحقیق",
-    Administration: "انتظامیہ",
-  };
-  const urduTopLabels: Record<string, string> = {
-    Newsroom: "نیوز روم",
-    Events: "تقریبات",
-    Careers: "وظائف",
-    "Contact Us": "رابطہ",
-  };
   const navItems = NAV_ORDER.flatMap(({ href, label }) => {
     const item = NAVIGATION.main.find((entry) => entry.href === href);
     if (!item) return [];
     return [
       {
         ...item,
-        label: language === "ur" ? urduNavLabels[label] ?? label : label,
+        label: t(language, label),
       },
     ];
   });
@@ -320,7 +318,7 @@ export const Header = () => {
             atHeroTop ? "opacity-0" : "opacity-100"
           )}
         />
-        <div className="relative z-10 flex items-stretch xl:h-[143px]">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1200px] items-stretch xl:h-[143px] 2xl:max-w-[1440px]">
           <div
             className={cn(
               "flex shrink-0 items-center border-r pl-4 pr-4 transition-colors duration-500 sm:pl-6 sm:pr-6 xl:w-[285px] xl:justify-center xl:px-6",
@@ -374,20 +372,20 @@ export const Header = () => {
                   key={item.label}
                   href={item.href}
                   className={cn(
-                    "text-[17px] font-normal transition-colors duration-200 hover:text-[#74201e]",
+                    "text-[17px] font-normal transition-colors duration-200 hover:text-brand",
                     atHeroTop ? "text-white/90" : "text-charcoal"
                   )}
                 >
-                  {language === "ur" ? urduTopLabels[item.label] || item.label : item.label}
+                  {t(language, item.label)}
                 </Link>
               ))}
               <button
                 onClick={() => setHighContrast((v) => !v)}
-                aria-label="Toggle high contrast mode"
+                aria-label={t(language, "Toggle high contrast mode")}
                 aria-pressed={highContrast}
                 className={cn(
-                "inline-flex items-center justify-center rounded-md transition-colors duration-200 hover:text-[#d79a97]",
-                highContrast ? "text-[#74201e]" : atHeroTop ? "text-white/90" : "text-charcoal"
+                "inline-flex items-center justify-center rounded-md transition-colors duration-200 hover:text-brand",
+                highContrast ? "text-brand" : atHeroTop ? "text-white/90" : "text-charcoal"
                 )}
               >
                 <Eye size={19} strokeWidth={ICON_STROKE} />
@@ -407,12 +405,11 @@ export const Header = () => {
                         aria-expanded={isOpen}
                         aria-haspopup={item.mega ? "true" : undefined}
                         className={cn(
-                          "nav-link inline-flex items-center gap-1.5 whitespace-nowrap text-[18px] font-normal transition-colors duration-200 hover:text-[#d79a97] 2xl:text-[19px]",
+                          "nav-link inline-flex items-center gap-1.5 whitespace-nowrap text-[18px] font-normal transition-colors duration-200 hover:text-brand 2xl:text-[19px]",
                           active || isOpen
-                            ? "text-[#d79a97]"
+                            ? "text-brand"
                             : atHeroTop ? "text-white/90" : "text-charcoal"
                         )}
-                        style={active || isOpen ? { color: "#d79a97" } : undefined}
                       >
                         {item.label}
                         {item.mega && (
@@ -423,7 +420,7 @@ export const Header = () => {
                               "transition-colors transition-transform duration-200",
                               isOpen && "rotate-180"
                             )}
-                            style={active || isOpen ? { color: "#d79a97" } : undefined}
+                            style={active || isOpen ? { color: "var(--brand)" } : undefined}
                           />
                         )}
                       </button>
@@ -448,9 +445,9 @@ export const Header = () => {
                       setOpenMenu(null);
                     }}
                     aria-expanded={langOpen}
-                    aria-label="Select language"
+                    aria-label={t(language, "Select language")}
                     className={cn(
-                      "inline-flex items-center gap-2 text-[15px] font-normal transition-colors duration-200 hover:text-[#74201e]",
+                      "inline-flex items-center gap-2 text-[15px] font-normal transition-colors duration-200 hover:text-brand",
                       atHeroTop ? "text-white/90" : "text-charcoal"
                     )}
                   >
@@ -482,9 +479,9 @@ export const Header = () => {
                               "w-full rounded-md px-3 py-2 text-left text-[13px] transition-colors",
                               language === option.code
                                 ? "font-medium"
-                                : "hover:bg-gray-50 hover:text-[#74201e]"
+                                : "hover:bg-gray-50 hover:text-brand"
                             )}
-                            style={language === option.code ? { color: ACCENT, backgroundColor: `${ACCENT}14` } : undefined}
+                            style={language === option.code ? { color: "var(--brand)", backgroundColor: "color-mix(in srgb, var(--brand) 12%, transparent)" } : undefined}
                           >
                             {option.label}
                           </button>
@@ -497,10 +494,10 @@ export const Header = () => {
                 <button
                   type="button"
                   onClick={(event) => openSearch(event.currentTarget)}
-                  aria-label="Open search"
+                  aria-label={t(language, "Open search")}
                   aria-expanded={searchOpen}
                   className={cn(
-                    "hidden h-12 items-center justify-center border-l px-4 transition-colors duration-200 hover:text-[#74201e] xl:inline-flex",
+                    "hidden h-12 items-center justify-center border-l px-4 transition-colors duration-200 hover:text-brand xl:inline-flex",
                     atHeroTop ? "border-white/20 text-white/90" : "border-gray-200 text-charcoal"
                   )}
                 >
@@ -509,10 +506,10 @@ export const Header = () => {
 
                 <Link
                   href={NAVIGATION.topBar.actions[0].href}
-                  className="hidden h-[50px] items-center justify-center gap-2 rounded-md border-l border-white/20 bg-white px-4 text-[15px] font-medium text-[#17231d] transition-colors duration-200 hover:bg-[#74201e] hover:text-white md:inline-flex xl:w-[150px]"
+                  className="hidden h-[50px] items-center justify-center gap-2 rounded-md border-l border-white/20 bg-white px-4 text-[15px] font-medium text-[#17231d] transition-colors duration-200 hover:bg-brand hover:text-white md:inline-flex xl:w-[150px]"
                 >
                   <GraduationCap size={19} strokeWidth={ICON_STROKE} />
-                  Apply Now
+                  {t(language, "Apply Now")}
                 </Link>
 
                 <div
@@ -529,10 +526,9 @@ export const Header = () => {
                       setLangOpen(false);
                       setOpenMenu(null);
                     }}
-                    aria-label="Account menu"
+                    aria-label={t(language, "Account menu")}
                     aria-expanded={userOpen}
-                    className="inline-flex h-12 w-12 items-center justify-center rounded-md text-white transition-colors duration-200 hover:bg-[#5d1a18]"
-                    style={{ backgroundColor: ACCENT }}
+                    className="inline-flex h-12 w-12 items-center justify-center rounded-md bg-brand text-white transition-colors duration-200 hover:bg-brand-hover"
                   >
                     <UserRound size={21} strokeWidth={ICON_STROKE} />
                   </button>
@@ -552,10 +548,10 @@ export const Header = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="block rounded-md px-3 py-2 text-[13px] text-gray-700 transition-colors hover:bg-gray-50"
-                            onMouseEnter={(e) => { e.currentTarget.style.color = ACCENT; }}
+                            onMouseEnter={(e) => { e.currentTarget.style.color = "var(--brand)"; }}
                             onMouseLeave={(e) => { e.currentTarget.style.color = ""; }}
                           >
-                            {item.label}
+                            {t(language, item.label)}
                           </a>
                         ))}
                       </motion.div>
@@ -566,10 +562,10 @@ export const Header = () => {
                 <button
                   type="button"
                   onClick={(event) => openSearch(event.currentTarget)}
-                  aria-label="Open search"
+                  aria-label={t(language, "Open search")}
                   aria-expanded={searchOpen}
                   className={cn(
-                    "inline-flex items-center justify-center rounded-md p-2 transition-colors hover:text-[#74201e] xl:hidden",
+                    "inline-flex items-center justify-center rounded-md p-2 transition-colors hover:text-brand xl:hidden",
                     atHeroTop ? "text-white" : "text-charcoal"
                   )}
                 >
@@ -578,9 +574,9 @@ export const Header = () => {
                 <button
                   type="button"
                   onClick={() => setMobileOpen(true)}
-                  aria-label="Open navigation menu"
+                  aria-label={t(language, "Open navigation menu")}
                   className={cn(
-                    "inline-flex items-center justify-center rounded-md p-2 transition-colors hover:text-[#74201e] xl:hidden",
+                    "inline-flex items-center justify-center rounded-md p-2 transition-colors hover:text-brand xl:hidden",
                     atHeroTop ? "text-white" : "text-charcoal"
                   )}
                 >
@@ -599,6 +595,7 @@ export const Header = () => {
             content={navItems.find((item) => item.label === openMenu)?.mega}
             top={headerHeight}
             pathname={pathname}
+            language={language}
             onNavigate={() => setOpenMenu(null)}
           />
         )}
@@ -613,12 +610,12 @@ export const Header = () => {
             className="fixed inset-0 z-[70] bg-[#17231d]/95 backdrop-blur-sm flex flex-col"
           >
             <div className="flex items-center justify-between px-6 lg:px-10 py-5 border-b border-white/15">
-              <span className="text-xs uppercase tracking-widest text-white/60">Search</span>
+              <span className="text-xs uppercase tracking-widest text-white/60">{t(language, "Search")}</span>
               <button
                 type="button"
                 onClick={closeSearch}
-                aria-label="Close search"
-                className="inline-flex items-center justify-center rounded-md text-white transition-colors hover:text-[#d79a97]"
+                aria-label={t(language, "Close search")}
+                className="inline-flex items-center justify-center rounded-md text-white transition-colors hover:text-white/80"
               >
                 <X size={24} strokeWidth={ICON_STROKE} />
               </button>
@@ -631,7 +628,7 @@ export const Header = () => {
               className="flex-1 px-6 lg:px-10 pt-10"
             >
               <label htmlFor="header-search-input" className="sr-only">
-                Search keywords
+                {t(language, "Search keywords")}
               </label>
               <div className="flex max-w-3xl items-center gap-4 border-b border-white/30 pb-4 focus-within:border-white">
                 <Search aria-hidden="true" size={28} strokeWidth={ICON_STROKE} className="shrink-0 text-white/60" />
@@ -640,31 +637,39 @@ export const Header = () => {
                   name="q"
                   type="search"
                   value={searchQuery}
-                  onChange={(event) => setSearchQuery(event.target.value)}
-                  placeholder="What are you looking for?"
+                  onChange={(event) => {
+                    setSearchSuggestions([]);
+                    setSearchSuggestionError("");
+                    setSearchQuery(event.target.value);
+                  }}
+                  placeholder={t(language, "What are you looking for?")}
                   autoComplete="off"
                   autoFocus
                   aria-autocomplete="list"
-                  aria-expanded={searchSuggestions.length > 0}
-                  aria-controls="header-search-suggestions"
+                  aria-controls={searchSuggestions.length > 0 ? "header-search-suggestions" : undefined}
                   className="min-w-0 flex-1 bg-transparent text-2xl font-light text-white placeholder-white/40 outline-none lg:text-4xl"
                 />
                 <button
                   type="submit"
-                  aria-label="Submit search"
+                  aria-label={t(language, "Submit search")}
                   className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <ArrowRight size={26} strokeWidth={ICON_STROKE} />
                 </button>
               </div>
               <p className="mt-4 max-w-3xl text-sm text-white/50">
-                Press Enter to search departments, programs, news, and pages.
+                {t(language, "Search all University of Swat content, or press Enter to view all results.")}
               </p>
+              {searchSuggestionError && (
+                <p role="status" className="mt-4 max-w-3xl text-sm text-amber-200">
+                  {searchSuggestionError}
+                </p>
+              )}
               {searchSuggestions.length > 0 && (
                 <div
                   id="header-search-suggestions"
                   role="listbox"
-                  aria-label="Search suggestions"
+                  aria-label={t(language, "Search suggestions")}
                   className="mt-6 max-w-3xl border-t border-white/15"
                 >
                   {searchSuggestions.map((suggestion) => (
@@ -677,10 +682,13 @@ export const Header = () => {
                     >
                       <span className="min-w-0">
                         <span className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">
-                          {suggestion.category}
+                          {t(language, suggestion.category)}
                         </span>
-                        <span className="block truncate text-base font-light group-hover:text-[#d79a97] lg:text-lg">
+                        <span className="block truncate text-base font-light group-hover:text-white/80 lg:text-lg">
                           {suggestion.title}
+                        </span>
+                        <span className="mt-1 block truncate text-xs text-white/55">
+                          {suggestion.description}
                         </span>
                       </span>
                       <ArrowRight
@@ -718,7 +726,7 @@ export const Header = () => {
                 </Link>
                 <button
                   onClick={() => setMobileOpen(false)}
-                  aria-label="Close menu"
+                  aria-label={t(language, "Close menu")}
                   className="inline-flex items-center justify-center rounded-md text-gray-500 hover:text-charcoal"
                 >
                   <X size={22} strokeWidth={ICON_STROKE} />
@@ -741,7 +749,7 @@ export const Header = () => {
                             href={item.href}
                             onClick={() => setMobileOpen(false)}
                             className="py-3 text-lg font-light transition-colors"
-                            style={active ? { color: ACCENT } : undefined}
+                            style={active ? { color: "var(--brand)" } : undefined}
                           >
                             {item.label}
                           </Link>
@@ -751,7 +759,7 @@ export const Header = () => {
                               onClick={() => setMobileExpanded(expanded ? null : item.label)}
                               aria-label={`Toggle ${item.label} submenu`}
                               aria-expanded={expanded}
-                              className="p-2 text-gray-400 transition-colors hover:text-[#74201e]"
+                              className="p-2 text-gray-400 transition-colors hover:text-brand"
                             >
                               <ChevronDown
                                 size={18}
@@ -776,10 +784,10 @@ export const Header = () => {
                                     key={link.label}
                                     href={link.href}
                                     onClick={() => setMobileOpen(false)}
-                                    className="block py-1.5 text-[13px] text-gray-600 transition-colors hover:text-[#74201e]"
-                                    style={pathname === link.href ? { color: ACCENT } : undefined}
+                                    className="block py-1.5 text-[13px] text-gray-600 transition-colors hover:text-brand"
+                                    style={pathname === link.href ? { color: "var(--brand)" } : undefined}
                                   >
-                                    {link.label}
+                                    {t(language, link.label)}
                                   </Link>
                                 ))}
                               </div>
@@ -797,24 +805,24 @@ export const Header = () => {
                       key={item.label}
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className="block py-2 text-sm text-gray-600 transition-colors hover:text-[#74201e]"
+                      className="block py-2 text-sm text-gray-600 transition-colors hover:text-brand"
                     >
-                      {item.label}
+                      {t(language, item.label)}
                     </Link>
                   ))}
                 </div>
 
                 <div className="mt-6 border-t border-gray-100 pt-4">
-                  <p className="mb-2 text-xs font-medium uppercase tracking-wider text-gray-400">Account</p>
+                  <p className="mb-2 text-xs font-medium uppercase tracking-wider text-gray-400">{t(language, "Account")}</p>
                   {NAVIGATION.topBar.actions.slice(1).map((item) => (
                     <a
                       key={item.label}
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block py-2 text-sm text-gray-600 transition-colors hover:text-[#74201e]"
+                      className="block py-2 text-sm text-gray-600 transition-colors hover:text-brand"
                     >
-                      {item.label}
+                      {t(language, item.label)}
                     </a>
                   ))}
                 </div>
@@ -834,17 +842,16 @@ export const Header = () => {
                     className="inline-flex items-center gap-2 rounded-md border border-gray-200 px-3 py-2 text-sm text-charcoal"
                   >
                     <Search size={ICON_SIZE} strokeWidth={ICON_STROKE} />
-                    Search
+                    {t(language, "Search")}
                   </button>
                   <Link
                     href={NAVIGATION.topBar.actions[0].href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#5d1a18]"
-                    style={{ backgroundColor: ACCENT }}
+                    className="inline-flex items-center gap-2 rounded-md bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
                   >
                     <GraduationCap size={ICON_SIZE} strokeWidth={ICON_STROKE} />
-                    Apply Now
+                    {t(language, "Apply Now")}
                   </Link>
                 </div>
               </div>
@@ -860,11 +867,13 @@ const MegaPanel = ({
   content,
   top,
   pathname = "",
+  language,
   onNavigate,
 }: {
   content?: MegaContent;
   top: number;
   pathname?: string | null;
+  language: "en" | "ur";
   onNavigate?: () => void;
 }) => {
   if (!content) return null;
@@ -887,9 +896,9 @@ const MegaPanel = ({
             <div key={i} className="p-5 lg:p-6 border-r border-gray-100">
               <h3
                 className="text-[13px] font-semibold uppercase tracking-[0.08em] mb-3 pb-2 border-b border-gray-100"
-                style={{ color: ACCENT }}
+                style={{ color: "var(--brand)" }}
               >
-                {col.heading}
+                {t(language, col.heading)}
               </h3>
               <ul className="space-y-1.5">
                 {col.links.map((link, j) => (
@@ -898,13 +907,13 @@ const MegaPanel = ({
                       href={link.href}
                       onClick={onNavigate}
                       className="block py-0.5 text-[15px] leading-[1.45] text-gray-600 transition-colors"
-                      style={pathname === link.href ? { color: ACCENT, fontWeight: 500 } : undefined}
-                      onMouseEnter={(e) => { e.currentTarget.style.color = ACCENT; }}
+                      style={pathname === link.href ? { color: "var(--brand)", fontWeight: 500 } : undefined}
+                      onMouseEnter={(e) => { e.currentTarget.style.color = "var(--brand)"; }}
                       onMouseLeave={(e) => {
                         if (pathname !== link.href) e.currentTarget.style.color = "";
                       }}
                     >
-                      {link.label}
+                      {t(language, link.label)}
                     </Link>
                   </li>
                 ))}
@@ -915,9 +924,9 @@ const MegaPanel = ({
             <div className="p-5 lg:p-6 border-r border-gray-100">
               <h3
                 className="text-[13px] font-semibold uppercase tracking-[0.08em] mb-3 pb-2 border-b border-gray-100"
-                style={{ color: ACCENT }}
+                style={{ color: "var(--brand)" }}
               >
-                {content.resources.heading}
+                {t(language, content.resources.heading)}
               </h3>
               <ul className="space-y-1.5">
                 {content.resources.links.map((link, j) => (
@@ -926,13 +935,13 @@ const MegaPanel = ({
                       href={link.href}
                       onClick={onNavigate}
                       className="block py-0.5 text-[15px] leading-[1.45] text-gray-600 transition-colors"
-                      style={pathname === link.href ? { color: ACCENT, fontWeight: 500 } : undefined}
-                      onMouseEnter={(e) => { e.currentTarget.style.color = ACCENT; }}
+                      style={pathname === link.href ? { color: "var(--brand)", fontWeight: 500 } : undefined}
+                      onMouseEnter={(e) => { e.currentTarget.style.color = "var(--brand)"; }}
                       onMouseLeave={(e) => {
                         if (pathname !== link.href) e.currentTarget.style.color = "";
                       }}
                     >
-                      {link.label}
+                      {t(language, link.label)}
                     </Link>
                   </li>
                 ))}
@@ -942,21 +951,21 @@ const MegaPanel = ({
           <div className="p-5 lg:p-6 bg-gray-50 flex flex-col justify-center">
             <Image
               src={content.promo.image}
-              alt={content.promo.title}
+              alt={t(language, content.promo.title)}
               width={400}
               height={200}
               className="w-full h-32 object-cover rounded-md mb-3"
               loading="lazy"
             />
-            <h3 className="text-[16px] font-medium text-charcoal mb-1.5">{content.promo.title}</h3>
-            <p className="text-[14px] text-gray-500 mb-3 leading-relaxed">{content.promo.text}</p>
+            <h3 className="text-[16px] font-medium text-charcoal mb-1.5">{t(language, content.promo.title)}</h3>
+            <p className="text-[14px] text-gray-500 mb-3 leading-relaxed">{t(language, content.promo.text)}</p>
             <Link
               href={content.promo.href}
               onClick={onNavigate}
               className="inline-flex items-center gap-1 text-xs font-medium transition-colors"
-              style={{ color: ACCENT }}
+              style={{ color: "var(--brand)" }}
             >
-              {content.promo.button} <ArrowRight size={13} strokeWidth={ICON_STROKE} />
+              {t(language, content.promo.button)} <ArrowRight size={13} strokeWidth={ICON_STROKE} />
             </Link>
           </div>
         </div>

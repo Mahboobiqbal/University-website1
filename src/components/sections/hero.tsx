@@ -5,7 +5,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HERO } from "@/data/home";
 import { IMAGES } from "@/data/images";
@@ -16,6 +16,7 @@ import {
   YoutubeIcon,
 } from "@/components/ui/social-icons";
 import { useLanguage } from "@/components/providers/language-provider";
+import { t } from "@/lib/i18n";
 
 const SOCIAL_ICONS: Record<string, React.ElementType> = {
   linkedin: LinkedinIcon,
@@ -74,14 +75,14 @@ export const Hero = () => {
                 preload="auto"
                 // poster="/class-picture.jpg"
                 className="h-full w-full object-cover"
-                aria-label="University of Swat student video"
+                aria-label={t(language, "University of Swat student video")}
               >
                 <source src={SLIDES[current].src} type="video/mp4" />
               </video>
             ) : (
               <Image
                 src={SLIDES[current].src}
-                alt="University of Swat campus and Swat Valley"
+                alt={t(language, "University of Swat campus and Swat Valley")}
                 fill
                 priority={current === 1}
                 className="object-cover"
@@ -95,48 +96,53 @@ export const Hero = () => {
       </div>
 
       {/* Main Content Area */}
-      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 flex-1 flex flex-col justify-end pt-28 sm:pt-36 lg:pt-40 xl:pt-[160px] pb-20 sm:pb-20 lg:pb-24">
-        <div className="max-w-[980px]">
+      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 flex-1 flex flex-col justify-center pt-28 sm:pt-36 lg:pt-40 xl:pt-[160px] pb-24 text-center">
+        <div className="mx-auto max-w-[980px]">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="mb-5 flex items-center gap-3 sm:gap-4"
+            className="mb-5 flex items-center justify-center gap-3 sm:gap-4"
           >
             <span aria-hidden="true" className="h-px w-10 sm:w-14 bg-white/60" />
             <span className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.28em] text-white/85">
-              {language === "ur" ? "یونیورسٹی آف سوات" : "University of Swat · Est. 2010"}
+              {t(language, "University of Swat · Est. 2010")}
             </span>
           </motion.div>
           <h1
-            className="text-[38px] sm:text-[48px] md:text-[56px] lg:text-[64px] xl:text-[72px] font-semibold text-white text-balance leading-[1.08] sm:leading-[1.06] mb-4 sm:mb-6 tracking-[-0.03em]"
+            className="font-heading text-[32px] sm:text-[40px] md:text-[48px] lg:text-[54px] xl:text-[58px] font-bold uppercase text-white text-balance leading-[1.05] mb-4 sm:mb-6 tracking-[-0.025em]"
           >
-            {language === "ur" ? "معیار کی تعلیم، وابستگی کے ساتھ" : HERO.headline}
+            {t(language, HERO.headline)}
           </h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.15 }}
-            className="text-base sm:text-lg lg:text-xl text-white/90 mb-6 sm:mb-10 max-w-[640px] font-light leading-relaxed drop-shadow-sm"
+            className="mx-auto max-w-[640px] text-base sm:text-lg lg:text-xl text-white/90 mb-4 sm:mb-5 font-light leading-relaxed drop-shadow-sm"
           >
-            {language === "ur"
-              ? "جامعہ سوات 2010 میں قائم ہوئی اور سوات اور وسیع علاقے کو تعلیم، تحقیق اور کمیونٹی کی خدمات فراہم کرتی ہے۔"
-              : HERO.subtext}
+            {t(language, HERO.subtext)}
           </motion.p>
+          <Link
+            href="/history#student-experience"
+            className="mb-7 inline-flex items-center gap-2 text-sm font-medium text-white underline decoration-white/60 underline-offset-4 transition-colors hover:text-white/80 sm:mb-9"
+          >
+            {t(language, "Explore Our Story")}
+            <ArrowRight aria-hidden="true" size={16} />
+          </Link>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 max-w-sm sm:max-w-none"
+            className="mx-auto flex max-w-sm flex-col items-stretch gap-3 sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-4"
           >
-            <Button href="/about" variant="secondary" size="lg" className="w-full sm:w-auto text-center justify-center px-8 sm:px-10 text-base sm:text-lg">
-              {language === "ur" ? "مزید پڑھیں" : "Learn More"}
+            <Button href="/about" variant="secondary" size="lg" className="w-full sm:w-auto text-center justify-center rounded-xl px-8 sm:px-10 text-base sm:text-lg">
+              {t(language, "Learn More")}
             </Button>
             <Link
               href="/programs"
-              className="inline-flex items-center justify-center px-8 sm:px-10 py-3.5 rounded-none text-base sm:text-lg font-medium border border-white text-white hover:bg-white hover:text-charcoal transition-colors text-center backdrop-blur-xs bg-black/10 sm:bg-transparent"
+              className="inline-flex items-center justify-center px-8 sm:px-10 py-3.5 rounded-xl text-base sm:text-lg font-medium border border-white text-white hover:bg-white hover:text-charcoal transition-colors text-center backdrop-blur-xs bg-black/10 sm:bg-transparent"
             >
-              {language === "ur" ? "تعلیمی پروگرام" : "Explore Programs"}
+              {t(language, "Explore Programs")}
             </Link>
           </motion.div>
         </div>
@@ -149,7 +155,7 @@ export const Hero = () => {
             <button
               key={i}
               onClick={() => setCurrent(i)}
-              aria-label={`Go to slide ${i + 1}`}
+              aria-label={`${t(language, "Go to slide")} ${i + 1}`}
               className={`h-1.5 rounded-full transition-all duration-300 ${
                 i === current ? "w-6 sm:w-7 bg-white" : "w-1.5 bg-white/40 hover:bg-white/80"
               }`}
@@ -179,7 +185,7 @@ export const Hero = () => {
           href="#about"
           className="flex flex-col items-center gap-1 text-[10px] tracking-widest text-white/70 hover:text-white transition-colors"
         >
-          {HERO.scroll} <ChevronDown className="w-3 h-3" />
+          {t(language, HERO.scroll)} <ChevronDown className="w-3 h-3" />
         </Link>
       </div>
     </section>
