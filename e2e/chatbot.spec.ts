@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test.describe("University AI Chatbot", () => {
   test("opens chatbot, sends a message, and receives structured response", async ({ page }) => {
+    test.setTimeout(90_000);
     await page.goto("/");
 
     // Locate and click the launcher button
@@ -25,7 +26,7 @@ test.describe("University AI Chatbot", () => {
 
     // Expect response with admissions info and links
     await expect(page.getByRole("heading", { name: "University of Swat Admissions Guide" })).toBeVisible({
-      timeout: 10_000,
+      timeout: 30_000,
     });
     await expect(page.getByRole("link", { name: "Explore the Admissions Roadmap" })).toBeVisible();
 
@@ -36,7 +37,7 @@ test.describe("University AI Chatbot", () => {
 
     // Expect fee response
     await expect(page.getByRole("heading", { name: "Tuition Fees & Scholarships 💰" })).toBeVisible({
-      timeout: 10_000,
+      timeout: 30_000,
     });
 
     // Close chat

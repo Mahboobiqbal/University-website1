@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, BookOpen, CalendarDays, ExternalLink, FileText } from "lucide-react";
 import { InnerPageLayout } from "@/components/layout/inner-page-layout";
-import { LEVEL_SHORT_LABELS, type AdmissionCampus, type AdmissionLevel, type Programme, type ProgrammeGroup } from "@/data/bahria-admissions";
-import { getProgrammeDetail, type CourseRow, type PloRow, type Semester } from "@/data/bahria-programme-details";
+import { LEVEL_SHORT_LABELS, type AdmissionCampus, type AdmissionLevel, type Programme, type ProgrammeGroup } from "@/data/admission-portal";
+import { getProgrammeDetail, type CourseRow, type PloRow, type Semester } from "@/data/programme-details";
 
 interface Props {
   level: AdmissionLevel;
@@ -16,7 +16,7 @@ function Accordion({ title, children, open = false }: { title: string; children:
     <details open={open} className="group border border-gray-200 bg-white">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-medium text-charcoal transition-colors hover:bg-[#f7f8f6] sm:px-6">
         {title}
-        <span aria-hidden="true" className="text-xl font-light text-[#233623] transition-transform group-open:rotate-45">
+        <span aria-hidden="true" className="text-xl font-light text-green-2 transition-transform group-open:rotate-45">
           +
         </span>
       </summary>
@@ -88,7 +88,7 @@ function SemesterAccordion({ semester, defaultOpen }: { semester: Semester; defa
     <details open={defaultOpen} className="group border border-gray-200 bg-white">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 bg-[#f7f8f6] px-5 py-4 text-center font-medium text-charcoal transition-colors hover:bg-[#eef3ee] sm:px-6">
         <span className="mx-auto">{semester.name} — {semester.total} credit hours</span>
-        <Chevron aria-hidden="true" className="shrink-0 text-[#233623]" />
+        <Chevron aria-hidden="true" className="shrink-0 text-green-2" />
       </summary>
       <div className="border-t border-gray-200 px-4 py-4 sm:px-6">
         <CourseTable courses={semester.courses} total={semester.total} />
@@ -106,7 +106,7 @@ function Chevron({ className = "" }: { className?: string }) {
   );
 }
 
-export function ProgrammeDetailBahria({ level, campus, group, programme }: Props) {
+export function ProgrammeDetail({ level, campus, group, programme }: Props) {
   const detail = getProgrammeDetail(programme.detailKey);
   const backHref = `/admissions/${level}?campus=${campus.id}`;
   const officialUrl = detail?.sourceUrl ?? programme.sourceUrl;
@@ -218,7 +218,7 @@ export function ProgrammeDetailBahria({ level, campus, group, programme }: Props
                 </Accordion>
                 <div className="border border-gray-200 bg-[#f7f8f6] p-6">
                   <div className="flex items-center gap-3">
-                    <FileText aria-hidden="true" size={22} className="text-[#233623]" />
+                    <FileText aria-hidden="true" size={22} className="text-green-2" />
                     <h2 className="text-lg font-medium text-charcoal">Detailed curriculum</h2>
                   </div>
                   <p className="mt-3 text-sm leading-relaxed text-gray-700">
@@ -263,7 +263,7 @@ export function ProgrammeDetailBahria({ level, campus, group, programme }: Props
                 <Link
                   key={item.href}
                   href={`${item.href}?level=${level}&campus=${campus.id}`}
-                  className="flex w-full items-center justify-between border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-[#233623] transition-colors hover:border-[#233623]"
+                  className="flex w-full items-center justify-between border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-green-2 transition-colors hover:border-green-2"
                 >
                   {item.label} <ArrowUpRight aria-hidden="true" size={15} />
                 </Link>
@@ -273,7 +273,7 @@ export function ProgrammeDetailBahria({ level, campus, group, programme }: Props
               href={officialUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[#233623] hover:underline"
+              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-green-2 hover:underline"
             >
               Official programme page <ExternalLink aria-hidden="true" size={15} />
             </a>

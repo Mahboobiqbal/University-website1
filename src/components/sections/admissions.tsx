@@ -220,7 +220,7 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
                 href={category.href}
                 className="group flex min-h-36 flex-col items-center justify-center border-b border-white/55 px-5 text-center transition-all duration-300 hover:bg-white/12 md:min-h-44 md:border-b-0 md:border-r md:last:border-r-0"
               >
-                <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#233623] transition-transform duration-300 group-hover:-translate-y-1">
+                <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-white text-green-2 transition-transform duration-300 group-hover:-translate-y-1">
                   <GraduationCap aria-hidden="true" size={23} />
                 </span>
                 <span className="text-lg font-bold uppercase tracking-wide sm:text-xl">
@@ -448,7 +448,7 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
             {t(language, "Undergraduate")}
           </p>
           <h3 className="text-3xl font-light text-charcoal">{t(language, "BS Admissions")}</h3>
-          <p className="mt-5 font-semibold text-[#233623]">{t(language, "Check the current undergraduate admission notice")}</p>
+          <p className="mt-5 font-semibold text-green-2">{t(language, "Check the current undergraduate admission notice")}</p>
           <p className="mt-3 leading-relaxed text-gray-600">
             {t(language, "BS applicants should review the programme availability, eligibility, selection process, required documents, fees, and deadlines in the official intake notice.")}
           </p>

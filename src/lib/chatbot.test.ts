@@ -35,7 +35,7 @@ describe("University Chatbot Knowledge Engine", () => {
     const res = await generateChatResponse(messages);
 
     expect(res.reply).toContain("Tuition Fees & Scholarships");
-    expect(res.reply).toContain("HEC Need-Based Scholarships");
+    expect(res.reply).toContain("University Advancement & Financial Aid Office");
   });
 
   it("answers queries regarding campus locations", async () => {

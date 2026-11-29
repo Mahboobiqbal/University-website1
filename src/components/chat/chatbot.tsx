@@ -259,7 +259,7 @@ function FormattedMessage({ content }: { content: string }) {
         const href = match[3];
         const isExternal = href.startsWith("http");
         elements.push(
-          <strong key={match.index} className="font-semibold text-[#74201e]">
+          <strong key={match.index} className="font-semibold text-brand">
             {isExternal ? (
               <a
                 href={href}
@@ -292,7 +292,7 @@ function FormattedMessage({ content }: { content: string }) {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-0.5 text-[#74201e] underline decoration-[#74201e]/60 underline-offset-2 hover:text-[#5e1917]"
+              className="inline-flex items-center gap-0.5 text-brand underline decoration-[#74201e]/60 underline-offset-2 hover:text-[#5e1917]"
             >
               {label}
               <ExternalLink className="inline h-3 w-3 ml-0.5 opacity-70" />
@@ -301,7 +301,7 @@ function FormattedMessage({ content }: { content: string }) {
             <Link
               key={match.index}
               href={href}
-              className="text-[#74201e] underline decoration-[#74201e]/60 underline-offset-2 hover:text-[#5e1917]"
+              className="text-brand underline decoration-[#74201e]/60 underline-offset-2 hover:text-[#5e1917]"
             >
               {label}
             </Link>
@@ -319,7 +319,7 @@ function FormattedMessage({ content }: { content: string }) {
         elements.push(
           <code
             key={match.index}
-            className="rounded-none bg-gray-100 px-1 py-0.5 text-xs font-mono text-[#74201e] border border-gray-200"
+            className="rounded-none bg-gray-100 px-1 py-0.5 text-xs font-mono text-brand border border-gray-200"
           >
             {match[10]}
           </code>
@@ -360,7 +360,7 @@ function FormattedMessage({ content }: { content: string }) {
         if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
           return (
             <div key={idx} className="flex items-start gap-2 pl-1">
-              <span className="mt-2 h-1 w-1 shrink-0 bg-[#74201e]" />
+              <span className="mt-2 h-1 w-1 shrink-0 bg-brand" />
               <div className="flex-1">{renderInline(trimmed.slice(2))}</div>
             </div>
           );
@@ -371,7 +371,7 @@ function FormattedMessage({ content }: { content: string }) {
         if (numMatch) {
           return (
             <div key={idx} className="flex items-start gap-2 pl-1">
-              <span className="shrink-0 font-medium text-xs text-[#74201e] bg-[#74201e]/10 px-1.5 py-0.5 border border-[#74201e]/20">
+              <span className="shrink-0 font-medium text-xs text-brand bg-brand/10 px-1.5 py-0.5 border border-brand/20">
                 {numMatch[1]}
               </span>
               <div className="flex-1">{renderInline(numMatch[2])}</div>
@@ -486,7 +486,7 @@ export function Chatbot() {
           className="pointer-events-auto group relative flex items-end transition-transform duration-300 hover:scale-105 active:scale-95 focus:outline-none mb-1 sm:mb-0"
         >
           {/* Animated Student Character with dynamic floating text moving together */}
-          <div className="relative w-[120px] h-[85px] sm:w-[170px] sm:h-[120px] cursor-pointer">
+          <div className="relative h-[62px] w-[86px] cursor-pointer sm:h-[78px] sm:w-[110px]">
             <StudentCharacter
               className="w-full h-full"
               calloutText={FLOATING_CALLOUTS[calloutIndex]}
@@ -556,9 +556,9 @@ export function Chatbot() {
                 key={item.label}
                 onClick={() => handleSend(item.query)}
                 disabled={isLoading}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 py-1 text-xs text-charcoal hover:border-[#74201e] hover:text-[#74201e] hover:bg-white transition-colors disabled:opacity-50 shadow-2xs"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 py-1 text-xs text-charcoal hover:border-brand hover:text-brand hover:bg-white transition-colors disabled:opacity-50 shadow-2xs"
               >
-                <item.icon className="h-3 w-3 text-[#74201e]" />
+                <item.icon className="h-3 w-3 text-brand" />
                 <span className="font-medium">{item.label}</span>
               </button>
             ))}
@@ -615,9 +615,9 @@ export function Chatbot() {
                   />
                 </div>
                 <div className="rounded-2xl rounded-tl-xs bg-white px-4 py-2.5 border border-gray-100 shadow-sm flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#74201e] animate-pulse" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#74201e] animate-pulse [animation-delay:150ms]" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#74201e] animate-pulse [animation-delay:300ms]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand animate-pulse" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand animate-pulse [animation-delay:150ms]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand animate-pulse [animation-delay:300ms]" />
                   <span className="text-xs text-gray-500 font-light ml-2">Looking up university data...</span>
                 </div>
               </div>
@@ -634,9 +634,9 @@ export function Chatbot() {
                     <button
                       key={idx}
                       onClick={() => handleSend(sugg)}
-                      className="text-left text-xs bg-white hover:bg-gray-50 text-charcoal hover:text-[#74201e] border border-gray-200 hover:border-[#74201e] rounded-full px-3 py-1.5 transition-colors flex items-center gap-1 shadow-2xs"
+                      className="text-left text-xs bg-white hover:bg-gray-50 text-charcoal hover:text-brand border border-gray-200 hover:border-brand rounded-full px-3 py-1.5 transition-colors flex items-center gap-1 shadow-2xs"
                     >
-                      <ChevronRight className="h-3 w-3 text-[#74201e]" />
+                      <ChevronRight className="h-3 w-3 text-brand" />
                       <span>{sugg}</span>
                     </button>
                   ))}
@@ -663,13 +663,13 @@ export function Chatbot() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about admissions, programs, fees..."
                 disabled={isLoading}
-                className="flex-1 rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-charcoal outline-none transition-colors focus:border-[#74201e] focus:bg-white placeholder:text-gray-400 disabled:opacity-60"
+                className="flex-1 rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-charcoal outline-none transition-colors focus:border-brand focus:bg-white placeholder:text-gray-400 disabled:opacity-60"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isLoading}
                 aria-label="Send message"
-                className="flex h-9.5 px-4 shrink-0 items-center justify-center rounded-full bg-[#74201e] text-white transition-all hover:bg-[#5e1917] disabled:opacity-40 disabled:hover:bg-[#74201e] gap-1.5 text-xs font-medium uppercase tracking-wider shadow-sm"
+                className="flex h-9.5 px-4 shrink-0 items-center justify-center rounded-full bg-brand text-white transition-all hover:bg-[#5e1917] disabled:opacity-40 disabled:hover:bg-brand gap-1.5 text-xs font-medium uppercase tracking-wider shadow-sm"
               >
                 <span>Send</span>
                 <Send className="h-3.5 w-3.5" />

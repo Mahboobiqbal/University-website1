@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { ProgrammeDetailBahria } from "@/components/admissions/bahria-programme-detail";
-import { getProgramme, ROADMAPS, type AdmissionLevel } from "@/data/bahria-admissions";
+import { ProgrammeDetail } from "@/components/admissions/programme-detail";
+import { getProgramme, ROADMAPS, type AdmissionLevel } from "@/data/admission-portal";
 
 interface Props {
   params: Promise<{ level: string; campus: string; programme: string }>;
@@ -42,7 +42,7 @@ export default async function ProgrammeDetailPage({ params }: Props) {
   if (!item) notFound();
 
   return (
-    <ProgrammeDetailBahria
+    <ProgrammeDetail
       level={admissionLevel}
       campus={item.campus}
       group={item.group}

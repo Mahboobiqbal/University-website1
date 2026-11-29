@@ -43,7 +43,7 @@ export default function DownloadsPage() {
               rel="noopener noreferrer"
               className="group flex items-center gap-4 border border-gray-200 p-4 transition-colors hover:border-brand sm:p-5"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#f7f7f5] text-brand transition-colors group-hover:bg-[#74201e]/10">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#f7f7f5] text-brand transition-colors group-hover:bg-brand/10">
                 <FileText aria-hidden="true" size={20} />
               </span>
               <span className="min-w-0 flex-1">

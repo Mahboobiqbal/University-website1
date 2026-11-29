@@ -1,4 +1,4 @@
-import { AdmissionsLanding } from "@/components/admissions/bahria-admissions-landing";
+import { AdmissionsLanding } from "@/components/admissions/admissions-landing";
 
 export const metadata = {
   title: "Admissions | University of Swat",

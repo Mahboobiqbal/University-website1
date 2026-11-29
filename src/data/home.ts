@@ -181,7 +181,7 @@ export const NEWS = {
       officialHref: "https://uswat.edu.pk/2026/11/seminar-on-anti-drug-awareness/",
     },
     {
-      title: "University of Swat and NCHD launch �?oEach One Teach One�?? literacy initiative",
+      title: "University of Swat and NCHD launch 'Each One Teach One' literacy initiative",
       date: "12",
       month: "Nov 2026",
       excerpt:

@@ -23,7 +23,6 @@ import { IMAGES } from "@/data/images";
 import { useLanguage } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
 
-const ACCENT = "var(--brand)";
 const ICON_SIZE = 17;
 const ICON_STROKE = 1.75;
 
@@ -307,7 +306,7 @@ export const Header = () => {
         <div
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute inset-0 bg-gradient-to-b from-[#17231d]/80 via-[#17231d]/35 to-transparent transition-opacity duration-500 ease-out",
+            "pointer-events-none absolute inset-0 bg-gradient-to-b from-green/85 via-green/40 to-transparent transition-opacity duration-500 ease-out",
             atHeroTop ? "opacity-100" : "opacity-0"
           )}
         />
@@ -318,7 +317,7 @@ export const Header = () => {
             atHeroTop ? "opacity-0" : "opacity-100"
           )}
         />
-        <div className="relative z-10 mx-auto flex w-full max-w-[1200px] items-stretch xl:h-[143px] 2xl:max-w-[1440px]">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-stretch xl:h-[143px]">
           <div
             className={cn(
               "flex shrink-0 items-center border-r pl-4 pr-4 transition-colors duration-500 sm:pl-6 sm:pr-6 xl:w-[285px] xl:justify-center xl:px-6",
@@ -393,7 +392,7 @@ export const Header = () => {
             </div>
 
             <div className="header-bottom flex min-h-[72px] items-center justify-end gap-3 px-4 py-3 sm:px-6 xl:h-[85px] xl:min-h-0 xl:justify-between xl:px-6 2xl:px-8">
-              <nav className="hidden items-center gap-4 xl:flex 2xl:gap-5">
+              <nav className="hidden items-center gap-3 xl:flex 2xl:gap-5">
                 {navItems.map((item) => {
                   const active = isNavActive(item, pathname);
                   const isOpen = openMenu === item.label;
@@ -405,7 +404,7 @@ export const Header = () => {
                         aria-expanded={isOpen}
                         aria-haspopup={item.mega ? "true" : undefined}
                         className={cn(
-                          "nav-link inline-flex items-center gap-1.5 whitespace-nowrap text-[18px] font-normal transition-colors duration-200 hover:text-brand 2xl:text-[19px]",
+                          "nav-link inline-flex items-center gap-1.5 whitespace-nowrap text-[16px] font-normal transition-colors duration-200 hover:text-brand 2xl:text-[19px]",
                           active || isOpen
                             ? "text-brand"
                             : atHeroTop ? "text-white/90" : "text-charcoal"
@@ -506,7 +505,7 @@ export const Header = () => {
 
                 <Link
                   href={NAVIGATION.topBar.actions[0].href}
-                  className="hidden h-[50px] items-center justify-center gap-2 rounded-md border-l border-white/20 bg-white px-4 text-[15px] font-medium text-[#17231d] transition-colors duration-200 hover:bg-brand hover:text-white md:inline-flex xl:w-[150px]"
+                  className="hidden h-[50px] items-center justify-center gap-2 rounded-md border-l border-white/20 bg-white px-4 text-[15px] font-medium text-green transition-colors duration-200 hover:bg-brand hover:text-white md:inline-flex xl:w-[132px] 2xl:w-[150px]"
                 >
                   <GraduationCap size={19} strokeWidth={ICON_STROKE} />
                   {t(language, "Apply Now")}
@@ -607,7 +606,7 @@ export const Header = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] bg-[#17231d]/95 backdrop-blur-sm flex flex-col"
+            className="fixed inset-0 z-[70] bg-green/95 backdrop-blur-sm flex flex-col"
           >
             <div className="flex items-center justify-between px-6 lg:px-10 py-5 border-b border-white/15">
               <span className="text-xs uppercase tracking-widest text-white/60">{t(language, "Search")}</span>

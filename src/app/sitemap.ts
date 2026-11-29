@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { DEPARTMENTS, getAllPrograms } from "@/data/departments";
 import { EVENTS, NEWS } from "@/data/home";
-import { ADMISSION_GUIDES } from "@/data/bahria-guide";
+import { ADMISSION_GUIDES } from "@/data/admission-guides";
 import { ADMISSION_INFO } from "@/data/admissions";
 import { ADMINISTRATION_ENTRIES } from "@/data/administration";
 
@@ -36,6 +36,8 @@ const staticRoutes: { path: string; priority: number; changeFrequency: ChangeFre
   { path: "/downloads", priority: 0.6, changeFrequency: "monthly" },
   { path: "/alumni", priority: 0.5, changeFrequency: "yearly" },
   { path: "/search", priority: 0.4, changeFrequency: "yearly" },
+  { path: "/quick-links", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/campus-map", priority: 0.7, changeFrequency: "monthly" },
   { path: "/complaints", priority: 0.5, changeFrequency: "yearly" },
   { path: "/report-issue", priority: 0.3, changeFrequency: "yearly" },
   { path: "/cookies-policy", priority: 0.3, changeFrequency: "yearly" },

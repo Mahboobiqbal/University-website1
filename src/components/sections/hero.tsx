@@ -1,193 +1,83 @@
 "use client";
 
 import * as React from "react";
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HERO } from "@/data/home";
-import { IMAGES } from "@/data/images";
-import {
-  LinkedinIcon,
-  FacebookIcon,
-  TiktokIcon,
-  YoutubeIcon,
-} from "@/components/ui/social-icons";
 import { useLanguage } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
 
-const SOCIAL_ICONS: Record<string, React.ElementType> = {
-  linkedin: LinkedinIcon,
-  facebook: FacebookIcon,
-  tiktok: TiktokIcon,
-  youtube: YoutubeIcon,
-};
-
-interface Slide {
-  type: "video" | "image";
-  src: string;
-}
-
-const SLIDES: Slide[] = [
-  { type: "video", src: IMAGES.hero.video },
-  ...IMAGES.hero.slides.map((src: string) => ({ type: "image" as const, src })),
-];
-
+/**
+ * Full-bleed hero using a real University of Swat lecture photograph.
+ * A single static image (instead of a rotating carousel) keeps the message
+ * clear, improves load time and guarantees a consistent first impression.
+ */
 export const Hero = () => {
   const { language } = useLanguage();
-  const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused) return;
-    const delay = current === 0 ? 15000 : 6500;
-    const timer = setTimeout(() => {
-      setCurrent((prev) => (prev + 1) % SLIDES.length);
-    }, delay);
-    return () => clearTimeout(timer);
-  }, [current, paused]);
 
   return (
-    <section
-      className="relative min-h-[100svh] w-full overflow-hidden bg-charcoal flex flex-col justify-between"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
+    <section className="relative flex min-h-[720px] h-[85svh] w-full items-center overflow-hidden bg-green">
       <div className="absolute inset-0 z-0">
-        <AnimatePresence initial={false}>
-          <motion.div
-            key={current}
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
-            className="absolute inset-0"
-          >
-            {SLIDES[current].type === "video" ? (
-              <video
-                key={SLIDES[current].src}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                poster="/class-picture.jpg"
-                className="h-full w-full object-cover"
-                aria-label={t(language, "University of Swat student video")}
-              >
-                <source src={SLIDES[current].src} type="video/mp4" />
-              </video>
-            ) : (
-              <Image
-                src={SLIDES[current].src}
-                alt={t(language, "University of Swat campus and Swat Valley")}
-                fill
-                priority={current === 1}
-                className="object-cover"
-                sizes="100vw"
-              />
-            )}
-          </motion.div>
-        </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-r from-charcoal/45 via-charcoal/20 to-charcoal/10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/50 via-charcoal/10 to-charcoal/10" />
+        <Image
+          src="/class-picture.jpg"
+          alt={t(language, "University of Swat students in a lecture")}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        {/* Strong left scrim keeps white text readable over bright photographs */}
+        <div className="absolute inset-0 bg-gradient-to-r from-green/90 via-green/50 to-green/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-green/70 via-transparent to-green/20" />
       </div>
 
-      {/* Main Content Area */}
-      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 flex-1 flex flex-col justify-center pt-28 sm:pt-36 lg:pt-40 xl:pt-[160px] pb-24 text-center">
-        <div className="mx-auto max-w-[980px]">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="mb-5 flex items-center justify-center gap-3 sm:gap-4"
-          >
-            <span aria-hidden="true" className="h-px w-10 sm:w-14 bg-white/60" />
-            <span className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.28em] text-white/85">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="max-w-[720px] py-28 sm:py-32 xl:py-36"
+        >
+          <div className="mb-6 flex items-center gap-3">
+            <span aria-hidden="true" className="h-px w-10 bg-gold sm:w-14" />
+            <span className="text-eyebrow font-semibold uppercase text-white/90">
               {t(language, "University of Swat · Est. 2010")}
             </span>
-          </motion.div>
-          <h1
-            className="font-heading text-[32px] sm:text-[40px] md:text-[48px] lg:text-[54px] xl:text-[58px] font-bold uppercase text-white text-balance leading-[1.05] mb-4 sm:mb-6 tracking-[-0.025em]"
-          >
+          </div>
+
+          <h1 className="font-heading text-display font-semibold tracking-[-0.03em] text-white">
             {t(language, HERO.headline)}
           </h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="mx-auto max-w-[640px] text-base sm:text-lg lg:text-xl text-white/90 mb-4 sm:mb-5 font-light leading-relaxed drop-shadow-sm"
-          >
+
+          <p className="mt-5 max-w-[620px] text-base font-normal leading-relaxed text-white/90 sm:text-lg">
             {t(language, HERO.subtext)}
-          </motion.p>
-          <Link
-            href="/history#student-experience"
-            className="mb-7 inline-flex items-center gap-2 text-sm font-medium text-white underline decoration-white/60 underline-offset-4 transition-colors hover:text-white/80 sm:mb-9"
-          >
-            {t(language, "Explore Our Story")}
-            <ArrowRight aria-hidden="true" size={16} />
-          </Link>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="mx-auto flex max-w-sm flex-col items-stretch gap-3 sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-4"
-          >
-            <Button href="/about" variant="secondary" size="lg" className="w-full sm:w-auto text-center justify-center rounded-xl px-8 sm:px-10 text-base sm:text-lg">
-              {t(language, "Learn More")}
+          </p>
+
+          <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
+            <Button href="/apply" variant="secondary" size="lg" className="justify-center">
+              {t(language, "Apply Now")}
+              <ArrowRight aria-hidden="true" size={17} />
             </Button>
             <Link
               href="/programs"
-              className="inline-flex items-center justify-center px-8 sm:px-10 py-3.5 rounded-xl text-base sm:text-lg font-medium border border-white text-white hover:bg-white hover:text-charcoal transition-colors text-center backdrop-blur-xs bg-black/10 sm:bg-transparent"
+              className="inline-flex items-center justify-center rounded-lg border border-white/80 px-8 py-3 text-base font-medium text-white transition-colors hover:bg-white hover:text-green"
             >
               {t(language, "Explore Programs")}
             </Link>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
 
-      {/* Slide Dots */}
-      <div className="absolute bottom-5 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 sm:gap-3 bg-black/30 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          {SLIDES.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setCurrent(i)}
-              aria-label={`${t(language, "Go to slide")} ${i + 1}`}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === current ? "w-6 sm:w-7 bg-white" : "w-1.5 bg-white/40 hover:bg-white/80"
-              }`}
-            />
-          ))}
-        </div>
-      </div>
-
-      <div className="hidden lg:flex absolute right-5 top-1/2 -translate-y-1/2 z-20 flex-col items-center gap-1">
-        {HERO.social.map((social) => {
-          const Icon = SOCIAL_ICONS[social.icon];
-          return (
-            <Link
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={social.label}
-              className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center hover:bg-white/15 transition-colors text-white"
-            >
-              <Icon className="w-4 h-4" />
-            </Link>
-          );
-        })}
-        <div className="w-px h-10 bg-white/30 my-3" />
-        <Link
-          href="#about"
-          className="flex flex-col items-center gap-1 text-[10px] tracking-widest text-white/70 hover:text-white transition-colors"
-        >
-          {t(language, HERO.scroll)} <ChevronDown className="w-3 h-3" />
-        </Link>
-      </div>
+      <Link
+        href="#about"
+        className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/80 transition-colors hover:text-white sm:flex"
+      >
+        {t(language, HERO.scroll)}
+        <ChevronDown aria-hidden="true" size={16} />
+      </Link>
     </section>
   );
 };

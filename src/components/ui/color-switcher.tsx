@@ -12,14 +12,11 @@ type ThemeColor = {
   hover: string;
 };
 
+// Only official University of Swat colours — arbitrary palettes dilute the brand.
 const COLORS: ThemeColor[] = [
-  { label: "Maroon", brand: "#74201e", hover: "#233623" },
-  { label: "Gold", brand: "#c5a93c", hover: "#8a7423" },
-  { label: "Red", brand: "#ff4f38", hover: "#c93a28" },
-  { label: "Blue", brand: "#3282fb", hover: "#1f5fc2" },
-  { label: "Purple", brand: "#563bfb", hover: "#3d27c4" },
-  { label: "Green", brand: "#27ae60", hover: "#1d8649" },
-  { label: "Orange", brand: "#ff7e02", hover: "#cc6502" },
+  { label: "Maroon", brand: "#74201e", hover: "#5e1917" },
+  { label: "Green", brand: "#1f3624", hover: "#2d4a32" },
+  { label: "Deep Maroon", brand: "#610e13", hover: "#4a0c0a" },
 ];
 
 const STORAGE_KEY = "uos-theme-color";
@@ -93,7 +90,7 @@ export function ColorSwitcher() {
   };
 
   return (
-    <div ref={rootRef} className="fixed right-0 top-[18%] z-[60] max-sm:top-auto max-sm:bottom-24">
+    <div ref={rootRef} className="fixed right-0 top-[28%] z-[60] max-sm:top-auto max-sm:bottom-24">
       <button
         ref={triggerRef}
         type="button"

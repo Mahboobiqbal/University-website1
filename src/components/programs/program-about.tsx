@@ -222,7 +222,7 @@ export function ProgramAbout({ program }: ProgramAboutProps) {
         <section id="overview" className="scroll-mt-36">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-8">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#233623]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-green-2">
                 Degree Overview
               </span>
               <h2 className="mt-1 text-2xl sm:text-3xl lg:text-4xl font-semibold text-charcoal tracking-tight">
@@ -323,7 +323,7 @@ export function ProgramAbout({ program }: ProgramAboutProps) {
               <div className="mt-6 flex flex-col gap-2.5">
                 <Link
                   href={program.departmentHref}
-                  className="inline-flex items-center justify-between rounded-none border border-[#233623] px-4 py-2.5 text-xs font-medium text-[#233623] hover:bg-[#233623] hover:text-white transition-colors"
+                  className="inline-flex items-center justify-between rounded-none border border-green-2 px-4 py-2.5 text-xs font-medium text-green-2 hover:bg-[#233623] hover:text-white transition-colors"
                 >
                   <span>Visit Department Page</span>
                   <ChevronRight className="h-4 w-4" />
@@ -343,7 +343,7 @@ export function ProgramAbout({ program }: ProgramAboutProps) {
         {/* 2. Program Snapshot */}
         <section id="snapshot" className="scroll-mt-36">
           <div className="border-t border-gray-200 pt-12 sm:pt-16">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#233623]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-green-2">
               Quick Facts
             </span>
             <h2 className="mt-1 text-2xl sm:text-3xl font-semibold text-charcoal tracking-tight">
@@ -464,7 +464,7 @@ export function ProgramAbout({ program }: ProgramAboutProps) {
         {/* 3. Enrollment Overview */}
         <section id="enrollment" className="scroll-mt-36">
           <div className="border-t border-gray-200 pt-12 sm:pt-16">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#233623]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-green-2">
               Intake & Capacity
             </span>
             <h2 className="mt-1 text-2xl sm:text-3xl font-semibold text-charcoal tracking-tight">
@@ -510,7 +510,7 @@ export function ProgramAbout({ program }: ProgramAboutProps) {
                           <td className="px-4 py-3 text-xs sm:text-sm text-gray-600">
                             {q.description}
                           </td>
-                          <td className="px-4 py-3 text-right font-semibold text-[#233623]">
+                          <td className="px-4 py-3 text-right font-semibold text-green-2">
                             {q.percentage ?? "As per rule"}
                           </td>
                         </tr>
@@ -523,7 +523,7 @@ export function ProgramAbout({ program }: ProgramAboutProps) {
               {/* Right: Application Mode & Facilities */}
               <div className="lg:col-span-4 space-y-5">
                 <div className="rounded-none border border-gray-200 bg-white p-6 shadow-sm border-t-2 border-t-[#74201e]">
-                  <div className="flex items-center gap-2.5 text-[#233623] font-semibold text-sm">
+                  <div className="flex items-center gap-2.5 text-green-2 font-semibold text-sm">
                     <FileCheck2 className="h-5 w-5" />
                     Application Procedure
                   </div>
@@ -540,7 +540,7 @@ export function ProgramAbout({ program }: ProgramAboutProps) {
                 </div>
 
                 <div className="rounded-none border border-gray-200 bg-white p-6 shadow-sm border-t-2 border-t-[#74201e]">
-                  <div className="flex items-center gap-2.5 text-[#233623] font-semibold text-sm">
+                  <div className="flex items-center gap-2.5 text-green-2 font-semibold text-sm">
                     <Building2 className="h-5 w-5" />
                     Hostel & Transport Network
                   </div>
@@ -556,7 +556,7 @@ export function ProgramAbout({ program }: ProgramAboutProps) {
         {/* 4. Eligibility & Admission Criteria */}
         <section id="eligibility" className="scroll-mt-36">
           <div className="border-t border-gray-200 pt-12 sm:pt-16">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#233623]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-green-2">
               Requirements
             </span>
             <h2 className="mt-1 text-2xl sm:text-3xl font-semibold text-charcoal tracking-tight">
@@ -652,7 +652,7 @@ export function ProgramAbout({ program }: ProgramAboutProps) {
         {/* 5. Curriculum Objectives / Learning Outcomes */}
         <section id="outcomes" className="scroll-mt-36">
           <div className="border-t border-gray-200 pt-12 sm:pt-16">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#233623]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-green-2">
               Educational Goals
             </span>
             <h2 className="mt-1 text-2xl sm:text-3xl font-semibold text-charcoal tracking-tight">
@@ -666,7 +666,7 @@ export function ProgramAbout({ program }: ProgramAboutProps) {
               {details.learningOutcomes.map((outcome, idx) => (
                 <div
                   key={outcome.title}
-                  className="rounded-none border border-gray-200 bg-white p-6 shadow-xs hover:border-[#74201e] hover:shadow-sm transition-all"
+                  className="rounded-none border border-gray-200 bg-white p-6 shadow-xs hover:border-brand hover:shadow-sm transition-all"
                 >
                   <div className="flex items-center justify-between">
                     <span className="flex h-8 w-8 items-center justify-center rounded-none bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
@@ -708,7 +708,7 @@ export function ProgramAbout({ program }: ProgramAboutProps) {
           <div className="border-t border-gray-200 pt-12 sm:pt-16">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#233623]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-green-2">
                   Course Breakdown
                 </span>
                 <h2 className="mt-1 text-2xl sm:text-3xl font-semibold text-charcoal tracking-tight">
@@ -728,7 +728,7 @@ export function ProgramAbout({ program }: ProgramAboutProps) {
                       href={c.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-none border border-gray-300 bg-white px-3.5 py-2 text-xs font-medium text-charcoal shadow-xs hover:border-[#233623] hover:text-[#233623] transition-colors"
+                      className="inline-flex items-center gap-2 rounded-none border border-gray-300 bg-white px-3.5 py-2 text-xs font-medium text-charcoal shadow-xs hover:border-green-2 hover:text-green-2 transition-colors"
                     >
                       <Download className="h-3.5 w-3.5 text-emerald-800" />
                       <span>{c.title.length > 30 ? `${c.title.slice(0, 30)}...` : c.title}</span>
@@ -856,7 +856,7 @@ export function ProgramAbout({ program }: ProgramAboutProps) {
         {/* 7. Professional Pathways / Career Prospects */}
         <section id="careers" className="scroll-mt-36">
           <div className="border-t border-gray-200 pt-12 sm:pt-16">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#233623]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-green-2">
               Future Opportunities
             </span>
             <h2 className="mt-1 text-2xl sm:text-3xl font-semibold text-charcoal tracking-tight">
@@ -921,7 +921,7 @@ export function ProgramAbout({ program }: ProgramAboutProps) {
         </section>
 
         {/* Admissions CTA Banner */}
-        <section className="rounded-none border border-[#233623] bg-gradient-to-br from-[#233623] via-[#17231d] to-[#121c17] p-8 sm:p-12 text-white shadow-lg">
+        <section className="rounded-none border border-green-2 bg-gradient-to-br from-[#233623] via-[#17231d] to-[#121c17] p-8 sm:p-12 text-white shadow-lg">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-1.5 rounded-none bg-white/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#b9d2bd] border border-white/15">
               <Sparkles className="h-3.5 w-3.5 text-[#b9d2bd]" />

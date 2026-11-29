@@ -38,7 +38,7 @@ export default function DepartmentsPage() {
                 <Link
                   key={dept.id}
                   href={dept.href}
-                  className="group rounded-none border border-[#e7e5df] overflow-hidden bg-white hover:border-[#74201e] hover:shadow-md transition-all duration-300"
+                  className="group rounded-none border border-[#e7e5df] overflow-hidden bg-white hover:border-brand hover:shadow-md transition-all duration-300"
                 >
                   <div className="relative h-40 w-full overflow-hidden">
                     <Image

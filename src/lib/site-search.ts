@@ -4,13 +4,13 @@ import {
   ADMISSION_INFO,
   ADMISSION_NOTICES,
 } from "@/data/admissions";
-import { ADMISSION_CATEGORIES } from "@/data/bahria-admissions";
+import { ADMISSION_CATEGORIES } from "@/data/admission-portal";
 import { COMPLAINT_CATEGORIES, COMPLAINT_RECIPIENTS } from "@/data/complaints";
 import { DEPARTMENTS, getAllPrograms, slugifyFacultyName } from "@/data/departments";
 import { getDepartmentFees } from "@/data/department-fees";
 import { FACULTIES } from "@/data/faculties";
 import { DEGREE_PROGRAMS } from "@/data/apply-workflow";
-import { ADMISSION_GUIDES } from "@/data/bahria-guide";
+import { ADMISSION_GUIDES } from "@/data/admission-guides";
 import {
   ABOUT,
   ANNOUNCEMENTS,

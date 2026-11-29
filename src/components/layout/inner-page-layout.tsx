@@ -77,7 +77,7 @@ export const InnerPageLayout: React.FC<InnerPageLayoutProps> = ({
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mx-auto max-w-[1440px] px-4 pb-14 pt-24 sm:px-6 xl:pt-[167px]"
+        className="mx-auto max-w-[1440px] px-4 pb-14 pt-24 sm:px-6 xl:pt-[160px]"
       >
         <nav aria-label="Breadcrumb" className="mb-5">
           <ol className="flex flex-wrap items-center gap-2 text-xs font-medium text-gray-500 sm:text-sm">
@@ -94,11 +94,11 @@ export const InnerPageLayout: React.FC<InnerPageLayoutProps> = ({
                 )}
                 <li>
                   {item.href ? (
-                    <Link href={item.href} className="transition-colors hover:text-[#233623]">
+                    <Link href={item.href} className="transition-colors hover:text-green-2">
                       {item.label}
                     </Link>
                   ) : (
-                    <span aria-current="page" className="text-[#233623]">
+                    <span aria-current="page" className="text-green-2">
                       {item.label}
                     </span>
                   )}

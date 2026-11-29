@@ -49,7 +49,7 @@ export default function EventsPage() {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <span className="absolute left-4 top-4 flex min-w-14 flex-col items-center bg-white px-3 py-2 text-[#233623] shadow-sm">
+                <span className="absolute left-4 top-4 flex min-w-14 flex-col items-center bg-white px-3 py-2 text-green-2 shadow-sm">
                   <span className="text-2xl font-light leading-none">{event.day}</span>
                   <span className="mt-1 text-[10px] font-semibold uppercase tracking-wider">
                     {event.month}

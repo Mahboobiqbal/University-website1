@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { AdmissionRoadmapBahria } from "./bahria-roadmap";
-import { ROADMAPS } from "@/data/bahria-admissions";
+import { AdmissionRoadmap } from "./admission-roadmap";
+import { ROADMAPS } from "@/data/admission-portal";
 
 describe("University of Swat admissions roadmap", () => {
   it("opens a University of Swat campus, its guide links and a programme group", async () => {
@@ -17,7 +17,7 @@ describe("University of Swat admissions roadmap", () => {
     expect(programme).toBeDefined();
     if (!campus || !group || !programme) return;
 
-    render(<AdmissionRoadmapBahria level="undergraduate" />);
+    render(<AdmissionRoadmap level="undergraduate" />);
 
     await user.click(screen.getByRole("button", { name: new RegExp(campus.name, "i") }));
     expect(screen.getByRole("link", { name: /Fee Structure Undergraduate/i })).toBeInTheDocument();
@@ -32,7 +32,7 @@ describe("University of Swat admissions roadmap", () => {
 
   it("filters programmes and shows an empty state", async () => {
     const user = userEvent.setup();
-    render(<AdmissionRoadmapBahria level="masters" />);
+    render(<AdmissionRoadmap level="masters" />);
 
     const input = screen.getByLabelText(/Search programmes, subjects or campuses/i);
     await user.type(input, "computer science");
@@ -45,7 +45,7 @@ describe("University of Swat admissions roadmap", () => {
   });
 
   it("opens a campus supplied by the URL and contains no Shangla campus", () => {
-    render(<AdmissionRoadmapBahria level="phd" initialCampus="main-campus" />);
+    render(<AdmissionRoadmap level="phd" initialCampus="main-campus" />);
     expect(screen.getByRole("link", { name: /Fee Structure PhD/i })).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: /Main Campus, Charbagh/i }).getAttribute("aria-expanded")

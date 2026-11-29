@@ -21,8 +21,8 @@ describe("ColorSwitcher", () => {
     await user.click(trigger);
     expect(screen.getByRole("dialog", { name: "Color Switcher" })).toBeVisible();
 
-    await user.click(screen.getByRole("button", { name: "Select color Blue" }));
-    expect(document.documentElement.style.getPropertyValue("--brand")).toBe("#3282fb");
+    await user.click(screen.getByRole("button", { name: "Select color Green" }));
+    expect(document.documentElement.style.getPropertyValue("--brand")).toBe("#1f3624");
 
     await user.keyboard("{Escape}");
     expect(trigger).toHaveAttribute("aria-expanded", "false");
