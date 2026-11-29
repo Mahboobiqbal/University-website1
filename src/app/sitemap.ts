@@ -38,6 +38,7 @@ const staticRoutes: { path: string; priority: number; changeFrequency: ChangeFre
   { path: "/search", priority: 0.4, changeFrequency: "yearly" },
   { path: "/quick-links", priority: 0.7, changeFrequency: "monthly" },
   { path: "/campus-map", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/partners", priority: 0.7, changeFrequency: "monthly" },
   { path: "/complaints", priority: 0.5, changeFrequency: "yearly" },
   { path: "/report-issue", priority: 0.3, changeFrequency: "yearly" },
   { path: "/cookies-policy", priority: 0.3, changeFrequency: "yearly" },

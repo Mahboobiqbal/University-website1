@@ -255,3 +255,15 @@ One bottom-right cluster only: chatbot mascot + language + high-contrast switche
   background, matching the requested highlight style in the university green.
   Final re-verification after these tweaks: build, typecheck, lint, 28/28 unit tests and 10/10 e2e
   all pass.
+- **Trusted Partners:** added `src/data/partners.ts` with **48 verified organisations** sourced from
+  the official ORIC MoU PDF (2018–2024) and 2026 UoS news pages. Homepage section with 8 featured
+  cards plus `/partners` directory with search and category filters; added to nav, Quick Links,
+  sitemap and axe route list.
+- **Alumni:** added three named SE graduates from the user (Syed Syab Ahmad Shah with photo and bio
+  from syab.tech; Mahboob Iqbal and Khalil Ur Rahman with initials avatars) to the homepage carousel
+  and a new alumni spotlight on `/alumni`. Header contrast toggle icon changed from `Eye` to the
+  standard `Contrast` icon. All three now use real photos supplied by the alumni (LinkedIn /
+  GitHub avatars), resized locally to small JPEGs.
+- **Mega-menu restyle:** header dropdown redesigned after the MenteeAI pattern — a wide dark-green
+  rounded panel with a centred eyebrow, headline, description and two pill CTAs, followed by the
+  column links in white on the same dark surface.

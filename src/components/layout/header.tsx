@@ -13,7 +13,7 @@ import {
   Globe,
   UserRound,
   ChevronDown,
-  Eye,
+  Contrast,
   GraduationCap,
   ArrowRight,
 } from "lucide-react";
@@ -387,7 +387,7 @@ export const Header = () => {
                 highContrast ? "text-brand" : atHeroTop ? "text-white/90" : "text-charcoal"
                 )}
               >
-                <Eye size={19} strokeWidth={ICON_STROKE} />
+                <Contrast size={19} strokeWidth={ICON_STROKE} />
               </button>
             </div>
 
@@ -887,30 +887,50 @@ const MegaPanel = ({
       className="fixed left-1/2 -translate-x-1/2 z-40 w-[min(94vw,1280px)]"
     >
       <div
-        className="nav-scroll overflow-y-auto rounded-lg border border-gray-100 bg-white shadow-2xl"
+        className="nav-scroll overflow-y-auto rounded-2xl border border-white/10 bg-green text-white shadow-2xl"
         style={{ maxHeight: `calc(100vh - ${top + 20}px)` }}
       >
+        <div className="border-b border-white/10 px-6 py-7 text-center sm:px-10 sm:py-8">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/60">
+            {t(language, "University of Swat")}
+          </p>
+          <h3 className="mx-auto mt-2 max-w-3xl text-2xl font-semibold leading-tight sm:text-3xl">
+            {t(language, content.promo.title)}
+          </h3>
+          <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-white/70">
+            {t(language, content.promo.text)}
+          </p>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <Link
+              href={content.promo.href}
+              onClick={onNavigate}
+              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-green transition-colors hover:bg-white/90"
+            >
+              {t(language, content.promo.button)} <ArrowRight size={14} strokeWidth={ICON_STROKE} />
+            </Link>
+            <Link
+              href="/departments"
+              onClick={onNavigate}
+              className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              {t(language, "Explore Departments")} <ArrowRight size={14} strokeWidth={ICON_STROKE} />
+            </Link>
+          </div>
+        </div>
+
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
           {content.columns.map((col, i) => (
-            <div key={i} className="p-5 lg:p-6 border-r border-gray-100">
-              <h3
-                className="text-[13px] font-semibold uppercase tracking-[0.08em] mb-3 pb-2 border-b border-gray-100"
-                style={{ color: "var(--brand)" }}
-              >
+            <div key={i} className="border-b border-white/10 p-5 lg:border-b-0 lg:border-r lg:p-6">
+              <h4 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55">
                 {t(language, col.heading)}
-              </h3>
+              </h4>
               <ul className="space-y-1.5">
                 {col.links.map((link, j) => (
                   <li key={j}>
                     <Link
                       href={link.href}
                       onClick={onNavigate}
-                      className="block py-0.5 text-[15px] leading-[1.45] text-gray-600 transition-colors"
-                      style={pathname === link.href ? { color: "var(--brand)", fontWeight: 500 } : undefined}
-                      onMouseEnter={(e) => { e.currentTarget.style.color = "var(--brand)"; }}
-                      onMouseLeave={(e) => {
-                        if (pathname !== link.href) e.currentTarget.style.color = "";
-                      }}
+                      className={`block py-0.5 text-[13px] leading-[1.45] text-white/80 transition-colors hover:text-white ${pathname === link.href ? "font-semibold text-white" : ""}`}
                     >
                       {t(language, link.label)}
                     </Link>
@@ -920,25 +940,17 @@ const MegaPanel = ({
             </div>
           ))}
           {content.resources && (
-            <div className="p-5 lg:p-6 border-r border-gray-100">
-              <h3
-                className="text-[13px] font-semibold uppercase tracking-[0.08em] mb-3 pb-2 border-b border-gray-100"
-                style={{ color: "var(--brand)" }}
-              >
+            <div className="border-t border-white/10 p-5 lg:border-r lg:border-t-0 lg:p-6">
+              <h4 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55">
                 {t(language, content.resources.heading)}
-              </h3>
+              </h4>
               <ul className="space-y-1.5">
                 {content.resources.links.map((link, j) => (
                   <li key={j}>
                     <Link
                       href={link.href}
                       onClick={onNavigate}
-                      className="block py-0.5 text-[15px] leading-[1.45] text-gray-600 transition-colors"
-                      style={pathname === link.href ? { color: "var(--brand)", fontWeight: 500 } : undefined}
-                      onMouseEnter={(e) => { e.currentTarget.style.color = "var(--brand)"; }}
-                      onMouseLeave={(e) => {
-                        if (pathname !== link.href) e.currentTarget.style.color = "";
-                      }}
+                      className={`block py-0.5 text-[13px] leading-[1.45] text-white/80 transition-colors hover:text-white ${pathname === link.href ? "font-semibold text-white" : ""}`}
                     >
                       {t(language, link.label)}
                     </Link>
@@ -947,30 +959,9 @@ const MegaPanel = ({
               </ul>
             </div>
           )}
-          <div className="p-5 lg:p-6 bg-gray-50 flex flex-col justify-center">
-            <Image
-              src={content.promo.image}
-              alt={t(language, content.promo.title)}
-              width={400}
-              height={200}
-              className="w-full h-32 object-cover rounded-md mb-3"
-              loading="lazy"
-            />
-            <h3 className="text-[16px] font-medium text-charcoal mb-1.5">{t(language, content.promo.title)}</h3>
-            <p className="text-[14px] text-gray-500 mb-3 leading-relaxed">{t(language, content.promo.text)}</p>
-            <Link
-              href={content.promo.href}
-              onClick={onNavigate}
-              className="inline-flex items-center gap-1 text-xs font-medium transition-colors"
-              style={{ color: "var(--brand)" }}
-            >
-              {t(language, content.promo.button)} <ArrowRight size={13} strokeWidth={ICON_STROKE} />
-            </Link>
-          </div>
         </div>
       </div>
     </motion.div>
   );
 };
-
 export default Header;

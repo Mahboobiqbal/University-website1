@@ -67,6 +67,7 @@ export const QUICK_LINKS: QuickLink[] = [
   { label: "Office 365", href: `${OFFICIAL}/office-365/`, category: "Online Services", description: "Microsoft 365 access for university users.", external: true },
   { label: "ORIC", href: "/research", category: "Research", description: "Research, innovation and commercialisation." },
   { label: "PQR", href: `${OFFICIAL}/pqr/`, category: "Online Services", description: "Pakistan Qualification Register verification.", external: true },
+  { label: "Partners & MoUs", href: "/partners", category: "Services", description: "Verified academic, industry and community partners of the university." },
   { label: "Professional Development", href: "/professional-development", category: "Students", description: "Workshops, short courses and skills pathways." },
   { label: "Programs", href: "/programs", category: "Academics", description: "All undergraduate and postgraduate programs." },
   { label: "QEC", href: `${OFFICIAL}/quality-enhancement-cell/`, category: "Administration", description: "Quality Enhancement Cell.", external: true },

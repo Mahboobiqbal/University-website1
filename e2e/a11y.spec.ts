@@ -9,6 +9,7 @@ const routes = [
   "/department/physics",
   "/quick-links",
   "/campus-map",
+  "/partners",
   "/decision-desk",
   "/whisper-map",
   "/login",

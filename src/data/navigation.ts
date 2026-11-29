@@ -10,6 +10,7 @@ export const NAVIGATION = {
   topBar: {
     links: [
       { label: "Newsroom", href: "/news" },
+      { label: "Partners", href: "/partners" },
       { label: "Campus Map", href: "/campus-map" },
       { label: "Quick Links", href: "/quick-links" },
       { label: "Announcements", href: "/announcements" },
