@@ -303,6 +303,27 @@ export const Header = () => {
           !atHeroTop && !highContrast && "shadow-lg"
         )}
       >
+        <div className="relative z-20 flex h-7 items-center overflow-hidden bg-brand text-white">
+          <div className="animate-marquee flex w-max whitespace-nowrap">
+            {[0, 1].map((copy) => (
+              <span key={copy} className="flex items-center" aria-hidden={copy === 1}>
+                {[
+                  "🎓 Admissions Open for Fall 2026 — apply now",
+                  "Scholarships & financial aid available",
+                  "49 academic programs across 22 teaching departments",
+                  "Main Campus Charbagh · Women Campus",
+                  "Learn with relevance — University of Swat",
+                ].map((message) => (
+                  <span key={message} className="mx-6 text-[10px] font-semibold uppercase tracking-[0.16em]">
+                    {message}
+                    <span aria-hidden="true" className="ml-6 text-white/50">✦</span>
+                  </span>
+                ))}
+              </span>
+            ))}
+          </div>
+        </div>
+
         <div
           aria-hidden="true"
           className={cn(
@@ -876,6 +897,24 @@ const MegaPanel = ({
   onNavigate?: () => void;
 }) => {
   if (!content) return null;
+
+  const rows = [
+    ...content.columns.flatMap((col) =>
+      col.links.map((link) => ({
+        title: link.label,
+        description: col.heading,
+        href: link.href,
+      }))
+    ),
+    ...(content.resources
+      ? content.resources.links.map((link) => ({
+          title: link.label,
+          description: content.resources!.heading,
+          href: link.href,
+        }))
+      : []),
+  ].slice(0, 8);
+
   return (
     <motion.div
       data-nav-root
@@ -887,78 +926,54 @@ const MegaPanel = ({
       className="fixed left-1/2 -translate-x-1/2 z-40 w-[min(94vw,1280px)]"
     >
       <div
-        className="nav-scroll overflow-y-auto rounded-2xl border border-white/10 bg-green text-white shadow-2xl"
+        className="nav-scroll overflow-y-auto rounded-2xl border border-gray-100 bg-white px-6 py-7 shadow-2xl sm:px-9 sm:py-8"
         style={{ maxHeight: `calc(100vh - ${top + 20}px)` }}
       >
-        <div className="border-b border-white/10 px-6 py-7 text-center sm:px-10 sm:py-8">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/60">
-            {t(language, "University of Swat")}
-          </p>
-          <h3 className="mx-auto mt-2 max-w-3xl text-2xl font-semibold leading-tight sm:text-3xl">
-            {t(language, content.promo.title)}
-          </h3>
-          <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-white/70">
-            {t(language, content.promo.text)}
-          </p>
-          <div className="mt-5 flex flex-wrap justify-center gap-3">
+        <div className="grid gap-8 lg:grid-cols-[280px_1fr] lg:gap-12">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-soft">
+              Under the UoS umbrella
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+              {t(language, content.promo.text)}
+            </p>
             <Link
               href={content.promo.href}
               onClick={onNavigate}
-              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-green transition-colors hover:bg-white/90"
+              className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-charcoal underline decoration-brand/60 underline-offset-4 transition-colors hover:text-brand"
             >
-              {t(language, content.promo.button)} <ArrowRight size={14} strokeWidth={ICON_STROKE} />
-            </Link>
-            <Link
-              href="/departments"
-              onClick={onNavigate}
-              className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              {t(language, "Explore Departments")} <ArrowRight size={14} strokeWidth={ICON_STROKE} />
+              {t(language, content.promo.button)} <ArrowRight size={15} />
             </Link>
           </div>
-        </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-          {content.columns.map((col, i) => (
-            <div key={i} className="border-b border-white/10 p-5 lg:border-b-0 lg:border-r lg:p-6">
-              <h4 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55">
-                {t(language, col.heading)}
-              </h4>
-              <ul className="space-y-1.5">
-                {col.links.map((link, j) => (
-                  <li key={j}>
-                    <Link
-                      href={link.href}
-                      onClick={onNavigate}
-                      className={`block py-0.5 text-[13px] leading-[1.45] text-white/80 transition-colors hover:text-white ${pathname === link.href ? "font-semibold text-white" : ""}`}
-                    >
-                      {t(language, link.label)}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          {content.resources && (
-            <div className="border-t border-white/10 p-5 lg:border-r lg:border-t-0 lg:p-6">
-              <h4 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55">
-                {t(language, content.resources.heading)}
-              </h4>
-              <ul className="space-y-1.5">
-                {content.resources.links.map((link, j) => (
-                  <li key={j}>
-                    <Link
-                      href={link.href}
-                      onClick={onNavigate}
-                      className={`block py-0.5 text-[13px] leading-[1.45] text-white/80 transition-colors hover:text-white ${pathname === link.href ? "font-semibold text-white" : ""}`}
-                    >
-                      {t(language, link.label)}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <ul className="divide-y divide-line border-y border-line">
+            {rows.map((row, i) => (
+              <li key={`${row.title}-${i}`}>
+                <Link
+                  href={row.href}
+                  onClick={onNavigate}
+                  className="group flex items-center gap-3 py-3.5 sm:gap-4"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 shrink-0 bg-gray-300 transition-colors group-hover:bg-brand"
+                  />
+                  <span
+                    className={`shrink-0 text-sm font-semibold text-charcoal transition-colors group-hover:text-brand ${pathname === row.href ? "text-brand" : ""}`}
+                  >
+                    {t(language, row.title)}
+                  </span>
+                  <span className="hidden truncate text-sm text-ink-soft sm:block">
+                    {t(language, row.description)}
+                  </span>
+                  <ArrowRight
+                    size={16}
+                    className="ml-auto shrink-0 text-gray-300 transition-all group-hover:translate-x-1 group-hover:text-brand"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </motion.div>
