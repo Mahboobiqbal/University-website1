@@ -72,8 +72,8 @@ export const Hero = () => {
                 muted
                 loop
                 playsInline
-                preload="auto"
-                // poster="/class-picture.jpg"
+                preload="metadata"
+                poster="/class-picture.jpg"
                 className="h-full w-full object-cover"
                 aria-label={t(language, "University of Swat student video")}
               >

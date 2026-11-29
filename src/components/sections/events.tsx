@@ -4,7 +4,7 @@ import * as React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { EVENTS } from "@/data/home";
 import { useLanguage } from "@/components/providers/language-provider";
 import { t, tDate } from "@/lib/i18n";
@@ -12,7 +12,19 @@ import { t, tDate } from "@/lib/i18n";
 export const EventsSection = () => {
   const { language } = useLanguage();
   const scrollerRef = React.useRef<HTMLDivElement>(null);
-  const [paused, setPaused] = React.useState(false);
+  const [userPaused, setUserPaused] = React.useState(false);
+  const [hoverPaused, setHoverPaused] = React.useState(false);
+  const [reducedMotion, setReducedMotion] = React.useState(false);
+
+  React.useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReducedMotion(mq.matches);
+    sync();
+    mq.addEventListener?.("change", sync);
+    return () => mq.removeEventListener?.("change", sync);
+  }, []);
+
+  const paused = userPaused || hoverPaused || reducedMotion;
 
   const scrollBy = React.useCallback((dir: number) => {
     const el = scrollerRef.current;
@@ -20,15 +32,15 @@ export const EventsSection = () => {
     const amount = Math.max(el.clientWidth * 0.8, 320);
     const maxScroll = el.scrollWidth - el.clientWidth;
     if (dir > 0 && el.scrollLeft >= maxScroll - 10) {
-      el.scrollTo({ left: 0, behavior: "smooth" });
+      el.scrollTo({ left: 0, behavior: reducedMotion ? "auto" : "smooth" });
       return;
     }
     if (dir < 0 && el.scrollLeft <= 10) {
-      el.scrollTo({ left: maxScroll, behavior: "smooth" });
+      el.scrollTo({ left: maxScroll, behavior: reducedMotion ? "auto" : "smooth" });
       return;
     }
-    el.scrollBy({ left: dir * amount, behavior: "smooth" });
-  }, []);
+    el.scrollBy({ left: dir * amount, behavior: reducedMotion ? "auto" : "smooth" });
+  }, [reducedMotion]);
 
   React.useEffect(() => {
     if (paused) return;
@@ -56,6 +68,15 @@ export const EventsSection = () => {
           <div className="flex items-center gap-3">
             <button
               type="button"
+              onClick={() => setUserPaused((v) => !v)}
+              aria-label={userPaused ? t(language, "Play events carousel") : t(language, "Pause events carousel")}
+              aria-pressed={userPaused}
+              className="inline-flex h-11 w-11 items-center justify-center border border-gray-300 text-charcoal transition-colors hover:border-brand hover:bg-brand hover:text-white"
+            >
+              {userPaused ? <Play size={18} /> : <Pause size={18} />}
+            </button>
+            <button
+              type="button"
               onClick={() => scrollBy(-1)}
               aria-label={t(language, "Previous events")}
               className="hidden h-11 w-11 items-center justify-center border border-gray-300 text-charcoal transition-colors hover:border-brand hover:bg-brand hover:text-white sm:inline-flex"
@@ -75,11 +96,15 @@ export const EventsSection = () => {
 
         <div
           ref={scrollerRef}
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          onFocusCapture={() => setPaused(true)}
-          onBlurCapture={() => setPaused(false)}
-          className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [&::-webkit-scrollbar]:hidden"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={t(language, EVENTS.heading)}
+          tabIndex={0}
+          onMouseEnter={() => setHoverPaused(true)}
+          onMouseLeave={() => setHoverPaused(false)}
+          onFocusCapture={() => setHoverPaused(true)}
+          onBlurCapture={() => setHoverPaused(false)}
+          className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand [&::-webkit-scrollbar]:hidden"
           style={{ scrollbarWidth: "none" }}
         >
           {EVENTS.items.map((event, i) => (

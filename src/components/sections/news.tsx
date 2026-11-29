@@ -95,7 +95,7 @@ export const NewsSection = () => {
                 <div className="relative h-40 overflow-hidden bg-[#233623]">
                   <Image
                     src={item.image}
-                    alt=""
+                    alt={t(language, item.title)}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"

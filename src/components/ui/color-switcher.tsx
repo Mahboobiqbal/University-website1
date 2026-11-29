@@ -48,6 +48,8 @@ export function ColorSwitcher() {
   const { language } = useOptionalLanguage();
   const [open, setOpen] = React.useState(false);
   const [active, setActive] = React.useState(COLORS[0].brand);
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  const triggerRef = React.useRef<HTMLButtonElement>(null);
 
   React.useEffect(() => {
     const sync = () => {
@@ -61,6 +63,25 @@ export function ColorSwitcher() {
     return () => observer.disconnect();
   }, []);
 
+  React.useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
   const applyColor = (color: ThemeColor) => {
     setActive(color.brand);
     try {
@@ -72,20 +93,27 @@ export function ColorSwitcher() {
   };
 
   return (
-    <div className="fixed right-0 top-[18%] z-[60]">
+    <div ref={rootRef} className="fixed right-0 top-[18%] z-[60] max-sm:top-auto max-sm:bottom-24">
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? t(language, "Close color switcher") : t(language, "Open color switcher")}
-        className="flex h-11 w-11 items-center justify-center rounded-l-md bg-brand text-white shadow-lg transition-colors hover:bg-brand-hover"
+        aria-expanded={open}
+        aria-controls="color-switcher-panel"
+        className="flex h-11 w-11 items-center justify-center rounded-l-md bg-brand text-white shadow-lg transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
       >
         {open ? <X size={20} /> : <Palette size={20} />}
       </button>
 
       <div
+        id="color-switcher-panel"
+        role="dialog"
+        aria-label={t(language, "Color Switcher")}
+        aria-hidden={!open}
         className={cn(
-          "absolute right-12 top-1/2 w-64 -translate-y-1/2 rounded-lg border border-gray-200 bg-white p-4 shadow-2xl transition-all duration-300",
-          open ? "visible translate-x-0 opacity-100" : "invisible translate-x-4 opacity-0"
+          "absolute right-12 top-1/2 w-64 -translate-y-1/2 rounded-lg border border-gray-200 bg-white p-4 shadow-2xl transition-all duration-300 max-sm:top-auto max-sm:bottom-0 max-sm:translate-y-0",
+          open ? "visible translate-x-0 opacity-100" : "invisible pointer-events-none translate-x-4 opacity-0"
         )}
       >
         <h3 className="mb-4 text-center text-sm font-semibold uppercase tracking-[0.12em] text-charcoal">
@@ -102,7 +130,7 @@ export function ColorSwitcher() {
                 title={color.label}
                 onClick={() => applyColor(color)}
                 className={cn(
-                  "flex h-10 w-10 items-center justify-center rounded-full border-2 transition-transform hover:scale-110",
+                  "flex h-10 w-10 items-center justify-center rounded-full border-2 transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2",
                   selected ? "border-charcoal scale-110" : "border-transparent"
                 )}
                 style={{ backgroundColor: color.brand }}
