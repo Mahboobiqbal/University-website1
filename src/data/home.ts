@@ -234,7 +234,7 @@ export const ALUMNI: {
       role: "BS Software Engineering (2020–24) · Founder, MenteE",
       quote:
         "At MenteE we build AI for Humanity — open research, reproducible methods and useful systems, published as we go.",
-      image: "/alumni/syab.jpg",
+      image: "/alumni/syab-linkedin.jpg",
       links: [
         { label: "Portfolio", href: "https://syab.tech/" },
         { label: "MenteE", href: "https://www.menteeai.org/" },
