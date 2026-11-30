@@ -156,7 +156,7 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
           aria-hidden="true"
         />
         <motion.div
-          className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#74201e]/40 blur-[110px]"
+          className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-brand/40 blur-[110px]"
           animate={reduceMotion ? undefined : { x: [0, 40, 0], y: [0, -18, 0] }}
           transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
           aria-hidden="true"
@@ -576,7 +576,7 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
                       variants={fadeUp}
                       className="group relative overflow-hidden border border-[#e7e5df] bg-[#233623] text-white shadow-[0_18px_40px_rgba(35,54,35,0.18)]"
                     >
-                      <div className="pointer-events-none absolute -left-20 -top-24 h-72 w-72 rounded-full bg-[#74201e]/35 blur-[100px] transition-transform duration-700 group-hover:scale-125" aria-hidden="true" />
+                      <div className="pointer-events-none absolute -left-20 -top-24 h-72 w-72 rounded-full bg-brand/35 blur-[100px] transition-transform duration-700 group-hover:scale-125" aria-hidden="true" />
                       <div className="pointer-events-none absolute -bottom-24 -right-16 h-64 w-64 rounded-full bg-[#b9d2bd]/15 blur-[90px]" aria-hidden="true" />
                       <div
                         className="pointer-events-none absolute inset-0 opacity-30"

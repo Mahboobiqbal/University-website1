@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { ProgrammeDetailBahria } from "./bahria-programme-detail";
-import { ROADMAPS } from "@/data/bahria-admissions";
+import { ProgrammeDetail } from "./programme-detail";
+import { ROADMAPS } from "@/data/admission-portal";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/admissions/undergraduate/main-campus/bs-computer-science",
@@ -20,7 +20,7 @@ describe("University of Swat programme details", () => {
     if (!campus || !group || !programme) return;
 
     render(
-      <ProgrammeDetailBahria
+      <ProgrammeDetail
         level="undergraduate"
         campus={campus}
         group={group}

@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, GraduationCap, UsersRound } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ExternalLink, GraduationCap, UsersRound } from "lucide-react";
 import { InnerPageLayout } from "@/components/layout/inner-page-layout";
+import { ALUMNI } from "@/data/home";
 
 export const metadata = {
   title: "Alumni | University of Swat",
@@ -48,6 +50,76 @@ export default function AlumniPage() {
             </div>
           </div>
         </section>
+        <section className="border-t border-line px-6 py-12 sm:px-10 lg:px-14">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
+            Alumni spotlight
+          </p>
+          <h2 className="mt-3 text-3xl font-semibold text-charcoal md:text-4xl">
+            Software Engineering graduates
+          </h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">
+            Graduates of the University of Swat working in software engineering, artificial
+            intelligence and teaching.
+          </p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {ALUMNI.stories.slice(0, 3).map((alumnus) => (
+              <article
+                key={alumnus.name}
+                className="flex gap-4 rounded-lg border border-line bg-white p-5"
+              >
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-green">
+                  {alumnus.image ? (
+                    <Image
+                      src={alumnus.image}
+                      alt={alumnus.name}
+                      fill
+                      className="object-cover"
+                      sizes="64px"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center text-lg font-semibold text-white">
+                      {alumnus.initials ?? alumnus.name.charAt(0)}
+                    </div>
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <h3 className="font-semibold text-charcoal">
+                    {alumnus.links?.length ? (
+                      <a
+                        href={alumnus.links[0].href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 hover:text-brand"
+                      >
+                        {alumnus.name} <ArrowUpRight aria-hidden="true" size={14} />
+                      </a>
+                    ) : (
+                      alumnus.name
+                    )}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-soft">{alumnus.role}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-soft">{alumnus.quote}</p>
+                  {alumnus.links && alumnus.links.length > 0 && (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {alumnus.links.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-full border border-brand px-2.5 py-1 text-[11px] font-medium text-brand hover:bg-brand hover:text-white"
+                        >
+                          {link.label} <ArrowUpRight aria-hidden="true" size={11} />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section className="grid gap-4 border-t border-gray-200 px-6 py-8 sm:grid-cols-2 sm:px-10 lg:px-14">
           <Link
             href="/news"

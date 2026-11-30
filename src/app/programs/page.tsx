@@ -59,8 +59,8 @@ export default async function ProgramsPage({ searchParams }: ProgramsPageProps) 
                 aria-current={active ? "page" : undefined}
                 className={`rounded-none border px-5 py-2 text-sm font-medium transition-colors ${
                   active
-                    ? "border-[#74201e] bg-[#74201e] text-white"
-                    : "border-gray-200 text-gray-600 hover:border-[#74201e] hover:text-[#74201e]"
+                    ? "border-brand bg-brand text-white"
+                    : "border-gray-200 text-gray-600 hover:border-brand hover:text-brand"
                 }`}
               >
                 {filter.label}
@@ -75,7 +75,7 @@ export default async function ProgramsPage({ searchParams }: ProgramsPageProps) 
               <Link
                 key={`${program.departmentId}-${program.slug}`}
                 href={program.href}
-                className="group flex min-h-40 flex-col justify-between border border-gray-200 bg-white p-5 transition-all duration-300 hover:border-[#74201e] hover:shadow-[0_12px_30px_rgba(35,54,35,0.08)]"
+                className="group flex min-h-40 flex-col justify-between border border-gray-200 bg-white p-5 transition-all duration-300 hover:border-brand hover:shadow-[0_12px_30px_rgba(35,54,35,0.08)]"
               >
                 <div>
                   <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand">

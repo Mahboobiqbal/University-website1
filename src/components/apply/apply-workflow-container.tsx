@@ -35,9 +35,12 @@ const STEPS = [
   { id: 6, title: "Submit", icon: Send },
 ];
 
-export function ApplyWorkflowContainer() {
+export function ApplyWorkflowContainer({ initialProgramId }: { initialProgramId?: string } = {}) {
   const [currentStep, setCurrentStep] = React.useState(1);
-  const [formData, setFormData] = React.useState<ApplicationFormData>(INITIAL_APPLICATION_STATE);
+  const [formData, setFormData] = React.useState<ApplicationFormData>(() => ({
+    ...INITIAL_APPLICATION_STATE,
+    ...(initialProgramId ? { firstChoiceProgramId: initialProgramId } : {}),
+  }));
   const [copiedField, setCopiedField] = React.useState<string | null>(null);
   const [photoPreview, setPhotoPreview] = React.useState<string | null>(null);
   const [receiptPreview, setReceiptPreview] = React.useState<string | null>(null);
@@ -229,15 +232,15 @@ export function ApplyWorkflowContainer() {
                   disabled={!isPast && !isActive}
                   className={`group flex items-center gap-1 sm:gap-1.5 transition-all select-none shrink-0 ${
                     isActive
-                      ? "text-[#74201e] font-semibold scale-105"
+                      ? "text-brand font-semibold scale-105"
                       : isPast
-                      ? "text-[#233623] hover:text-[#74201e] cursor-pointer"
+                      ? "text-green-2 hover:text-brand cursor-pointer"
                       : "text-gray-400 cursor-not-allowed opacity-60"
                   }`}
                 >
                   <span
                     className={`text-[10px] sm:text-[11px] font-mono transition-colors ${
-                      isActive ? "text-[#74201e] font-bold" : isPast ? "text-[#233623]" : "text-gray-400"
+                      isActive ? "text-brand font-bold" : isPast ? "text-green-2" : "text-gray-400"
                     }`}
                   >
                     0{s.id}.
@@ -260,7 +263,7 @@ export function ApplyWorkflowContainer() {
           {/* Subtle percentage & current step indicator */}
           <div className="flex justify-between items-center text-[11px] text-gray-500 pt-1.5 px-0.5 font-light">
             <span>Step {currentStep} of {STEPS.length}</span>
-            <span className="font-mono text-[#74201e] font-medium">
+            <span className="font-mono text-brand font-medium">
               {Math.round(((currentStep - 1) / (STEPS.length - 1)) * 100)}% Completed
             </span>
           </div>
@@ -299,13 +302,13 @@ export function ApplyWorkflowContainer() {
               </div>
               <div className="flex-1 space-y-2">
                 <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal">
-                  Applicant Photograph <span className="text-[#74201e]">*</span>
+                  Applicant Photograph <span className="text-brand">*</span>
                 </label>
                 <p className="text-xs text-gray-500 font-light">
                   Recent passport size photograph with blue/white background (Max 2MB, JPG or PNG format).
                 </p>
                 <div className="flex items-center gap-3">
-                  <label className="cursor-pointer inline-flex items-center gap-2 border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-charcoal hover:border-[#74201e] hover:text-[#74201e] transition-colors shadow-2xs">
+                  <label className="cursor-pointer inline-flex items-center gap-2 border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-charcoal hover:border-brand hover:text-brand transition-colors shadow-2xs">
                     <Upload className="h-3.5 w-3.5" />
                     Upload Image
                     <input
@@ -326,21 +329,21 @@ export function ApplyWorkflowContainer() {
 
             {/* Applicant Personal Credentials */}
             <div>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-[#74201e] border-b border-gray-200 pb-2 mb-4">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-brand border-b border-gray-200 pb-2 mb-4">
                 1.1 Applicant Identity
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 text-sm">
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Full Name (As per SSC Certificate) <span className="text-[#74201e]">*</span>
+                    Full Name (As per SSC Certificate) <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="Full Name (As per SSC Certificate)"
                     type="text"
                     value={formData.applicantName}
                     onChange={(e) => updateField("applicantName", e.target.value)}
                     placeholder="e.g. Muhammad Asif Khan"
                     className={`w-full border px-3 py-2 text-sm outline-none transition-colors ${
-                      formErrors.applicantName ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-[#74201e]"
+                      formErrors.applicantName ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-brand"
                     }`}
                   />
                   {formErrors.applicantName && (
@@ -350,15 +353,15 @@ export function ApplyWorkflowContainer() {
 
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    National CNIC / Form-B Number <span className="text-[#74201e]">*</span>
+                    National CNIC / Form-B Number <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="National CNIC / Form-B Number"
                     type="text"
                     value={formData.applicantCnic}
                     onChange={(e) => updateField("applicantCnic", e.target.value)}
                     placeholder="15602-XXXXXXX-X"
                     className={`w-full border px-3 py-2 text-sm outline-none transition-colors ${
-                      formErrors.applicantCnic ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-[#74201e]"
+                      formErrors.applicantCnic ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-brand"
                     }`}
                   />
                   {formErrors.applicantCnic && (
@@ -368,14 +371,14 @@ export function ApplyWorkflowContainer() {
 
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Date of Birth <span className="text-[#74201e]">*</span>
+                    Date of Birth <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="Date of Birth"
                     type="date"
                     value={formData.applicantDob}
                     onChange={(e) => updateField("applicantDob", e.target.value)}
                     className={`w-full border px-3 py-2 text-sm outline-none transition-colors ${
-                      formErrors.applicantDob ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-[#74201e]"
+                      formErrors.applicantDob ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-brand"
                     }`}
                   />
                   {formErrors.applicantDob && (
@@ -385,13 +388,13 @@ export function ApplyWorkflowContainer() {
 
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Gender <span className="text-[#74201e]">*</span>
+                    Gender <span className="text-brand">*</span>
                   </label>
-                  <select
+                  <select aria-label="Gender"
                     value={formData.gender}
                     onChange={(e) => updateField("gender", e.target.value as ApplicationFormData["gender"])}
                     className={`w-full border px-3 py-2 text-sm outline-none transition-colors ${
-                      formErrors.gender ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-[#74201e]"
+                      formErrors.gender ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-brand"
                     }`}
                   >
                     <option value="">Select Gender</option>
@@ -406,14 +409,14 @@ export function ApplyWorkflowContainer() {
 
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    District of Domicile <span className="text-[#74201e]">*</span>
+                    District of Domicile <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="District of Domicile"
                     type="text"
                     value={formData.domicileDistrict}
                     onChange={(e) => updateField("domicileDistrict", e.target.value)}
                     placeholder="e.g. Swat / Malakand / Dir"
-                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#74201e]"
+                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-brand"
                   />
                 </div>
 
@@ -421,10 +424,10 @@ export function ApplyWorkflowContainer() {
                   <label className="block text-xs font-medium text-charcoal mb-1">
                     Blood Group
                   </label>
-                  <select
+                  <select aria-label="Blood Group"
                     value={formData.bloodGroup}
                     onChange={(e) => updateField("bloodGroup", e.target.value)}
-                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#74201e]"
+                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-brand"
                   >
                     <option value="">Select Blood Group</option>
                     <option value="A+">A+</option>
@@ -442,21 +445,21 @@ export function ApplyWorkflowContainer() {
 
             {/* Father / Guardian Information */}
             <div>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-[#74201e] border-b border-gray-200 pb-2 mb-4">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-brand border-b border-gray-200 pb-2 mb-4">
                 1.2 Father / Guardian Credentials
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 text-sm">
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Father&apos;s Name <span className="text-[#74201e]">*</span>
+                    Father&apos;s Name <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="Father&apos;s Name"
                     type="text"
                     value={formData.fatherName}
                     onChange={(e) => updateField("fatherName", e.target.value)}
                     placeholder="e.g. Zahir Shah"
                     className={`w-full border px-3 py-2 text-sm outline-none transition-colors ${
-                      formErrors.fatherName ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-[#74201e]"
+                      formErrors.fatherName ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-brand"
                     }`}
                   />
                   {formErrors.fatherName && (
@@ -466,15 +469,15 @@ export function ApplyWorkflowContainer() {
 
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Father&apos;s CNIC Number <span className="text-[#74201e]">*</span>
+                    Father&apos;s CNIC Number <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="Father&apos;s CNIC Number"
                     type="text"
                     value={formData.fatherCnic}
                     onChange={(e) => updateField("fatherCnic", e.target.value)}
                     placeholder="15602-XXXXXXX-X"
                     className={`w-full border px-3 py-2 text-sm outline-none transition-colors ${
-                      formErrors.fatherCnic ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-[#74201e]"
+                      formErrors.fatherCnic ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-brand"
                     }`}
                   />
                   {formErrors.fatherCnic && (
@@ -484,14 +487,14 @@ export function ApplyWorkflowContainer() {
 
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Father&apos;s Mobile Number <span className="text-[#74201e]">*</span>
+                    Father&apos;s Mobile Number <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="Father&apos;s Mobile Number"
                     type="tel"
                     value={formData.fatherPhone}
                     onChange={(e) => updateField("fatherPhone", e.target.value)}
                     placeholder="03XX-XXXXXXX"
-                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#74201e]"
+                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-brand"
                   />
                 </div>
 
@@ -499,12 +502,12 @@ export function ApplyWorkflowContainer() {
                   <label className="block text-xs font-medium text-charcoal mb-1">
                     Guardian Name (If different from Father)
                   </label>
-                  <input
+                  <input aria-label="Guardian Name (If different from Father)"
                     type="text"
                     value={formData.guardianName}
                     onChange={(e) => updateField("guardianName", e.target.value)}
                     placeholder="e.g. Uncle / Brother Name"
-                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#74201e]"
+                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-brand"
                   />
                 </div>
 
@@ -512,12 +515,12 @@ export function ApplyWorkflowContainer() {
                   <label className="block text-xs font-medium text-charcoal mb-1">
                     Relationship with Guardian
                   </label>
-                  <input
+                  <input aria-label="Relationship with Guardian"
                     type="text"
                     value={formData.guardianRelation}
                     onChange={(e) => updateField("guardianRelation", e.target.value)}
                     placeholder="e.g. Brother, Uncle"
-                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#74201e]"
+                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-brand"
                   />
                 </div>
 
@@ -525,12 +528,12 @@ export function ApplyWorkflowContainer() {
                   <label className="block text-xs font-medium text-charcoal mb-1">
                     Emergency Contact Number
                   </label>
-                  <input
+                  <input aria-label="Emergency Contact Number"
                     type="tel"
                     value={formData.emergencyContact}
                     onChange={(e) => updateField("emergencyContact", e.target.value)}
                     placeholder="03XX-XXXXXXX"
-                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#74201e]"
+                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-brand"
                   />
                 </div>
               </div>
@@ -538,21 +541,21 @@ export function ApplyWorkflowContainer() {
 
             {/* Contact & Residential Details */}
             <div>
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-[#74201e] border-b border-gray-200 pb-2 mb-4">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-brand border-b border-gray-200 pb-2 mb-4">
                 1.3 Communication & Address
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm">
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Applicant Personal Mobile Phone <span className="text-[#74201e]">*</span>
+                    Applicant Personal Mobile Phone <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="Applicant Personal Mobile Phone"
                     type="tel"
                     value={formData.applicantPhone}
                     onChange={(e) => updateField("applicantPhone", e.target.value)}
                     placeholder="0300-1234567"
                     className={`w-full border px-3 py-2 text-sm outline-none transition-colors ${
-                      formErrors.applicantPhone ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-[#74201e]"
+                      formErrors.applicantPhone ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-brand"
                     }`}
                   />
                   {formErrors.applicantPhone && (
@@ -562,20 +565,20 @@ export function ApplyWorkflowContainer() {
 
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Applicant Email Address <span className="text-[#74201e]">*</span>
+                    Applicant Email Address <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="Applicant Email Address"
                     type="email"
                     value={formData.applicantEmail}
                     onChange={(e) => updateField("applicantEmail", e.target.value)}
                     placeholder="applicant@gmail.com"
-                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#74201e]"
+                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-brand"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Permanent Address (As on CNIC / Domicile) <span className="text-[#74201e]">*</span>
+                    Permanent Address (As on CNIC / Domicile) <span className="text-brand">*</span>
                   </label>
                   <textarea
                     rows={2}
@@ -583,7 +586,7 @@ export function ApplyWorkflowContainer() {
                     onChange={(e) => updateField("permanentAddress", e.target.value)}
                     placeholder="Village / Mohallah, Post Office, Tehsil and District..."
                     className={`w-full border px-3 py-2 text-sm outline-none transition-colors ${
-                      formErrors.permanentAddress ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-[#74201e]"
+                      formErrors.permanentAddress ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-brand"
                     }`}
                   />
                   {formErrors.permanentAddress && (
@@ -600,7 +603,7 @@ export function ApplyWorkflowContainer() {
                     value={formData.postalAddress}
                     onChange={(e) => updateField("postalAddress", e.target.value)}
                     placeholder="Leave blank if identical to Permanent Address"
-                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#74201e]"
+                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-brand"
                   />
                 </div>
               </div>
@@ -611,7 +614,7 @@ export function ApplyWorkflowContainer() {
               <button
                 type="button"
                 onClick={nextStep}
-                className="inline-flex items-center gap-2 bg-[#74201e] px-6 py-2.5 text-xs font-medium uppercase tracking-wider text-white hover:bg-[#5e1917] transition-colors"
+                className="inline-flex items-center gap-2 bg-brand px-6 py-2.5 text-xs font-medium uppercase tracking-wider text-white hover:bg-[#5e1917] transition-colors"
               >
                 Proceed to Academic Marks
                 <ArrowRight className="h-4 w-4" />
@@ -638,11 +641,11 @@ export function ApplyWorkflowContainer() {
             {/* FSc / HSSC Information */}
             <div className="border border-gray-200 p-5 bg-[#fafaf8]">
               <div className="flex items-center justify-between border-b border-gray-200 pb-3 mb-4">
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-[#74201e] flex items-center gap-2">
-                  <GraduationCap className="h-4 w-4 text-[#74201e]" />
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-brand flex items-center gap-2">
+                  <GraduationCap className="h-4 w-4 text-brand" />
                   2.1 Intermediate (FSc / HSSC / FA / DAE / A-Level)
                 </h3>
-                <span className="text-[11px] bg-[#74201e]/10 text-[#74201e] px-2 py-0.5 font-medium">
+                <span className="text-[11px] bg-brand/10 text-brand px-2 py-0.5 font-medium">
                   Primary Basis for BS Merit
                 </span>
               </div>
@@ -650,12 +653,12 @@ export function ApplyWorkflowContainer() {
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 text-sm">
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Intermediate Discipline / Group <span className="text-[#74201e]">*</span>
+                    Intermediate Discipline / Group <span className="text-brand">*</span>
                   </label>
-                  <select
+                  <select aria-label="Intermediate Discipline / Group"
                     value={formData.hsscGroup}
                     onChange={(e) => updateField("hsscGroup", e.target.value)}
-                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#74201e]"
+                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-brand"
                   >
                     <option value="Pre-Medical">FSc Pre-Medical</option>
                     <option value="Pre-Engineering">FSc Pre-Engineering</option>
@@ -670,25 +673,25 @@ export function ApplyWorkflowContainer() {
 
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Educational Board / University <span className="text-[#74201e]">*</span>
+                    Educational Board / University <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="Educational Board / University"
                     type="text"
                     value={formData.hsscBoard}
                     onChange={(e) => updateField("hsscBoard", e.target.value)}
                     placeholder="e.g. BISE Saidu Sharif Swat"
-                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#74201e]"
+                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-brand"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Passing Year <span className="text-[#74201e]">*</span>
+                    Passing Year <span className="text-brand">*</span>
                   </label>
-                  <select
+                  <select aria-label="Passing Year"
                     value={formData.hsscPassingYear}
                     onChange={(e) => updateField("hsscPassingYear", e.target.value)}
-                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#74201e]"
+                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-brand"
                   >
                     <option value="2026">2026 (Annual)</option>
                     <option value="2025">2025</option>
@@ -699,15 +702,15 @@ export function ApplyWorkflowContainer() {
 
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Board Roll Number <span className="text-[#74201e]">*</span>
+                    Board Roll Number <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="Board Roll Number"
                     type="text"
                     value={formData.hsscRollNo}
                     onChange={(e) => updateField("hsscRollNo", e.target.value)}
                     placeholder="e.g. 543210"
                     className={`w-full border px-3 py-2 text-sm outline-none transition-colors ${
-                      formErrors.hsscRollNo ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-[#74201e]"
+                      formErrors.hsscRollNo ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-brand"
                     }`}
                   />
                   {formErrors.hsscRollNo && (
@@ -717,27 +720,27 @@ export function ApplyWorkflowContainer() {
 
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Total Marks <span className="text-[#74201e]">*</span>
+                    Total Marks <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="Total Marks"
                     type="number"
                     value={formData.hsscTotalMarks}
                     onChange={(e) => updateField("hsscTotalMarks", Number(e.target.value) || "")}
-                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#74201e]"
+                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-brand"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Obtained Marks <span className="text-[#74201e]">*</span>
+                    Obtained Marks <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="Obtained Marks"
                     type="number"
                     value={formData.hsscObtainedMarks}
                     onChange={(e) => updateField("hsscObtainedMarks", Number(e.target.value) || "")}
                     placeholder="e.g. 950"
                     className={`w-full border px-3 py-2 text-sm outline-none transition-colors ${
-                      formErrors.hsscObtainedMarks ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-[#74201e]"
+                      formErrors.hsscObtainedMarks ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-brand"
                     }`}
                   />
                   {formErrors.hsscObtainedMarks && (
@@ -749,7 +752,7 @@ export function ApplyWorkflowContainer() {
                   <span className="text-xs font-medium text-charcoal">
                     Calculated FSc Percentage:
                   </span>
-                  <span className="font-heading text-base font-semibold text-[#74201e]">
+                  <span className="font-heading text-base font-semibold text-brand">
                     {computedHsscPercentage ? `${computedHsscPercentage}%` : "—"}
                   </span>
                 </div>
@@ -759,8 +762,8 @@ export function ApplyWorkflowContainer() {
             {/* SSC (Matriculation) Information */}
             <div className="border border-gray-200 p-5 bg-[#fafaf8]">
               <div className="flex items-center justify-between border-b border-gray-200 pb-3 mb-4">
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-[#74201e] flex items-center gap-2">
-                  <BookOpen className="h-4 w-4 text-[#74201e]" />
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-brand flex items-center gap-2">
+                  <BookOpen className="h-4 w-4 text-brand" />
                   2.2 Secondary School Certificate (SSC / Matric / O-Level)
                 </h3>
               </div>
@@ -768,41 +771,41 @@ export function ApplyWorkflowContainer() {
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 text-sm">
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Matric Educational Board <span className="text-[#74201e]">*</span>
+                    Matric Educational Board <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="Matric Educational Board"
                     type="text"
                     value={formData.sscBoard}
                     onChange={(e) => updateField("sscBoard", e.target.value)}
                     placeholder="e.g. BISE Saidu Sharif Swat"
-                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#74201e]"
+                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-brand"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Passing Year <span className="text-[#74201e]">*</span>
+                    Passing Year <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="Passing Year"
                     type="text"
                     value={formData.sscPassingYear}
                     onChange={(e) => updateField("sscPassingYear", e.target.value)}
                     placeholder="2024"
-                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#74201e]"
+                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-brand"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Board Roll Number <span className="text-[#74201e]">*</span>
+                    Board Roll Number <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="Board Roll Number"
                     type="text"
                     value={formData.sscRollNo}
                     onChange={(e) => updateField("sscRollNo", e.target.value)}
                     placeholder="e.g. 123456"
                     className={`w-full border px-3 py-2 text-sm outline-none transition-colors ${
-                      formErrors.sscRollNo ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-[#74201e]"
+                      formErrors.sscRollNo ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-brand"
                     }`}
                   />
                   {formErrors.sscRollNo && (
@@ -812,27 +815,27 @@ export function ApplyWorkflowContainer() {
 
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Total Marks <span className="text-[#74201e]">*</span>
+                    Total Marks <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="Total Marks"
                     type="number"
                     value={formData.sscTotalMarks}
                     onChange={(e) => updateField("sscTotalMarks", Number(e.target.value) || "")}
-                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#74201e]"
+                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-brand"
                   />
                 </div>
 
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Obtained Marks <span className="text-[#74201e]">*</span>
+                    Obtained Marks <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="Obtained Marks"
                     type="number"
                     value={formData.sscObtainedMarks}
                     onChange={(e) => updateField("sscObtainedMarks", Number(e.target.value) || "")}
                     placeholder="e.g. 980"
                     className={`w-full border px-3 py-2 text-sm outline-none transition-colors ${
-                      formErrors.sscObtainedMarks ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-[#74201e]"
+                      formErrors.sscObtainedMarks ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-brand"
                     }`}
                   />
                   {formErrors.sscObtainedMarks && (
@@ -844,7 +847,7 @@ export function ApplyWorkflowContainer() {
                   <span className="text-xs font-medium text-charcoal">
                     SSC Percentage:
                   </span>
-                  <span className="font-heading text-base font-semibold text-[#74201e]">
+                  <span className="font-heading text-base font-semibold text-brand">
                     {computedSscPercentage ? `${computedSscPercentage}%` : "—"}
                   </span>
                 </div>
@@ -864,7 +867,7 @@ export function ApplyWorkflowContainer() {
               <button
                 type="button"
                 onClick={nextStep}
-                className="inline-flex items-center gap-2 bg-[#74201e] px-6 py-2.5 text-xs font-medium uppercase tracking-wider text-white hover:bg-[#5e1917] transition-colors"
+                className="inline-flex items-center gap-2 bg-brand px-6 py-2.5 text-xs font-medium uppercase tracking-wider text-white hover:bg-[#5e1917] transition-colors"
               >
                 Proceed to Program Selection
                 <ArrowRight className="h-4 w-4" />
@@ -891,12 +894,12 @@ export function ApplyWorkflowContainer() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-[#fafaf8] p-5 border border-gray-200">
               <div>
                 <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-1">
-                  Admission Seat Quota <span className="text-[#74201e]">*</span>
+                  Admission Seat Quota <span className="text-brand">*</span>
                 </label>
-                <select
+                <select aria-label="Admission Seat Quota"
                   value={formData.quotaCategory}
                   onChange={(e) => updateField("quotaCategory", e.target.value as ApplicationFormData["quotaCategory"])}
-                  className="w-full border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#74201e]"
+                  className="w-full border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand"
                 >
                   <option value="Open Merit">Open Merit (All Khyber Pakhtunkhwa)</option>
                   <option value="District Swat Quota">District Swat Local Quota</option>
@@ -916,7 +919,7 @@ export function ApplyWorkflowContainer() {
                   id="hafizCheck"
                   checked={formData.hafizQuran}
                   onChange={(e) => updateField("hafizQuran", e.target.checked)}
-                  className="h-4 w-4 rounded-none text-[#74201e] border-gray-300 focus:ring-[#74201e]"
+                  className="h-4 w-4 rounded-none text-brand border-gray-300 focus:ring-[#74201e]"
                 />
                 <label htmlFor="hafizCheck" className="text-xs text-charcoal select-none">
                   <span className="font-medium">Hafiz-e-Quran Applicant</span>
@@ -929,8 +932,8 @@ export function ApplyWorkflowContainer() {
 
             {/* Primary Program Selection */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#74201e] mb-2">
-                1st Preference Program (Primary Choice) <span className="text-[#74201e]">*</span>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-brand mb-2">
+                1st Preference Program (Primary Choice) <span className="text-brand">*</span>
               </label>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                 {DEGREE_PROGRAMS.map((prog) => {
@@ -942,16 +945,16 @@ export function ApplyWorkflowContainer() {
                       onClick={() => updateField("firstChoiceProgramId", prog.id)}
                       className={`cursor-pointer border p-4 transition-all relative ${
                         isSelected
-                          ? "border-[#74201e] bg-[#74201e]/5 ring-1 ring-[#74201e]"
+                          ? "border-brand bg-brand/5 ring-1 ring-[#74201e]"
                           : "border-gray-200 bg-white hover:border-gray-400"
                       }`}
                     >
                       <div className="flex items-start justify-between">
-                        <span className="font-mono text-xs font-semibold text-[#74201e] bg-gray-100 px-1.5 py-0.5">
+                        <span className="font-mono text-xs font-semibold text-brand bg-gray-100 px-1.5 py-0.5">
                           {prog.code}
                         </span>
                         {isSelected && (
-                          <span className="text-[10px] bg-[#74201e] text-white px-1.5 py-0.5 font-medium uppercase">
+                          <span className="text-[10px] bg-brand text-white px-1.5 py-0.5 font-medium uppercase">
                             Selected
                           </span>
                         )}
@@ -979,10 +982,10 @@ export function ApplyWorkflowContainer() {
               <label className="block text-xs font-semibold uppercase tracking-wider text-charcoal mb-2">
                 2nd Preference Program (Optional)
               </label>
-              <select
+              <select aria-label="2nd Preference Program (Optional)"
                 value={formData.secondChoiceProgramId}
                 onChange={(e) => updateField("secondChoiceProgramId", e.target.value)}
-                className="w-full md:w-1/2 border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-[#74201e]"
+                className="w-full md:w-1/2 border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-brand"
               >
                 <option value="">None (Apply for 1st choice only)</option>
                 {DEGREE_PROGRAMS.filter((p) => p.id !== formData.firstChoiceProgramId).map((prog) => (
@@ -997,7 +1000,7 @@ export function ApplyWorkflowContainer() {
             {selectedFirstProg && (
               <div className="bg-[#fafaf8] border-l-4 border-l-[#74201e] p-4 border border-gray-200">
                 <div className="flex items-start gap-3">
-                  <Info className="h-5 w-5 text-[#74201e] shrink-0 mt-0.5" />
+                  <Info className="h-5 w-5 text-brand shrink-0 mt-0.5" />
                   <div>
                     <h5 className="text-xs font-semibold uppercase tracking-wider text-charcoal">
                       Eligibility Criteria: {selectedFirstProg.name}
@@ -1023,7 +1026,7 @@ export function ApplyWorkflowContainer() {
               <button
                 type="button"
                 onClick={nextStep}
-                className="inline-flex items-center gap-2 bg-[#74201e] px-6 py-2.5 text-xs font-medium uppercase tracking-wider text-white hover:bg-[#5e1917] transition-colors"
+                className="inline-flex items-center gap-2 bg-brand px-6 py-2.5 text-xs font-medium uppercase tracking-wider text-white hover:bg-[#5e1917] transition-colors"
               >
                 Proceed to Fee Payment
                 <ArrowRight className="h-4 w-4" />
@@ -1055,13 +1058,13 @@ export function ApplyWorkflowContainer() {
                     Official Fee Challan Voucher
                   </div>
                   <div className="font-heading text-lg font-semibold text-charcoal mt-0.5">
-                    Challan No: <span className="font-mono text-[#74201e]">{formData.challanNumber}</span>
+                    Challan No: <span className="font-mono text-brand">{formData.challanNumber}</span>
                   </div>
                 </div>
 
                 <div className="bg-white border border-gray-200 px-4 py-2 text-right">
                   <div className="text-[10px] uppercase tracking-wider text-gray-500">Total Payable Amount</div>
-                  <div className="font-heading text-xl font-bold text-[#74201e]">
+                  <div className="font-heading text-xl font-bold text-brand">
                     PKR {(formData.applicationProcessingFee + formData.prospectusFee).toLocaleString()}
                   </div>
                   <div className="text-[10px] text-gray-400">Non-Refundable Processing Fee</div>
@@ -1084,7 +1087,7 @@ export function ApplyWorkflowContainer() {
                   </div>
                   <div className="flex justify-between py-1 font-semibold text-charcoal text-sm pt-2">
                     <span>Total Amount</span>
-                    <span className="text-[#74201e]">PKR {(formData.applicationProcessingFee + formData.prospectusFee).toLocaleString()}</span>
+                    <span className="text-brand">PKR {(formData.applicationProcessingFee + formData.prospectusFee).toLocaleString()}</span>
                   </div>
                 </div>
 
@@ -1114,7 +1117,7 @@ export function ApplyWorkflowContainer() {
                     <button
                       type="button"
                       onClick={() => copyToClipboard(formData.bankAccountNumber, "acc")}
-                      className="text-[11px] text-[#74201e] hover:underline flex items-center gap-1"
+                      className="text-[11px] text-brand hover:underline flex items-center gap-1"
                     >
                       <Copy className="h-3 w-3" />
                       {copiedField === "acc" ? "Copied" : "Copy"}
@@ -1129,7 +1132,7 @@ export function ApplyWorkflowContainer() {
                     <button
                       type="button"
                       onClick={() => copyToClipboard(formData.bankIban, "iban")}
-                      className="text-[11px] text-[#74201e] hover:underline flex items-center gap-1"
+                      className="text-[11px] text-brand hover:underline flex items-center gap-1"
                     >
                       <Copy className="h-3 w-3" />
                       {copiedField === "iban" ? "Copied" : "Copy"}
@@ -1141,7 +1144,7 @@ export function ApplyWorkflowContainer() {
               {/* Payment Instructions Accordion */}
               <div className="bg-white p-4 border border-gray-200 text-xs text-gray-700 space-y-2">
                 <div className="font-semibold text-charcoal uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-                  <Info className="h-4 w-4 text-[#74201e]" />
+                  <Info className="h-4 w-4 text-brand" />
                   How to Pay Your Fee:
                 </div>
                 <ol className="list-decimal list-inside space-y-1 text-gray-600 font-light pl-1">
@@ -1163,20 +1166,20 @@ export function ApplyWorkflowContainer() {
 
             {/* Proof of Payment Submission Form */}
             <div className="border border-gray-200 p-6 bg-white space-y-5">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-[#74201e] border-b border-gray-200 pb-2">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-brand border-b border-gray-200 pb-2">
                 Upload Transaction Details & Screenshot
               </h3>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 text-sm">
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Payment Channel Used <span className="text-[#74201e]">*</span>
+                    Payment Channel Used <span className="text-brand">*</span>
                   </label>
-                  <select
+                  <select aria-label="Payment Channel Used"
                     value={formData.paymentMethod}
                     onChange={(e) => updateField("paymentMethod", e.target.value as ApplicationFormData["paymentMethod"])}
                     className={`w-full border px-3 py-2 text-sm outline-none transition-colors ${
-                      formErrors.paymentMethod ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-[#74201e]"
+                      formErrors.paymentMethod ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-brand"
                     }`}
                   >
                     <option value="">Select Channel</option>
@@ -1192,15 +1195,15 @@ export function ApplyWorkflowContainer() {
 
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Transaction ID / Reference / Scroll No. <span className="text-[#74201e]">*</span>
+                    Transaction ID / Reference / Scroll No. <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="Transaction ID / Reference / Scroll No."
                     type="text"
                     value={formData.transactionReferenceId}
                     onChange={(e) => updateField("transactionReferenceId", e.target.value)}
                     placeholder="e.g. TID-9876543210"
                     className={`w-full border px-3 py-2 text-sm outline-none transition-colors ${
-                      formErrors.transactionReferenceId ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-[#74201e]"
+                      formErrors.transactionReferenceId ? "border-red-500 bg-red-50/20" : "border-gray-300 focus:border-brand"
                     }`}
                   />
                   {formErrors.transactionReferenceId && (
@@ -1210,13 +1213,13 @@ export function ApplyWorkflowContainer() {
 
                 <div>
                   <label className="block text-xs font-medium text-charcoal mb-1">
-                    Payment Date <span className="text-[#74201e]">*</span>
+                    Payment Date <span className="text-brand">*</span>
                   </label>
-                  <input
+                  <input aria-label="Payment Date"
                     type="date"
                     value={formData.paymentDate}
                     onChange={(e) => updateField("paymentDate", e.target.value)}
-                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#74201e]"
+                    className="w-full border border-gray-300 px-3 py-2 text-sm outline-none focus:border-brand"
                   />
                 </div>
               </div>
@@ -1224,9 +1227,9 @@ export function ApplyWorkflowContainer() {
               {/* Upload Screenshot Area */}
               <div>
                 <label className="block text-xs font-medium text-charcoal mb-2">
-                  Transaction Screenshot / Bank Stamp Deposit Slip <span className="text-[#74201e]">*</span>
+                  Transaction Screenshot / Bank Stamp Deposit Slip <span className="text-brand">*</span>
                 </label>
-                <div className="border-2 border-dashed border-gray-300 p-6 text-center hover:border-[#74201e] transition-colors bg-[#fafaf8]">
+                <div className="border-2 border-dashed border-gray-300 p-6 text-center hover:border-brand transition-colors bg-[#fafaf8]">
                   {receiptPreview ? (
                     <div className="space-y-3">
                       <div className="relative h-44 max-w-sm mx-auto border border-gray-300 overflow-hidden bg-white">
@@ -1240,7 +1243,7 @@ export function ApplyWorkflowContainer() {
                       <div className="text-xs text-emerald-700 font-medium">
                         ✓ {formData.feeReceiptFileName}
                       </div>
-                      <label className="cursor-pointer inline-flex items-center gap-1.5 border border-gray-300 bg-white px-3 py-1 text-xs text-charcoal hover:border-[#74201e]">
+                      <label className="cursor-pointer inline-flex items-center gap-1.5 border border-gray-300 bg-white px-3 py-1 text-xs text-charcoal hover:border-brand">
                         Replace Screenshot
                         <input
                           type="file"
@@ -1259,7 +1262,7 @@ export function ApplyWorkflowContainer() {
                       <p className="text-[11px] text-gray-500 font-light">
                         Clear image of Easypaisa/JazzCash confirmation screen, online banking receipt, or stamped bank teller slip (Max 5MB).
                       </p>
-                      <label className="cursor-pointer inline-flex items-center gap-2 bg-[#74201e] px-4 py-2 text-xs font-medium text-white hover:bg-[#5e1917] transition-colors shadow-xs">
+                      <label className="cursor-pointer inline-flex items-center gap-2 bg-brand px-4 py-2 text-xs font-medium text-white hover:bg-[#5e1917] transition-colors shadow-xs">
                         <Upload className="h-3.5 w-3.5" />
                         Select Screenshot File
                         <input
@@ -1291,7 +1294,7 @@ export function ApplyWorkflowContainer() {
               <button
                 type="button"
                 onClick={nextStep}
-                className="inline-flex items-center gap-2 bg-[#74201e] px-6 py-2.5 text-xs font-medium uppercase tracking-wider text-white hover:bg-[#5e1917] transition-colors"
+                className="inline-flex items-center gap-2 bg-brand px-6 py-2.5 text-xs font-medium uppercase tracking-wider text-white hover:bg-[#5e1917] transition-colors"
               >
                 Proceed to Final Review
                 <ArrowRight className="h-4 w-4" />
@@ -1325,12 +1328,12 @@ export function ApplyWorkflowContainer() {
               {/* Personal Profile Summary */}
               <div className="border border-gray-200 p-5 bg-[#fafaf8]">
                 <div className="flex items-center justify-between border-b border-gray-200 pb-2 mb-3">
-                  <h3 className="font-semibold text-xs uppercase tracking-wider text-[#74201e]">
+                  <h3 className="font-semibold text-xs uppercase tracking-wider text-brand">
                     1. Applicant & Guardian Credentials
                   </h3>
                   <button
                     onClick={() => setCurrentStep(1)}
-                    className="text-xs text-[#74201e] hover:underline font-medium"
+                    className="text-xs text-brand hover:underline font-medium"
                   >
                     Edit Section
                   </button>
@@ -1379,12 +1382,12 @@ export function ApplyWorkflowContainer() {
               {/* Academic Qualifications Summary */}
               <div className="border border-gray-200 p-5 bg-[#fafaf8]">
                 <div className="flex items-center justify-between border-b border-gray-200 pb-2 mb-3">
-                  <h3 className="font-semibold text-xs uppercase tracking-wider text-[#74201e]">
+                  <h3 className="font-semibold text-xs uppercase tracking-wider text-brand">
                     2. Academic Record & Marks
                   </h3>
                   <button
                     onClick={() => setCurrentStep(2)}
-                    className="text-xs text-[#74201e] hover:underline font-medium"
+                    className="text-xs text-brand hover:underline font-medium"
                   >
                     Edit Section
                   </button>
@@ -1398,7 +1401,7 @@ export function ApplyWorkflowContainer() {
                     <div className="space-y-1 text-gray-600">
                       <div>Discipline: <strong className="text-charcoal">{formData.hsscGroup}</strong></div>
                       <div>Board: {formData.hsscBoard} (Roll No: {formData.hsscRollNo})</div>
-                      <div>Marks: <strong className="text-[#74201e]">{formData.hsscObtainedMarks} / {formData.hsscTotalMarks}</strong> ({computedHsscPercentage}%)</div>
+                      <div>Marks: <strong className="text-brand">{formData.hsscObtainedMarks} / {formData.hsscTotalMarks}</strong> ({computedHsscPercentage}%)</div>
                     </div>
                   </div>
 
@@ -1409,7 +1412,7 @@ export function ApplyWorkflowContainer() {
                     <div className="space-y-1 text-gray-600">
                       <div>Board: {formData.sscBoard} (Roll No: {formData.sscRollNo})</div>
                       <div>Passing Year: {formData.sscPassingYear}</div>
-                      <div>Marks: <strong className="text-[#74201e]">{formData.sscObtainedMarks} / {formData.sscTotalMarks}</strong> ({computedSscPercentage}%)</div>
+                      <div>Marks: <strong className="text-brand">{formData.sscObtainedMarks} / {formData.sscTotalMarks}</strong> ({computedSscPercentage}%)</div>
                     </div>
                   </div>
                 </div>
@@ -1418,12 +1421,12 @@ export function ApplyWorkflowContainer() {
               {/* Chosen Programs Summary */}
               <div className="border border-gray-200 p-5 bg-[#fafaf8]">
                 <div className="flex items-center justify-between border-b border-gray-200 pb-2 mb-3">
-                  <h3 className="font-semibold text-xs uppercase tracking-wider text-[#74201e]">
+                  <h3 className="font-semibold text-xs uppercase tracking-wider text-brand">
                     3. Applied Academic Programs & Quota
                   </h3>
                   <button
                     onClick={() => setCurrentStep(3)}
-                    className="text-xs text-[#74201e] hover:underline font-medium"
+                    className="text-xs text-brand hover:underline font-medium"
                   >
                     Edit Section
                   </button>
@@ -1461,12 +1464,12 @@ export function ApplyWorkflowContainer() {
               {/* Fee Payment Evidence Summary */}
               <div className="border border-gray-200 p-5 bg-[#fafaf8]">
                 <div className="flex items-center justify-between border-b border-gray-200 pb-2 mb-3">
-                  <h3 className="font-semibold text-xs uppercase tracking-wider text-[#74201e]">
+                  <h3 className="font-semibold text-xs uppercase tracking-wider text-brand">
                     4. Fee Deposit Information
                   </h3>
                   <button
                     onClick={() => setCurrentStep(4)}
-                    className="text-xs text-[#74201e] hover:underline font-medium"
+                    className="text-xs text-brand hover:underline font-medium"
                   >
                     Edit Section
                   </button>
@@ -1508,7 +1511,7 @@ export function ApplyWorkflowContainer() {
                       id="decCheck"
                       checked={formData.declarationAgreed}
                       onChange={(e) => updateField("declarationAgreed", e.target.checked)}
-                      className="mt-0.5 h-4 w-4 rounded-none text-[#74201e] border-gray-300 focus:ring-[#74201e]"
+                      className="mt-0.5 h-4 w-4 rounded-none text-brand border-gray-300 focus:ring-[#74201e]"
                     />
                     <label htmlFor="decCheck" className="text-xs text-gray-600 leading-relaxed select-none">
                       I solemnly affirm that the statements made and documents uploaded in this application are correct and complete to the best of my knowledge. I understand that any false declaration or forged document will result in immediate cancellation of my admission and forfeiture of fees.
@@ -1524,7 +1527,7 @@ export function ApplyWorkflowContainer() {
                       id="termsCheck"
                       checked={formData.termsAgreed}
                       onChange={(e) => updateField("termsAgreed", e.target.checked)}
-                      className="mt-0.5 h-4 w-4 rounded-none text-[#74201e] border-gray-300 focus:ring-[#74201e]"
+                      className="mt-0.5 h-4 w-4 rounded-none text-brand border-gray-300 focus:ring-[#74201e]"
                     />
                     <label htmlFor="termsCheck" className="text-xs text-gray-600 leading-relaxed select-none">
                       I agree to abide by the University of Swat Statutes, Code of Conduct, and Admission Regulations as promulgated from time to time.
@@ -1552,7 +1555,7 @@ export function ApplyWorkflowContainer() {
                 type="button"
                 onClick={handleFinalSubmit}
                 disabled={isSubmitting}
-                className="inline-flex items-center gap-2 bg-[#74201e] px-8 py-3 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#5e1917] transition-all shadow-sm disabled:opacity-60"
+                className="inline-flex items-center gap-2 bg-brand px-8 py-3 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#5e1917] transition-all shadow-sm disabled:opacity-60"
               >
                 {isSubmitting ? (
                   <>
@@ -1622,7 +1625,7 @@ export function ApplyWorkflowContainer() {
               <div className="grid grid-cols-2 gap-4 text-xs">
                 <div>
                   <span className="text-gray-500 block text-[10px]">Application ID:</span>
-                  <span className="font-mono text-base font-bold text-[#74201e]">
+                  <span className="font-mono text-base font-bold text-brand">
                     {formData.applicationId}
                   </span>
                 </div>
@@ -1667,7 +1670,7 @@ export function ApplyWorkflowContainer() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="flex-1 inline-flex items-center justify-center gap-2 bg-[#74201e] px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-white hover:bg-[#5e1917] transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-2 bg-brand px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-white hover:bg-[#5e1917] transition-colors"
                 >
                   <Printer className="h-4 w-4" />
                   Print Application Docket
@@ -1684,7 +1687,7 @@ export function ApplyWorkflowContainer() {
             {/* Next Steps for Candidate */}
             <div className="max-w-2xl mx-auto border-l-4 border-l-[#74201e] bg-[#fafaf8] p-5 border border-gray-200 space-y-3">
               <h4 className="font-semibold text-xs uppercase tracking-wider text-charcoal flex items-center gap-2">
-                <AlertCircle className="h-4 w-4 text-[#74201e]" />
+                <AlertCircle className="h-4 w-4 text-brand" />
                 Next Steps for Candidates
               </h4>
               <ul className="text-xs text-gray-600 font-light space-y-1.5 list-disc list-inside">

@@ -181,7 +181,7 @@ export const NEWS = {
       officialHref: "https://uswat.edu.pk/2026/11/seminar-on-anti-drug-awareness/",
     },
     {
-      title: "University of Swat and NCHD launch �?oEach One Teach One�?? literacy initiative",
+      title: "University of Swat and NCHD launch 'Each One Teach One' literacy initiative",
       date: "12",
       month: "Nov 2026",
       excerpt:
@@ -209,11 +209,51 @@ export const LIFE = {
   },
 };
 
-export const ALUMNI = {
+export interface AlumniStory {
+  name: string;
+  role: string;
+  quote: string;
+  image?: string;
+  initials?: string;
+  href?: string;
+  links?: { label: string; href: string }[];
+}
+
+export const ALUMNI: {
+  label: string;
+  heading: string;
+  cta: { label: string; href: string };
+  stories: AlumniStory[];
+} = {
   label: "Alumni",
   heading: "Our Alumni",
   cta: { label: "Discover More Alumni", href: "/alumni" },
   stories: [
+    {
+      name: "Syed Syab Ahmad Shah",
+      role: "BS Software Engineering (2020–24) · Founder, MenteE",
+      quote:
+        "At MenteE we build AI for Humanity — open research, reproducible methods and useful systems, published as we go.",
+      image: "/alumni/syab-linkedin.jpg",
+      links: [
+        { label: "Portfolio", href: "https://syab.tech/" },
+        { label: "MenteE", href: "https://www.menteeai.org/" },
+      ],
+    },
+    {
+      name: "Mahboob Iqbal",
+      role: "BS Software Engineering (2020–24) · Visiting Lecturer, University of Swat · Full MERN Stack Developer",
+      quote:
+        "Visiting lecturer at the University of Swat and a full MERN stack developer, mentoring students in modern web engineering.",
+      image: "/alumni/mahboob.jpg",
+    },
+    {
+      name: "Khalil Ur Rahman",
+      role: "BS Software Engineering (2021–25) · Visiting Lecturer, University of Swat · Full-Stack Developer",
+      quote:
+        "Visiting lecturer at the University of Swat and a full-stack developer contributing to teaching and student projects.",
+      image: "/alumni/khalil.jpg",
+    },
     {
       name: "Muhammad Anas",
       role: "BS Computer Science Graduate",

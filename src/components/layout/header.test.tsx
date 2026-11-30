@@ -36,7 +36,7 @@ describe("Header", () => {
     expect(screen.queryByRole("button", { name: /Innovation/ })).not.toBeInTheDocument();
 
     await user.click(administration);
-    expect(screen.getByText("Offices")).toBeInTheDocument();
+    expect(screen.getAllByText("Offices").length).toBeGreaterThan(0);
   });
 
   it("submits the header search to the search page with an encoded query", async () => {

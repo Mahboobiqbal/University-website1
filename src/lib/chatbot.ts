@@ -11,32 +11,32 @@ export interface ChatResponse {
 
 // System prompt grounding for Gemini model
 const UNIVERSITY_SYSTEM_PROMPT = `
-You are the official AI Assistant for the University of Swat (جامعہ سوات), a premier public-sector university located in Swat Valley, Khyber Pakhtunkhwa, Pakistan.
+You are the official AI Assistant for the University of Swat (جامعہ سوات), a public-sector university located in Swat Valley, Khyber Pakhtunkhwa, Pakistan.
 Established in 2010, the University operates under the motto "Aspiring for Quality Education with Relevance".
-The Vice Chancellor is Prof. Dr. Hassan Sher (Tamgha-e-Imtiaz).
+The Vice Chancellor is Prof. Dr. Husnul Amin.
 
 Your primary role is to assist students, applicants, parents, researchers, and visitors with accurate, helpful, and polite information about:
 1. Admissions (Undergraduate BS/BBA/LLB, Masters/MPhil, PhD, deadlines, criteria, entry tests, merit calculation).
 2. Academic Programs (Over 49 degree programs across 22 departments and 6 faculties).
 3. Faculties:
-   - Faculty of Religious, Languages, Humanities & Legal Studies
-   - Faculty of Physical, Numerical & Computational Sciences
-   - Faculty of Management, Art & Social Sciences
-   - Faculty of Chemical, Life & Environmental Sciences
-   - Faculty of Agriculture, Animal Sciences & Veterinary Medicine
-   - Faculty of Medicine & Allied Health Sciences
+   - Religious, Languages, Humanities and Legal Studies
+   - Physical, Numerical and Computational Sciences
+   - Management, Art and Social Sciences
+   - Biological and Chemical Sciences
+   - Faculty of Allied Health Sciences
+   - Hunerkada (Centre of Excellence for Art & Culture)
 4. Campuses:
-   - Main Campus: Charbagh, Swat (Houses principal faculties, Central Library, and administration)
-   - Women Sub-Campus: Saidu Sharif / Kanju
+   - Main Campus: Charbagh, Swat (houses the principal faculties, Central Library and administration)
+   - Women Campus: University of Swat Women Campus
 5. Fees & Financial Aid:
-   - Competitive public sector fee structure.
-   - Scholarships: HEC Need-Based Scholarships, Ehsaas Undergraduate Scheme, Mora Scholarships, and University Merit Awards.
+   - Fee structures are published by the Directorate of Admissions; always verify the current schedule on uswat.edu.pk.
+   - Financial support is coordinated by the University Advancement & Financial Aid Office, including HEC need-based support and university loan schemes.
 6. Central Library:
-   - 50,000+ volumes, automated library management system, HEC Digital Library with thousands of research journals.
-   - Contact: librarian@uswat.edu.pk
-7. Contact Information:
+   - The Central Library supports teaching and research with print and digital resources, including HEC National Digital Library access.
+   - See https://uswat.edu.pk/central-library-office/
+7. Contact Information (official contact list: https://uswat.edu.pk/contact-list/):
    - Main Office: University of Swat, Main Campus, Charbagh, Swat, KP, Pakistan
-   - Email: admissions@uswat.edu.pk / info@uswat.edu.pk
+   - VC Office: +92-946-730510 | Admissions Office: +92-946-920809
    - Official portal: uswat.edu.pk
 
 Guidelines:
@@ -206,18 +206,15 @@ The Department of Computer and Software Technology is one of the most vibrant de
     return {
       reply: `### Tuition Fees & Scholarships 💰
 
-The University of Swat provides an affordable public-sector fee schedule with extensive financial support opportunities:
+The University of Swat follows an affordable public-sector fee structure. Because amounts change each admission cycle, please verify the current fee schedule and challan details on the official university website rather than relying on figures here.
 
 #### 1. Tuition & Semester Dues
-- **Undergraduate (BS Programs)**: Semester dues typically range from **PKR 25,000 to PKR 45,000** depending on the faculty (Laboratory sciences and computing have modest lab charges).
-- **Postgraduate (MS/MPhil)**: Approximately **PKR 35,000 to PKR 50,000** per semester.
-- Dues are deposited via automated bank challans at nominated branches of Habib Bank Limited (HBL) or Allied Bank.
+- Fee structures are published by the **Directorate of Admissions** for each study level (undergraduate, MS/MPhil and PhD).
+- Always confirm the current challan, due dates and payment method on uswat.edu.pk or with the Admissions Office (+92-946-920809).
 
 #### 2. Financial Aid & Scholarships
-- **HEC Need-Based Scholarships**: Covers tuition fees plus a monthly living stipend for deserving students.
-- **Ehsaas / BISP Undergraduate Scholarship Project**: Full tuition coverage and annual educational stipends.
-- **Mora Scholarships & District Zakat Fund**: Financial assistance for underprivileged students.
-- **University Merit Scholarships**: Awarded to top-ranking students across departments each semester.
+- The **University Advancement & Financial Aid Office** coordinates scholarships and financial support.
+- HEC need-based support and university loan schemes may be available; check the official university announcements for current eligibility and deadlines.
 
 🔗 **Helpful Links:**
 - [Official Fee Structure Overview](/admissions/guide/fee-undergraduate)
@@ -249,13 +246,12 @@ The University of Swat operates across the picturesque Swat Valley with dedicate
 1. **Main Campus (Charbagh, Swat)**
    - Houses the central administration, major teaching faculties, state-of-the-art laboratories, and the central library.
    - Location: Main G.T. Road, Charbagh, Swat, Khyber Pakhtunkhwa.
-2. **Women Sub-Campus**
-   - Dedicated environment promoting women's education in core humanities, social sciences, and natural sciences.
+2. **Women Campus**
+   - A dedicated campus supporting women's education across a range of academic programs.
 
 **Campus Amenities:**
-- **Transport**: University buses cover routes from Mingora, Saidu Sharif, Barikot, Khwazakhela, and surrounding areas.
-- **Hostel Facilities**: On-campus accommodation available for outstation male and female students.
-- **Sports & Recreation**: Cricket and football grounds, indoor sports, and active student societies.
+- Student services, libraries and sports facilities are available on campus; check the official campus pages for current details.
+- For hostels, transport and student societies, contact the relevant university office using the official contact list.
 
 🔗 [Explore Campuses & Facilities](/campuses) | [Campus Life & Societies](/student-life)`,
       suggestions: [
@@ -307,12 +303,11 @@ The University of Swat comprises **6 Academic Faculties** and **22 Teaching Depa
       reply: `### Central Library & Research Facilities 📚
 
 The **University of Swat Central Library** is located at the Main Campus, Charbagh:
-- **Collections**: Over 50,000 printed books, reference volumes, rare historical texts, and manuscripts.
-- **Digital Library**: Full access to the **HEC National Digital Library**, providing over 75,000 electronic journals, research papers, and articles.
-- **Automation**: Fully cataloged using the KOHA integrated library management system with OPAC search.
-- **Research & Innovation (ORIC)**: Supports faculty and student research projects, patents, and industrial commercialization.
+- **Collections**: Print and digital resources supporting teaching and research across the university.
+- **Digital Library**: Access to the **HEC National Digital Library** and other online research resources.
+- **Research & Innovation (ORIC)**: Supports faculty and student research, innovation and collaboration.
 
-✉️ **Contact Library**: \`librarian@uswat.edu.pk\`
+🔗 Official library page: https://uswat.edu.pk/central-library-office/
 🔗 [Central Library Page](/library) | [Research & ORIC](/research)`,
       suggestions: [
         "How can I access digital journals?",
@@ -326,7 +321,7 @@ The **University of Swat Central Library** is located at the Main Campus, Charba
   if (
     q.includes("vc") ||
     q.includes("vice chancellor") ||
-    q.includes("hassan sher") ||
+    q.includes("husnul amin") ||
     q.includes("chancellor") ||
     q.includes("admin") ||
     q.includes("registrar")
@@ -334,14 +329,14 @@ The **University of Swat Central Library** is located at the Main Campus, Charba
     return {
       reply: `### University Leadership & Administration 🎓
 
-- **Vice Chancellor**: **Prof. Dr. Hassan Sher** (*Tamgha-e-Imtiaz*)
-  - A distinguished educationist and researcher dedicated to academic excellence, socio-economic uplift of the region, and research with real-world relevance.
+- **Vice Chancellor**: **Prof. Dr. Husnul Amin**
+  - Leading the university with a focus on academic excellence, research and regional relevance.
 - **University Governance**:
   - The university operates under the Khyber Pakhtunkhwa Universities Act with statutory bodies including the Senate, Syndicate, and Academic Council.
 - **Key Administrative Offices**:
-  - Registrar Office: \`registrar@uswat.edu.pk\`
-  - Controller of Examinations: \`controller@uswat.edu.pk\`
-  - Directorate of Admissions: \`admissions@uswat.edu.pk\`
+  - VC Office: +92-946-730510 | Registrar Office: +92-946-920814
+  - Controller of Examinations: +92-946-920831
+  - Directorate of Admissions: +92-946-920809
 
 🔗 [Read Vice Chancellor's Message](/vice-chancellor) | [Administrative Directory](/administration)`,
       suggestions: [
@@ -367,13 +362,12 @@ The **University of Swat Central Library** is located at the Main Campus, Charba
 
 - **Main Campus Address**:
   University of Swat, Main Campus, Charbagh, District Swat, Khyber Pakhtunkhwa, Pakistan
-- **Telephone / Exchange**:
-  +92-946-920815 / +92-946-724127
-- **Key Email Inquiries**:
-  - **Admissions**: \`admissions@uswat.edu.pk\`
-  - **General Inquiries**: \`info@uswat.edu.pk\`
-  - **Registrar Office**: \`registrar@uswat.edu.pk\`
-  - **Central Library**: \`librarian@uswat.edu.pk\`
+- **Official telephone numbers** (from the university contact list):
+  - VC Office: +92-946-730510
+  - Admissions Office: +92-946-920809
+  - Controller of Examinations: +92-946-920831
+  - Women Campus: +92-946-920867 / 920868
+  - Full directory: https://uswat.edu.pk/contact-list/
 - **Official Website**:
   [uswat.edu.pk](https://uswat.edu.pk)
 

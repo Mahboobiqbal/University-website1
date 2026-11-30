@@ -10,6 +10,9 @@ export const NAVIGATION = {
   topBar: {
     links: [
       { label: "Newsroom", href: "/news" },
+      { label: "Partners", href: "/partners" },
+      { label: "Campus Map", href: "/campus-map" },
+      { label: "Quick Links", href: "/quick-links" },
       { label: "Announcements", href: "/announcements" },
       { label: "Events", href: "/events" },
       { label: "Careers", href: "/careers" },
@@ -19,6 +22,7 @@ export const NAVIGATION = {
       { label: "Apply Now", href: "/apply" },
       { label: "Faculty Login", href: "http://cms1.uswat.edu.pk/", external: true },
       { label: "Student Login", href: "http://cms1.uswat.edu.pk/", external: true },
+      { label: "Portal", href: "/login" },
     ],
     highContrastLabel: "Toggle High Contrast",
     searchLabel: "Search",

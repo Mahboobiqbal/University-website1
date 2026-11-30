@@ -38,13 +38,13 @@ export default function FacultiesPage() {
 
         <div className="mb-8 grid grid-cols-2 border-y border-gray-200 py-5 sm:grid-cols-3">
           <div>
-            <span className="block text-3xl font-light text-[#233623]">{FACULTIES.length}</span>
+            <span className="block text-3xl font-light text-green-2">{FACULTIES.length}</span>
             <span className="mt-1 block text-xs uppercase tracking-wider text-gray-500">
               Academic groups
             </span>
           </div>
           <div>
-            <span className="block text-3xl font-light text-[#233623]">{departmentCount}</span>
+            <span className="block text-3xl font-light text-green-2">{departmentCount}</span>
             <span className="mt-1 block text-xs uppercase tracking-wider text-gray-500">
               Directory entries
             </span>

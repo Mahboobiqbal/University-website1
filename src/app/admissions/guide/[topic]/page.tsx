@@ -2,8 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, ExternalLink } from "lucide-react";
 import { InnerPageLayout } from "@/components/layout/inner-page-layout";
-import { ADMISSION_GUIDES } from "@/data/bahria-guide";
-import { LEVEL_SHORT_LABELS, ROADMAPS, type AdmissionLevel } from "@/data/bahria-admissions";
+import { ADMISSION_GUIDES } from "@/data/admission-guides";
+import { LEVEL_SHORT_LABELS, ROADMAPS, type AdmissionLevel } from "@/data/admission-portal";
 
 interface Props {
   params: Promise<{ topic: string }>;
@@ -111,7 +111,7 @@ export default async function AdmissionGuidePage({ params, searchParams }: Props
               </section>
             ))}
 
-            <div className="border-l-4 border-[#233623] bg-[#f7f8f6] p-5">
+            <div className="border-l-4 border-green-2 bg-[#f7f8f6] p-5">
               <h2 className="font-medium text-charcoal">Source</h2>
               <p className="mt-2 text-sm leading-relaxed text-gray-700">
                 Guidance on this page is based on the linked official University of Swat admissions sources.
@@ -120,7 +120,7 @@ export default async function AdmissionGuidePage({ params, searchParams }: Props
                 href={guide.officialUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-[#233623] hover:underline"
+                className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-green-2 hover:underline"
               >
                 View official source <ExternalLink aria-hidden="true" size={15} />
               </a>
@@ -136,7 +136,7 @@ export default async function AdmissionGuidePage({ params, searchParams }: Props
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-start justify-between gap-3 py-3 text-sm font-medium leading-relaxed text-[#233623] transition-colors hover:text-[#1a2a1a]"
+                    className="flex items-start justify-between gap-3 py-3 text-sm font-medium leading-relaxed text-green-2 transition-colors hover:text-[#1a2a1a]"
                   >
                     {link.label}
                     <ArrowUpRight aria-hidden="true" size={15} className="mt-0.5 shrink-0" />
@@ -156,7 +156,7 @@ export default async function AdmissionGuidePage({ params, searchParams }: Props
                   <Link
                     key={item.href}
                     href={`${item.href}${admissionLevel ? `?level=${admissionLevel}` : ""}`}
-                    className="flex items-center justify-between border border-gray-300 bg-white px-3 py-2.5 text-sm font-medium text-[#233623] transition-colors hover:border-[#233623]"
+                    className="flex items-center justify-between border border-gray-300 bg-white px-3 py-2.5 text-sm font-medium text-green-2 transition-colors hover:border-green-2"
                   >
                     {item.label} <ArrowUpRight aria-hidden="true" size={14} />
                   </Link>

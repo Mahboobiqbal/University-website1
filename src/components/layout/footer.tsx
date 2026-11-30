@@ -25,15 +25,11 @@ const SOCIAL_ICONS: Record<string, React.ElementType> = {
 export const Footer = () => {
   const { language } = useLanguage();
   const [showTop, setShowTop] = React.useState(false);
-  const [progress, setProgress] = React.useState(0);
 
   React.useEffect(() => {
     const handler = () => {
       const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const nextProgress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
       setShowTop(scrollTop > 50);
-      setProgress(nextProgress);
     };
     handler();
     window.addEventListener("scroll", handler, { passive: true });
@@ -42,7 +38,7 @@ export const Footer = () => {
 
   return (
     <>
-      <footer className="bg-brand-hover text-white">
+      <footer className="bg-green text-white">
         <div className="max-w-[1280px] mx-auto px-4 lg:px-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 py-10 lg:py-12 border-b border-white/15 items-center">
             <div className="lg:col-span-3">
@@ -68,7 +64,7 @@ export const Footer = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={social.label}
-                      className="w-9 h-9 rounded-full border border-white/40 flex items-center justify-center hover:bg-white hover:text-brand-hover transition-colors"
+                      className="w-9 h-9 rounded-full border border-white/40 flex items-center justify-center hover:bg-white hover:text-green transition-colors"
                     >
                       <Icon className="w-4 h-4" />
                     </Link>
@@ -90,7 +86,7 @@ export const Footer = () => {
                 />
                 <button
                   type="submit"
-                  className="bg-white text-brand-hover px-8 py-3 rounded-md font-medium text-sm hover:bg-white/85 transition-colors"
+                  className="bg-white text-green px-8 py-3 rounded-lg font-medium text-sm hover:bg-white/85 transition-colors"
                 >
                   {t(language, "Subscribe")}
                 </button>
@@ -140,33 +136,13 @@ export const Footer = () => {
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label={t(language, "Top of Site")}
+        title={t(language, "Top of Site")}
         className={cn(
-          "fixed bottom-[55px] left-[30px] z-[100] h-[50px] w-[50px] rounded-full bg-white transition-all duration-300",
-          showTop ? "opacity-100 visible translate-y-0" : "opacity-0 invisible translate-y-[45px] pointer-events-none"
+          "fixed bottom-6 left-5 z-[100] flex h-10 w-10 items-center justify-center rounded-full bg-green text-white shadow-md transition-all duration-300 hover:bg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white",
+          showTop ? "visible translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0 pointer-events-none"
         )}
       >
-        <svg className="absolute inset-0 -rotate-90" width="50" height="50" viewBox="-1 -1 102 102" aria-hidden="true">
-          <path
-            d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"
-            fill="none"
-            stroke="color-mix(in srgb, var(--brand) 18%, transparent)"
-            strokeWidth="6"
-          />
-          <path
-            d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"
-            fill="none"
-            stroke="var(--brand)"
-            strokeWidth="6"
-            strokeLinecap="butt"
-            strokeDasharray="307.919"
-            strokeDashoffset={307.919 - progress * 307.919}
-            className="transition-[stroke-dashoffset] duration-100 ease-linear"
-          />
-        </svg>
-        <span className="absolute inset-[5px] rounded-full border-2 border-brand bg-white" aria-hidden="true" />
-        <svg viewBox="0 0 384 512" aria-hidden="true" className="relative mx-auto h-[18px] w-[14px] fill-brand">
-          <path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z" />
-        </svg>
+        <ArrowUp aria-hidden="true" size={18} strokeWidth={2} />
       </button>
     </>
   );

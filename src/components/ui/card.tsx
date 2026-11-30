@@ -18,7 +18,7 @@ export const Card: React.FC<CardProps> = ({
   ...props
 }) => {
   const classes = cn(
-    "rounded-xl border border-gray-100 bg-white overflow-hidden transition-all duration-300",
+    "rounded-lg border border-line bg-white overflow-hidden transition-all duration-300",
     hover && "hover:border-brand hover:shadow-lg hover:-translate-y-1",
     className
   );

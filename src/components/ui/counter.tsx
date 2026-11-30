@@ -48,15 +48,19 @@ export const Counter: React.FC<CounterProps> = ({
   }, [isInView, value, duration, prefersReducedMotion]);
 
   return (
-    <div ref={ref} className="text-center">
-      <div className="flex items-start justify-center text-5xl font-semibold leading-none tracking-tight text-brand sm:text-6xl lg:text-[5rem]">
-        <span>{isInView ? count : 0}</span>
-        {suffix && <span className="ml-0.5 align-top text-2xl sm:text-3xl">{suffix}</span>}
+    <div ref={ref} className="flex flex-col items-center text-center">
+      <div className="inline-flex items-start justify-center bg-green px-6 py-4 shadow-sm sm:px-8 sm:py-5">
+        <span className="text-4xl font-semibold leading-none tracking-tight text-white sm:text-5xl lg:text-[4rem]">
+          {isInView ? count : 0}
+        </span>
+        {suffix && (
+          <span className="ml-0.5 align-top text-xl text-white sm:text-2xl">{suffix}</span>
+        )}
       </div>
-      <p className="mx-auto mt-4 max-w-[16rem] text-base font-medium leading-snug text-brand/85 sm:text-lg">
+      <p className="mt-0 bg-green px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-white sm:text-sm">
         {label}
       </p>
-      {note && <p className="mt-1 text-xs text-brand/60">{note}</p>}
+      {note && <p className="mt-2 max-w-[16rem] text-xs text-ink-soft">{note}</p>}
     </div>
   );
 };

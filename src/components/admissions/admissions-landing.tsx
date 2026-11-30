@@ -7,8 +7,8 @@ import {
   ROADMAPS,
   TEST_GUIDANCE,
   type AdmissionLevel,
-} from "@/data/bahria-admissions";
-import { ADMISSION_ANNOUNCEMENTS } from "@/data/bahria-guide";
+} from "@/data/admission-portal";
+import { ADMISSION_ANNOUNCEMENTS } from "@/data/admission-guides";
 
 const CATEGORY_ICONS: Record<string, ElementType> = {
   undergraduate: GraduationCap,
@@ -72,7 +72,7 @@ export function AdmissionsLanding() {
 
       <section className="mx-auto max-w-[1440px] px-4 py-12 sm:px-8 lg:px-12 lg:py-16">
         <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#233623]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-2">
             Choose your route
           </p>
           <h2 className="mt-3 text-3xl font-light text-charcoal sm:text-4xl">
@@ -86,14 +86,14 @@ export function AdmissionsLanding() {
               <Link
                 key={category.key}
                 href={category.href}
-                className="group flex min-h-[230px] flex-col border border-[#e7e5df] bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[#233623] hover:shadow-[0_12px_30px_rgba(35,54,35,0.12)]"
+                className="group flex min-h-[230px] flex-col border border-[#e7e5df] bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-green-2 hover:shadow-[0_12px_30px_rgba(35,54,35,0.12)]"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#e8efe9] text-[#233623] transition-colors group-hover:bg-[#233623] group-hover:text-white">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#e8efe9] text-green-2 transition-colors group-hover:bg-[#233623] group-hover:text-white">
                   <Icon aria-hidden="true" size={24} strokeWidth={1.6} />
                 </span>
                 <h3 className="mt-6 text-lg font-medium leading-snug text-charcoal">{category.label}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600">{category.subtitle}</p>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#233623]">
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-green-2">
                   Explore <ArrowUpRight aria-hidden="true" size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
               </Link>
@@ -105,7 +105,7 @@ export function AdmissionsLanding() {
       <section className="bg-[#f7f8f6] px-4 py-12 sm:px-8 lg:px-12 lg:py-16">
         <div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[1.2fr_1fr]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#233623]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-2">
               Plan ahead
             </p>
             <h2 className="mt-3 text-3xl font-light text-charcoal">Admission plans &amp; notices</h2>
@@ -116,40 +116,40 @@ export function AdmissionsLanding() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-start justify-between gap-4 py-4 text-sm font-medium leading-relaxed text-charcoal transition-colors hover:text-[#233623]"
+                    className="group flex items-start justify-between gap-4 py-4 text-sm font-medium leading-relaxed text-charcoal transition-colors hover:text-green-2"
                   >
                     {item.title}
-                    <ArrowUpRight aria-hidden="true" size={17} className="mt-0.5 shrink-0 text-[#233623]" />
+                    <ArrowUpRight aria-hidden="true" size={17} className="mt-0.5 shrink-0 text-green-2" />
                   </a>
                 </li>
               ))}
             </ul>
             <Link
               href="/admissions/guide/important-dates"
-              className="mt-6 inline-flex items-center gap-2 border border-[#233623] px-5 py-3 text-sm font-medium text-[#233623] transition-colors hover:bg-[#233623] hover:text-white"
+              className="mt-6 inline-flex items-center gap-2 border border-green-2 px-5 py-3 text-sm font-medium text-green-2 transition-colors hover:bg-[#233623] hover:text-white"
             >
               View important dates <ArrowUpRight aria-hidden="true" size={16} />
             </Link>
           </div>
           <div className="border border-[#e7e5df] bg-white p-6 sm:p-8">
             <div className="flex items-center gap-3">
-              <Globe aria-hidden="true" size={22} className="text-[#233623]" />
+              <Globe aria-hidden="true" size={22} className="text-green-2" />
               <h2 className="text-xl font-medium text-charcoal">Entry tests: know the difference</h2>
             </div>
             <div className="mt-5 space-y-5 text-sm leading-relaxed text-gray-700">
               <div className="border-l-2 border-[#7fa587] pl-4">
                 <h3 className="font-medium text-charcoal">Undergraduate</h3>
                 <p className="mt-1">{TEST_GUIDANCE.undergraduate}</p>
-                <Link href="/admissions/guide/test-subjects" className="mt-2 inline-block font-medium text-[#233623] hover:underline">
+                <Link href="/admissions/guide/test-subjects" className="mt-2 inline-block font-medium text-green-2 hover:underline">
                   Undergraduate test details
                 </Link>
               </div>
-              <div className="border-l-2 border-[#233623] pl-4">
+              <div className="border-l-2 border-green-2 pl-4">
                 <h3 className="font-medium text-charcoal">Masters &amp; PhD</h3>
                 <p className="mt-1">
                   {TEST_GUIDANCE.masters} {TEST_GUIDANCE.phd}
                 </p>
-                <Link href="/admissions/guide/test-exemption" className="mt-2 inline-block font-medium text-[#233623] hover:underline">
+                <Link href="/admissions/guide/test-exemption" className="mt-2 inline-block font-medium text-green-2 hover:underline">
                   Entry test &amp; exemption rules
                 </Link>
               </div>

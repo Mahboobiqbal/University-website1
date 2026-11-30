@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
-import { AdmissionRoadmapBahria } from "@/components/admissions/bahria-roadmap";
+import { AdmissionRoadmap } from "@/components/admissions/admission-roadmap";
 import {
   LEVEL_LABELS,
   ROADMAPS,
   type AdmissionLevel,
-} from "@/data/bahria-admissions";
+} from "@/data/admission-portal";
 
 interface Props {
   params: Promise<{ level: string }>;
@@ -41,5 +41,5 @@ export default async function AdmissionLevelPage({ params, searchParams }: Props
     ? campus
     : undefined;
 
-  return <AdmissionRoadmapBahria level={admissionLevel} initialCampus={initialCampus} />;
+  return <AdmissionRoadmap level={admissionLevel} initialCampus={initialCampus} />;
 }

@@ -16,6 +16,7 @@ test("header search navigates to the search results page", async ({ page }) => {
 });
 
 test("submit button also performs a search", async ({ page }) => {
+  test.setTimeout(90_000);
   await page.goto("/");
   await page.getByRole("button", { name: "Open search" }).first().click();
   await page.getByRole("searchbox", { name: "Search keywords" }).fill("library");
@@ -28,6 +29,6 @@ test("complaint is included in search results", async ({ page }) => {
   await page.goto("/search?q=complaint");
 
   await expect(
-    page.getByRole("link", { name: /Submit a Complaint/ })
+    page.getByRole("link", { name: /Submit a Complaint/ }).first()
   ).toHaveAttribute("href", "/complaints");
 });

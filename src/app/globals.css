@@ -3,12 +3,29 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f7f7f5;
-  --foreground: #1a1a1a;
+  /* Official University of Swat palette (source: uswat.edu.pk) */
   --brand: #74201e;
-  --brand-hover: #233623;
-  /* Slightly enlarged type scale — kept as theme vars so responsive
-     variants (sm:text-5xl, xl:text-[86px], …) still apply */
+  --brand-hover: #5e1917;
+  --brand-deep: #610e13;
+  --green: #1f3624;
+  --green-2: #233623;
+  --green-light: #2d4a32;
+  --ink: #1a1a1a;
+  --ink-soft: #4b4f58;
+  --paper: #f7f7f5;
+  --surface: #ffffff;
+  --line: #e7e5df;
+  --gold: #eab308;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+
+  /* Legacy aliases kept for existing components */
+  --charcoal: var(--ink);
+  --charcoal-hover: #2a2a2a;
+  --university-green: var(--green-2);
+
+  /* Legacy Tailwind text scale (enlarged) — keeps existing utilities intact */
   --text-xs: 13px;
   --text-sm: 16px;
   --text-base: 17px;
@@ -18,9 +35,33 @@
   --text-3xl: 32px;
   --text-4xl: 38px;
   --text-5xl: 48px;
-  --charcoal: #1a1a1a;
-  --charcoal-hover: #2a2a2a;
-  --university-green: #233623;
+
+  /* Single responsive type scale — use these instead of arbitrary sizes */
+  --fs-display: 40px;
+  --fs-h1: 32px;
+  --fs-h2: 26px;
+  --fs-h3: 20px;
+  --fs-h4: 17px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-eyebrow: 11px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --fs-display: 56px;
+    --fs-h1: 40px;
+    --fs-h2: 32px;
+    --fs-h3: 24px;
+    --fs-h4: 18px;
+    --fs-body: 17px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --fs-display: 64px;
+  }
 }
 
 @theme inline {
@@ -28,6 +69,16 @@
   --color-foreground: var(--foreground);
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
+  --color-brand-deep: var(--brand-deep);
+  --color-green: var(--green);
+  --color-green-2: var(--green-2);
+  --color-green-light: var(--green-light);
+  --color-university-green: var(--university-green);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
   --color-charcoal: var(--charcoal);
   --color-charcoal-hover: var(--charcoal-hover);
   --font-sans: var(--font-body), "Roboto", ui-sans-serif, system-ui, sans-serif;
@@ -56,13 +107,50 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
-    font-weight: 300;
+    font-weight: 600;
     letter-spacing: -0.02em;
   }
 
+  /* Consistent focus ring across all interactive elements */
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+
   ::selection {
-    background: #74201e;
+    background: var(--brand);
     color: #ffffff;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
+}
+
+/* Type-scale utilities (Tailwind treats text-[var(...)] as a colour utility) */
+@layer utilities {
+  /* Existing pages still carry font-light on headings; keep one heading weight */
+  :is(h1, h2, h3, h4, h5, h6).font-light {
+    font-weight: 600;
+  }
+
+  .text-display {
+    font-size: var(--fs-display);
+    line-height: 1.05;
+  }
+
+  .text-eyebrow {
+    font-size: var(--fs-eyebrow);
+    letter-spacing: 0.22em;
   }
 }
 
@@ -73,6 +161,15 @@
   --foreground: #f2f4f2;
   --brand: #f0a8a6;
   --brand-hover: #b9d2bd;
+  --brand-deep: #f0a8a6;
+  --green: #2d4a32;
+  --green-2: #2d4a32;
+  --green-light: #3d5f43;
+  --ink: #f2f4f2;
+  --ink-soft: #d8e0d9;
+  --paper: #0d1210;
+  --surface: #141b18;
+  --line: #33423a;
   --charcoal: #f2f4f2;
   --charcoal-hover: #e4e8e4;
   --university-green: #2d4a32;

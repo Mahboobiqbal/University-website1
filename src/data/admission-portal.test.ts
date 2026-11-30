@@ -5,9 +5,9 @@ import {
   getProgramme,
   ROADMAPS,
   type AdmissionLevel,
-} from "./bahria-admissions";
-import { PROGRAMME_DETAILS } from "./bahria-programme-details";
-import { ADMISSION_GUIDES } from "./bahria-guide";
+} from "./admission-portal";
+import { PROGRAMME_DETAILS } from "./programme-details";
+import { ADMISSION_GUIDES } from "./admission-guides";
 
 const levels: AdmissionLevel[] = ["undergraduate", "masters", "phd"];
 
