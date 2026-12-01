@@ -3,6 +3,7 @@
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import Link from "next/link";
 import { LIFE } from "@/data/home";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { useLanguage } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
 
@@ -31,24 +32,19 @@ export const LifeSection = () => {
   };
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#faf9f1] py-16 sm:py-20 lg:py-24">
+    <section className="section-pad relative isolate overflow-hidden bg-green">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-1/4 h-[30rem] w-[30rem] rounded-full border-[5rem] border-brand/[0.035]"
+        className="pointer-events-none absolute -left-40 top-1/4 h-[30rem] w-[30rem] rounded-full border-[5rem] border-white/[0.04]"
       />
-      <div className="relative mx-auto max-w-[1280px] px-4 lg:px-6">
-        <motion.header
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.55, ease: "easeOut" }}
-          className="mb-9 text-center sm:mb-12"
-        >
-          <span aria-hidden="true" className="mx-auto mb-5 block h-1 w-12 skew-x-[-30deg] bg-brand/50" />
-          <h2 className="text-3xl font-semibold uppercase tracking-[0.04em] text-brand sm:text-4xl">
-            {t(language, LIFE.heading)}
-          </h2>
-        </motion.header>
+      <div className="relative mx-auto max-w-[1440px] px-4 lg:px-6">
+        <SectionHeading
+          eyebrow={t(language, "Campus life")}
+          title={t(language, LIFE.heading)}
+          align="center"
+          tone="light"
+          className="mb-9 sm:mb-12"
+        />
 
         <motion.div
           className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4 lg:gap-7"
@@ -61,7 +57,7 @@ export const LifeSection = () => {
             <motion.article
               key={video.id}
               variants={cardVariants}
-              className="relative aspect-[2/3] overflow-hidden border-2 border-[#d6c77e] bg-black shadow-[0_8px_24px_rgba(34,44,28,0.18)]"
+              className="relative aspect-[2/3] overflow-hidden rounded-lg border border-white/15 bg-black shadow-lift"
             >
               <iframe
                 title={t(language, video.title)}
@@ -87,7 +83,7 @@ export const LifeSection = () => {
             href={LIFE.button.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center border border-brand/70 bg-[#e8dfb5] px-8 py-3 text-sm font-medium text-charcoal shadow-sm transition-colors hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="inline-flex h-[52px] items-center justify-center rounded-lg border border-white bg-white px-8 text-sm font-semibold text-green transition-colors hover:bg-brand hover:text-white"
           >
             {t(language, LIFE.button.label)}
           </Link>

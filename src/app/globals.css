@@ -7,6 +7,8 @@
   --brand: #74201e;
   --brand-hover: #5e1917;
   --brand-deep: #610e13;
+  /* Light accent used by the dark palette so each theme keeps its identity */
+  --brand-tint: #f0a8a6;
   --green: #1f3624;
   --green-2: #233623;
   --green-light: #2d4a32;
@@ -79,11 +81,17 @@
   --color-paper: var(--paper);
   --color-surface: var(--surface);
   --color-line: var(--line);
+  --color-gold: var(--gold);
   --color-charcoal: var(--charcoal);
   --color-charcoal-hover: var(--charcoal-hover);
   --font-sans: var(--font-body), "Roboto", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-rubik), "Rubik", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Body copy must never render thinner than weight 400 (design spec: no weight-300 text) */
+  --font-weight-light: 400;
+  /* Elevation — the only two shadows used on raised cards */
+  --shadow-soft: 0 12px 40px rgba(27, 35, 27, 0.06);
+  --shadow-lift: 0 18px 44px rgba(27, 35, 27, 0.12);
 }
 
 @layer base {
@@ -132,8 +140,68 @@
   animation: marquee 30s linear infinite;
 }
 
+@keyframes uos-fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes uos-sheen {
+  from { transform: translateX(-120%) skewX(-18deg); }
+  to { transform: translateX(220%) skewX(-18deg); }
+}
+
+@keyframes uos-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@layer utilities {
+  /* One-shot entrance used by server-rendered sections */
+  .uos-fade-up {
+    animation: uos-fade-up 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  /* Animated underline for text links */
+  .link-underline {
+    position: relative;
+    display: inline-block;
+  }
+
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Slow floating accent (theme button glow, badges) */
+  .uos-float {
+    animation: uos-float 5s ease-in-out infinite;
+  }
+
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee { animation: none; }
+  .animate-marquee,
+  .uos-fade-up,
+  .uos-float {
+    animation: none;
+  }
+
+  .link-underline::after {
+    transition: none;
+  }
 }
 
 /* Type-scale utilities (Tailwind treats text-[var(...)] as a colour utility) */
@@ -152,6 +220,107 @@
     font-size: var(--fs-eyebrow);
     letter-spacing: 0.22em;
   }
+
+  .text-h1 {
+    font-size: var(--fs-h1);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+
+  .text-h2 {
+    font-size: var(--fs-h2);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+  }
+
+  .text-h3 {
+    font-size: var(--fs-h3);
+    line-height: 1.32;
+  }
+
+  .text-h4 {
+    font-size: var(--fs-h4);
+    line-height: 1.4;
+  }
+
+  /* 11px uppercase label used above every section title */
+  .eyebrow {
+    font-size: var(--fs-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* One vertical rhythm for every page section: 56px mobile / 80px desktop */
+  .section-pad {
+    padding-block: 56px;
+  }
+
+  @media (min-width: 1024px) {
+    .section-pad {
+      padding-block: 80px;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Palette themes
+   Selected with <html data-theme="…">. Only accents + brand surfaces change,
+   the neutral paper/ink scale stays constant so contrast is predictable.
+--------------------------------------------------------------------------- */
+[data-theme="emerald"] {
+  --brand: #14684b;
+  --brand-hover: #0f5138;
+  --brand-deep: #0b4530;
+  --brand-tint: #9fe0c2;
+  --green: #123a2b;
+  --green-2: #17402f;
+  --green-light: #245c45;
+  --gold: #d8b45a;
+}
+
+[data-theme="sapphire"] {
+  --brand: #1d4e89;
+  --brand-hover: #163c69;
+  --brand-deep: #122f52;
+  --brand-tint: #a8c8ef;
+  --green: #16263f;
+  --green-2: #1a2e4a;
+  --green-light: #2b466b;
+  --gold: #c9a227;
+}
+
+[data-theme="plum"] {
+  --brand: #5f2660;
+  --brand-hover: #4a1e4b;
+  --brand-deep: #40193f;
+  --brand-tint: #e2b6e2;
+  --green: #2a1a33;
+  --green-2: #33203d;
+  --green-light: #4a2f56;
+  --gold: #d8b45a;
+}
+
+[data-theme="terracotta"] {
+  --brand: #9a3b22;
+  --brand-hover: #7d2f1b;
+  --brand-deep: #6b2817;
+  --brand-tint: #f4b9a3;
+  --green: #3d2a1e;
+  --green-2: #46311f;
+  --green-light: #5d4229;
+  --gold: #d9b168;
+}
+
+[data-theme="graphite"] {
+  --brand: #33403c;
+  --brand-hover: #27312e;
+  --brand-deep: #1f2826;
+  --brand-tint: #bcd0c9;
+  --green: #232b29;
+  --green-2: #2a3331;
+  --green-light: #3c4744;
+  --gold: #c2c9a0;
 }
 
 /* Must sit outside @layer base so it beats unlayered :root vars */
@@ -159,9 +328,9 @@
   color-scheme: dark;
   --background: #0d1210;
   --foreground: #f2f4f2;
-  --brand: #f0a8a6;
-  --brand-hover: #b9d2bd;
-  --brand-deep: #f0a8a6;
+  --brand: var(--brand-tint);
+  --brand-hover: var(--brand-tint);
+  --brand-deep: var(--brand-tint);
   --green: #2d4a32;
   --green-2: #2d4a32;
   --green-light: #3d5f43;
@@ -225,6 +394,14 @@
   /* Light CTAs that sit on dark brand bands must stay light */
   .high-contrast footer .bg-white.text-\[\#233623\],
   .high-contrast .bg-white.text-\[\#233623\] {
+    background-color: #f2f4f2 !important;
+    color: #0d1210 !important;
+  }
+
+  /* Header "Apply Now" and footer "Subscribe" use bg-white + text-green;
+     without this they render dark-on-dark once surfaces invert. */
+  .high-contrast .bg-white.text-green,
+  .high-contrast .bg-white.text-green:hover {
     background-color: #f2f4f2 !important;
     color: #0d1210 !important;
   }
@@ -325,9 +502,29 @@
     color: #9fd4a8 !important;
   }
 
+  /* Secondary green (--green-2) is a dark brand accent used for links, eyebrows
+     and labels across admissions, programs and apply. On the dark palette the
+     raw token is near-black, so lighten every usage in one place. */
+  .high-contrast .text-green-2,
+  .high-contrast .text-university-green,
+  .high-contrast .hover\:text-green-2:hover,
+  .high-contrast .group:hover .group-hover\:text-green-2 {
+    color: #9fd4b0 !important;
+  }
+
+  .high-contrast .border-green-2,
+  .high-contrast .hover\:border-green-2:hover,
+  .high-contrast .group:hover .group-hover\:border-green-2 {
+    border-color: rgba(159, 212, 176, 0.6) !important;
+  }
+
+  .high-contrast .bg-green-2 {
+    background-color: var(--green-light) !important;
+  }
+
   .high-contrast .text-\[\#74201e\],
   .high-contrast .hover\:text-\[\#74201e\]:hover {
-    color: #f0a8a6 !important;
+    color: var(--brand-tint) !important;
   }
 
   .high-contrast .group:hover .group-hover\:text-brand {

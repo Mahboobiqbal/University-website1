@@ -18,8 +18,8 @@ export const Card: React.FC<CardProps> = ({
   ...props
 }) => {
   const classes = cn(
-    "rounded-lg border border-line bg-white overflow-hidden transition-all duration-300",
-    hover && "hover:border-brand hover:shadow-lg hover:-translate-y-1",
+    "rounded-lg border border-line bg-surface overflow-hidden shadow-soft transition-all duration-300",
+    hover && "hover:-translate-y-0.5 hover:border-brand hover:shadow-lift",
     className
   );
 
@@ -62,7 +62,6 @@ export const CardImage: React.FC<CardImageProps> = ({ src, alt, className, ...pr
       height={400}
       className={cn("w-full h-48 object-cover", className)}
       {...props}
-      priority
       sizes="(max-width: 768px) 100vw, 50vw"
     />
   );
@@ -73,5 +72,5 @@ export interface CardContentProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export const CardContent: React.FC<CardContentProps> = ({ className, children }) => {
-  return <div className={cn("p-4", className)}>{children}</div>;
+  return <div className={cn("p-6", className)}>{children}</div>;
 };

@@ -14,6 +14,7 @@ import {
   UserRound,
   ChevronDown,
   Contrast,
+  Palette,
   GraduationCap,
   ArrowRight,
 } from "lucide-react";
@@ -22,9 +23,21 @@ import { NAVIGATION } from "@/data/navigation";
 import { IMAGES } from "@/data/images";
 import { useLanguage } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
+import {
+  DEFAULT_THEME,
+  THEMES,
+  THEME_PANEL_EVENT,
+  readStoredContrast,
+  readStoredTheme,
+  setContrast,
+  setTheme,
+  subscribeToTheme,
+  type ThemeId,
+} from "@/lib/theme";
 
 const ICON_SIZE = 17;
 const ICON_STROKE = 1.75;
+
 
 interface NavLink {
   label: string;
@@ -147,7 +160,16 @@ export const Header = () => {
   const searchTriggerRef = useRef<HTMLButtonElement | null>(null);
   const [langOpen, setLangOpen] = useState(false);
   const [userOpen, setUserOpen] = useState(false);
-  const [highContrast, setHighContrast] = useState(false);
+  const highContrast = React.useSyncExternalStore<boolean>(
+    subscribeToTheme,
+    readStoredContrast,
+    () => false
+  );
+  const theme = React.useSyncExternalStore<ThemeId>(
+    subscribeToTheme,
+    readStoredTheme,
+    () => DEFAULT_THEME
+  );
   const [headerHeight, setHeaderHeight] = useState(143);
   const headerRef = useRef<HTMLElement>(null);
 
@@ -231,9 +253,7 @@ export const Header = () => {
     return () => window.removeEventListener("scroll", updateScrollState);
   }, []);
 
-  useEffect(() => {
-    document.documentElement.classList.toggle("high-contrast", highContrast);
-  }, [highContrast]);
+
 
   useEffect(() => {
     const el = headerRef.current;
@@ -399,17 +419,38 @@ export const Header = () => {
                   {t(language, item.label)}
                 </Link>
               ))}
-              <button
-                onClick={() => setHighContrast((v) => !v)}
-                aria-label={t(language, "Toggle high contrast mode")}
-                aria-pressed={highContrast}
-                className={cn(
-                "inline-flex items-center justify-center rounded-md transition-colors duration-200 hover:text-brand",
-                highContrast ? "text-brand" : atHeroTop ? "text-white/90" : "text-charcoal"
-                )}
-              >
-                <Contrast size={19} strokeWidth={ICON_STROKE} />
-              </button>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new CustomEvent(THEME_PANEL_EVENT))}
+                  aria-label={t(language, "Change colour theme")}
+                  className={cn(
+                    "group inline-flex items-center gap-1.5 rounded-md px-1.5 py-1 transition-colors duration-200 hover:text-brand",
+                    atHeroTop ? "text-white/90" : "text-charcoal"
+                  )}
+                >
+                  <Palette
+                    size={19}
+                    strokeWidth={ICON_STROKE}
+                    className="transition-transform duration-500 group-hover:rotate-12"
+                  />
+                  <span className="hidden text-[15px] 2xl:inline">
+                    {THEMES.find((option) => option.id === theme)?.name ?? "Theme"}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setContrast(!highContrast)}
+                  aria-label={t(language, "Toggle high contrast mode")}
+                  aria-pressed={highContrast}
+                  className={cn(
+                    "inline-flex items-center justify-center rounded-md px-1.5 py-1 transition-colors duration-200 hover:text-brand",
+                    highContrast ? "text-brand" : atHeroTop ? "text-white/90" : "text-charcoal"
+                  )}
+                >
+                  <Contrast size={19} strokeWidth={ICON_STROKE} />
+                </button>
+              </div>
             </div>
 
             <div className="header-bottom flex min-h-[72px] items-center justify-end gap-3 px-4 py-3 sm:px-6 xl:h-[85px] xl:min-h-0 xl:justify-between xl:px-6 2xl:px-8">
@@ -847,6 +888,34 @@ export const Header = () => {
                   ))}
                 </div>
 
+                <div className="mt-6 rounded-xl border border-gray-200 p-4">
+                  <p className="mb-3 text-xs font-medium uppercase tracking-wider text-gray-400">
+                    {t(language, "Colour theme")}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {THEMES.map((option) => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        onClick={() => setTheme(option.id)}
+                        aria-pressed={theme === option.id}
+                        className={cn(
+                          "flex items-center gap-2 rounded-full border px-2.5 py-1.5 text-xs transition-colors",
+                          theme === option.id
+                            ? "border-brand font-medium text-charcoal"
+                            : "border-gray-200 text-gray-600 hover:border-brand/50"
+                        )}
+                      >
+                        <span className="flex overflow-hidden rounded-full border border-black/10">
+                          <span className="h-3.5 w-2" style={{ backgroundColor: option.brand }} />
+                          <span className="h-3.5 w-2" style={{ backgroundColor: option.green }} />
+                        </span>
+                        {option.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
                 <div className="mt-6 flex flex-wrap gap-3">
                   <button
                     type="button"
@@ -863,6 +932,16 @@ export const Header = () => {
                   >
                     <Search size={ICON_SIZE} strokeWidth={ICON_STROKE} />
                     {t(language, "Search")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setContrast(!highContrast)}
+                    aria-pressed={highContrast}
+                    aria-label={t(language, "Toggle high contrast mode")}
+                    className="inline-flex items-center gap-2 rounded-md border border-gray-200 px-3 py-2 text-sm text-charcoal"
+                  >
+                    <Contrast size={ICON_SIZE} strokeWidth={ICON_STROKE} />
+                    {t(language, "High contrast")}
                   </button>
                   <Link
                     href={NAVIGATION.topBar.actions[0].href}

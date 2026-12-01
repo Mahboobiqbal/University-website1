@@ -2,10 +2,10 @@
 
 import * as React from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ALUMNI } from "@/data/home";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { useLanguage } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
 
@@ -20,29 +20,15 @@ export const AlumniSection = () => {
   };
 
   return (
-    <section className="overflow-hidden bg-[#f7f7f5] py-16 lg:py-24">
+    <section className="section-pad overflow-hidden bg-paper">
       <div className="mx-auto max-w-[1440px] px-4 lg:px-6">
-        <div className="mb-10 flex flex-col gap-5 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
-              {t(language, ALUMNI.label)}
-            </p>
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              className="text-3xl font-light text-charcoal sm:text-4xl lg:text-5xl"
-            >
-              {t(language, ALUMNI.heading)}
-            </motion.h2>
-          </div>
+        <SectionHeading
+          eyebrow={t(language, ALUMNI.label)}
+          title={t(language, ALUMNI.heading)}
+          action={{ label: t(language, ALUMNI.cta.label), href: ALUMNI.cta.href }}
+          className="mb-10 lg:mb-14"
+        >
           <div className="flex items-center gap-3">
-            <Link
-              href={ALUMNI.cta.href}
-              className="inline-flex items-center gap-2 border border-brand px-5 py-3 text-sm font-medium text-brand transition-colors hover:bg-brand hover:text-white"
-            >
-              {t(language, ALUMNI.cta.label)} <ArrowRight aria-hidden="true" size={16} />
-            </Link>
             <button
               type="button"
               onClick={() => scrollBy(-1)}
@@ -60,7 +46,7 @@ export const AlumniSection = () => {
               <ChevronRight size={18} />
             </button>
           </div>
-        </div>
+        </SectionHeading>
 
         <div
           ref={scrollerRef}
@@ -74,7 +60,7 @@ export const AlumniSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ delay: index * 0.04 }}
-              className="group relative h-[420px] w-[280px] shrink-0 snap-start overflow-hidden border-r border-white/20 bg-[#233623] sm:w-[320px] lg:h-[460px] lg:w-[calc(100%/5)] lg:min-w-[260px]"
+              className="group relative h-[420px] w-[280px] shrink-0 snap-start overflow-hidden rounded-lg border border-white/10 bg-green sm:w-[320px] lg:h-[460px] lg:w-[calc(100%/5)] lg:min-w-[260px]"
             >
               {story.image ? (
                 <Image
@@ -89,15 +75,15 @@ export const AlumniSection = () => {
                   {story.initials ?? story.name.charAt(0)}
                 </div>
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#17231d]/90 via-[#17231d]/15 to-transparent transition-opacity duration-300 group-hover:opacity-0" />
+              <div className="absolute inset-0 bg-gradient-to-t from-green/95 via-green/20 to-transparent transition-opacity duration-300 group-hover:opacity-0" />
 
               <div className="absolute inset-x-0 bottom-0 p-5 transition-all duration-300 group-hover:opacity-0 group-hover:translate-y-3">
                 <h3 className="text-xl font-medium text-white">{t(language, story.name)}</h3>
                 <p className="mt-1 text-sm text-white/75">{t(language, story.role)}</p>
               </div>
 
-              <div className="absolute inset-0 flex flex-col justify-end bg-[#233623]/92 p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:p-6">
-                <svg aria-hidden="true" viewBox="0 0 24 24" className="mb-4 h-8 w-8 fill-[#d79a97]">
+              <div className="absolute inset-0 flex flex-col justify-end bg-green/95 p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:p-6">
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="mb-4 h-8 w-8 fill-gold">
                   <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                 </svg>
                 <p className="text-sm leading-relaxed text-white/90">{t(language, story.quote)}</p>
@@ -118,7 +104,7 @@ export const AlumniSection = () => {
                 )}
                 <div className="mt-5 border-t border-white/20 pt-4">
                   <h3 className="text-lg font-medium text-white">{t(language, story.name)}</h3>
-                  <p className="mt-1 text-xs uppercase tracking-[0.14em] text-[#d79a97]">{t(language, story.role)}</p>
+                  <p className="mt-1 text-xs uppercase tracking-[0.14em] text-white/70">{t(language, story.role)}</p>
                 </div>
               </div>
             </motion.article>

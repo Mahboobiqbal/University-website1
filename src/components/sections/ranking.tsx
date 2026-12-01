@@ -10,8 +10,8 @@ import { t } from "@/lib/i18n";
 export const RankingSection = () => {
   const { language } = useLanguage();
   return (
-    <section className="bg-white border-b border-gray-100 py-10 lg:py-12">
-      <div className="max-w-[1280px] mx-auto px-4 lg:px-6 flex flex-col lg:flex-row items-center justify-between gap-8">
+    <section className="border-b border-line bg-white py-10 lg:py-12">
+      <div className="max-w-[1440px] mx-auto px-4 lg:px-6 flex flex-col lg:flex-row items-center justify-between gap-8">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -35,9 +35,11 @@ export const RankingSection = () => {
               transition={{ delay: i * 0.15 }}
               className="text-center lg:text-left flex flex-col"
             >
-              <span className="text-xs text-gray-500 uppercase tracking-wider">{t(language, item.label)}</span>
-              <span className="text-4xl lg:text-5xl font-light text-brand leading-tight">{t(language, item.value)}</span>
-              <span className="text-xs text-gray-500">{t(language, item.caption)}</span>
+              <span className="eyebrow text-ink-soft">{t(language, item.label)}</span>
+              <span className="mt-1 text-4xl font-semibold leading-none tracking-tight text-brand lg:text-5xl">
+                {t(language, item.value)}
+              </span>
+              <span className="mt-1 text-xs text-ink-soft">{t(language, item.caption)}</span>
             </motion.div>
           ))}
         </div>

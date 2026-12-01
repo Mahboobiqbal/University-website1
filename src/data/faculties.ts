@@ -1,7 +1,44 @@
-import { DEPARTMENTS, getDepartmentById } from "./departments";
+import { DEPARTMENTS, getDepartmentById, slugifyFacultyName } from "./departments";
 
 export { DEPARTMENTS, getDepartmentById };
 export type { Department, DepartmentDetail } from "./departments";
+
+export interface FacultyDirectoryEntry {
+  id: string;
+  name: string;
+  slug: string;
+  title: string;
+  department: string;
+  departmentId: string;
+  faculty: string;
+  image: string;
+}
+
+const FACULTY_TITLE_PREFIX = /^(Dr\.|Prof\.|Mr\.|Ms\.|Mrs\.|Engr\.)\s*/i;
+
+/** Flattens every department roster into one directory of teaching staff. */
+export function getFacultyDirectory(): FacultyDirectoryEntry[] {
+  return DEPARTMENTS.flatMap((department) =>
+    department.facultyMembers.map((member) => ({
+      id: `${department.id}-${slugifyFacultyName(member.name)}`,
+      name: member.name,
+      slug: slugifyFacultyName(member.name),
+      title: member.title,
+      department: department.name.replace(/^Department of\s+/i, ""),
+      departmentId: department.id,
+      faculty: department.faculty,
+      image: member.image ?? "",
+    }))
+  );
+}
+
+/** Initials used by portrait placeholders ("Dr. Ali Akbar" -> "AA"). */
+export function facultyInitials(name: string): string {
+  const words = name.replace(FACULTY_TITLE_PREFIX, "").trim().split(/\s+/);
+  const first = words[0]?.charAt(0) ?? "";
+  const last = words.length > 1 ? words[words.length - 1].charAt(0) : "";
+  return `${first}${last}`.toUpperCase();
+}
 
 export const FACULTIES = [
   {

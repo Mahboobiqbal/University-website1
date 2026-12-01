@@ -1,72 +1,54 @@
 "use client";
 
 import * as React from "react";
-import { Palette, X } from "lucide-react";
+import { Check, Contrast, Palette, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useOptionalLanguage } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
+import {
+  DEFAULT_THEME,
+  THEMES,
+  THEME_PANEL_EVENT,
+  readStoredContrast,
+  readStoredTheme,
+  setContrast,
+  setTheme,
+  subscribeToTheme,
+  type ThemeId,
+} from "@/lib/theme";
 
-type ThemeColor = {
-  label: string;
-  brand: string;
-  hover: string;
-};
-
-// Only official University of Swat colours — arbitrary palettes dilute the brand.
-const COLORS: ThemeColor[] = [
-  { label: "Maroon", brand: "#74201e", hover: "#5e1917" },
-  { label: "Green", brand: "#1f3624", hover: "#2d4a32" },
-  { label: "Deep Maroon", brand: "#610e13", hover: "#4a0c0a" },
-];
-
-const STORAGE_KEY = "uos-theme-color";
-
-function getSavedColor() {
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    return COLORS.find((c) => c.brand.toLowerCase() === saved?.toLowerCase()) ?? COLORS[0];
-  } catch {
-    return COLORS[0];
-  }
-}
-
-function applyThemeColor(color: ThemeColor) {
-  const root = document.documentElement;
-  if (root.classList.contains("high-contrast")) {
-    root.style.removeProperty("--brand");
-    root.style.removeProperty("--brand-hover");
-    return;
-  }
-  root.style.setProperty("--brand", color.brand);
-  root.style.setProperty("--brand-hover", color.hover);
-}
+const serverTheme = () => DEFAULT_THEME;
+const serverContrast = () => false;
 
 export function ColorSwitcher() {
   const { language } = useOptionalLanguage();
   const [open, setOpen] = React.useState(false);
-  const [active, setActive] = React.useState(COLORS[0].brand);
+  const activeTheme = React.useSyncExternalStore<ThemeId>(
+    subscribeToTheme,
+    readStoredTheme,
+    serverTheme
+  );
+  const highContrast = React.useSyncExternalStore<boolean>(
+    subscribeToTheme,
+    readStoredContrast,
+    serverContrast
+  );
   const rootRef = React.useRef<HTMLDivElement>(null);
   const triggerRef = React.useRef<HTMLButtonElement>(null);
 
   React.useEffect(() => {
-    const sync = () => {
-      const color = getSavedColor();
-      setActive(color.brand);
-      applyThemeColor(color);
-    };
-    sync();
-    const observer = new MutationObserver(sync);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    return () => observer.disconnect();
+    const openPanel = () => setOpen(true);
+    window.addEventListener(THEME_PANEL_EVENT, openPanel);
+    return () => window.removeEventListener(THEME_PANEL_EVENT, openPanel);
   }, []);
 
   React.useEffect(() => {
     if (!open) return;
-    const onPointerDown = (e: MouseEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    const onPointerDown = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
         setOpen(false);
         triggerRef.current?.focus();
       }
@@ -79,64 +61,141 @@ export function ColorSwitcher() {
     };
   }, [open]);
 
-  const applyColor = (color: ThemeColor) => {
-    setActive(color.brand);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, color.brand);
-    } catch {
-      // ignore storage errors
-    }
-    applyThemeColor(color);
-  };
+  const chooseTheme = (id: ThemeId) => setTheme(id);
+
+  const toggleContrast = () => setContrast(!highContrast);
 
   return (
-    <div ref={rootRef} className="fixed right-0 top-[28%] z-[60] max-sm:top-auto max-sm:bottom-24">
+    <div
+      ref={rootRef}
+      className="fixed right-0 top-[26%] z-[60] max-sm:top-auto max-sm:bottom-24"
+    >
       <button
         ref={triggerRef}
         type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-label={open ? t(language, "Close color switcher") : t(language, "Open color switcher")}
+        onClick={() => setOpen((value) => !value)}
+        aria-label={
+          open ? t(language, "Close theme panel") : t(language, "Change colour theme")
+        }
         aria-expanded={open}
-        aria-controls="color-switcher-panel"
-        className="flex h-11 w-11 items-center justify-center rounded-l-md bg-brand text-white shadow-lg transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        aria-controls="theme-switcher-panel"
+        className="group relative flex h-12 w-12 items-center justify-center rounded-l-xl bg-brand text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition-transform duration-300 hover:-translate-x-0.5 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
       >
-        {open ? <X size={20} /> : <Palette size={20} />}
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 rounded-l-xl opacity-0 ring-1 ring-inset ring-white/30 transition-opacity duration-300 group-hover:opacity-100"
+        />
+        {open ? (
+          <X size={20} />
+        ) : (
+          <Palette size={20} className="transition-transform duration-500 group-hover:rotate-12" />
+        )}
       </button>
 
       <div
-        id="color-switcher-panel"
+        id="theme-switcher-panel"
         role="dialog"
-        aria-label={t(language, "Color Switcher")}
+        aria-label={t(language, "Appearance settings")}
         aria-hidden={!open}
         className={cn(
-          "absolute right-12 top-1/2 w-64 -translate-y-1/2 rounded-lg border border-gray-200 bg-white p-4 shadow-2xl transition-all duration-300 max-sm:top-auto max-sm:bottom-0 max-sm:translate-y-0",
-          open ? "visible translate-x-0 opacity-100" : "invisible pointer-events-none translate-x-4 opacity-0"
+          "absolute right-[3.25rem] top-0 max-h-[min(41rem,calc(100vh-2rem))] w-[19rem] overflow-y-auto rounded-2xl border border-gray-200 bg-white shadow-2xl transition-all duration-300 max-sm:top-auto max-sm:bottom-0",
+          open
+            ? "visible translate-x-0 opacity-100"
+            : "invisible pointer-events-none translate-x-4 opacity-0"
         )}
       >
-        <h3 className="mb-4 text-center text-sm font-semibold uppercase tracking-[0.12em] text-charcoal">
-          {t(language, "Color Switcher")}
-        </h3>
-        <div className="grid grid-cols-4 gap-3">
-          {COLORS.map((color) => {
-            const selected = active.toLowerCase() === color.brand.toLowerCase();
+        <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand">
+              {t(language, "Appearance")}
+            </p>
+            <p className="text-sm font-medium text-charcoal">{t(language, "Colour theme")}</p>
+          </div>
+          <span className="rounded-full border border-gray-200 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-gray-500">
+            {THEMES.length}
+          </span>
+        </div>
+
+        <div className="grid gap-2 p-3">
+          {THEMES.map((theme) => {
+            const selected = activeTheme === theme.id;
             return (
               <button
-                key={color.brand}
+                key={theme.id}
                 type="button"
-                aria-label={`${t(language, "Select color")} ${color.label}`}
-                title={color.label}
-                onClick={() => applyColor(color)}
+                onClick={() => chooseTheme(theme.id)}
+                aria-pressed={selected}
                 className={cn(
-                  "flex h-10 w-10 items-center justify-center rounded-full border-2 transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2",
-                  selected ? "border-charcoal scale-110" : "border-transparent"
+                  "group flex items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-all duration-200",
+                  selected
+                    ? "border-brand"
+                    : "border-gray-200 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-sm"
                 )}
-                style={{ backgroundColor: color.brand }}
+                style={
+                  selected
+                    ? { backgroundColor: "color-mix(in srgb, var(--brand) 8%, transparent)" }
+                    : undefined
+                }
               >
-                {selected && <span className="h-2.5 w-2.5 rounded-full bg-white" />}
+                <span className="flex shrink-0 overflow-hidden rounded-full border border-black/10">
+                  <span className="h-6 w-3" style={{ backgroundColor: theme.brand }} />
+                  <span className="h-6 w-3" style={{ backgroundColor: theme.green }} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-medium text-charcoal">{theme.name}</span>
+                  <span className="block text-[11px] text-gray-500">{theme.tagline}</span>
+                </span>
+                <span
+                  className={cn(
+                    "flex h-5 w-5 items-center justify-center rounded-full border transition-colors",
+                    selected
+                      ? "border-brand bg-brand text-white"
+                      : "border-gray-200 text-transparent group-hover:border-brand/40"
+                  )}
+                >
+                  <Check size={12} strokeWidth={3} />
+                </span>
               </button>
             );
           })}
         </div>
+
+        <div className="border-t border-gray-100 p-3">
+          <button
+            type="button"
+            onClick={toggleContrast}
+            aria-pressed={highContrast}
+            className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-gray-50"
+          >
+            <Contrast size={17} className="shrink-0 text-brand" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-medium text-charcoal">
+                {t(language, "High contrast")}
+              </span>
+              <span className="block text-[11px] text-gray-500">
+                {t(language, "Dark surface for bright rooms")}
+              </span>
+            </span>
+            <span
+              aria-hidden="true"
+              className={cn(
+                "relative h-5 w-9 shrink-0 rounded-full transition-colors",
+                highContrast ? "bg-brand" : "bg-gray-300"
+              )}
+            >
+              <span
+                className={cn(
+                  "absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform",
+                  highContrast ? "translate-x-[1.15rem]" : "translate-x-0.5"
+                )}
+              />
+            </span>
+          </button>
+        </div>
+
+        <p className="border-t border-gray-100 bg-[#f7f8f6] px-4 py-2.5 text-[11px] leading-relaxed text-gray-500">
+          {t(language, "Your choice is saved on this device.")}
+        </p>
       </div>
     </div>
   );

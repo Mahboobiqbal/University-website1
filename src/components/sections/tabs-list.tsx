@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { ANNOUNCEMENTS } from "@/data/home";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { useLanguage } from "@/components/providers/language-provider";
 import { t, tDate } from "@/lib/i18n";
 
@@ -25,23 +26,19 @@ export const TabsList = () => {
   const [activeKey, setActiveKey] = React.useState("announcements");
 
   return (
-    <section className="py-20 bg-white">
-      <div className="max-w-[1440px] mx-auto px-4">
-        <div className="flex justify-between items-end mb-12">
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl md:text-5xl font-light text-charcoal mb-4 text-balance"
-          >
-            {t(language, ANNOUNCEMENTS.heading)}
-          </motion.h2>
-        </div>
+    <section className="section-pad bg-white">
+      <div className="mx-auto max-w-[1440px] px-4 lg:px-6">
+        <SectionHeading
+          eyebrow={t(language, "University notices")}
+          title={t(language, ANNOUNCEMENTS.heading)}
+          className="mb-10"
+        />
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="flex gap-8 mb-12 border-b border-gray-200"
+          className="mb-8 flex gap-8 border-b border-line"
         >
           {ANNOUNCEMENTS.tabs.map((tab) => (
             <button
@@ -50,7 +47,7 @@ export const TabsList = () => {
               aria-pressed={activeKey === tab.key}
               onClick={() => setActiveKey(tab.key)}
               className={cn(
-              "border-b-2 pb-4 text-sm font-medium transition-colors",
+              "border-b-2 pb-4 text-sm font-semibold transition-colors",
                 activeKey === tab.key
                 ? "border-brand text-brand"
                 : "border-transparent text-gray-500 hover:text-gray-700",
@@ -67,7 +64,7 @@ export const TabsList = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="space-y-4"
+            className="border-t border-line"
           >
             {tabContent[activeKey].map((item, i) => (
               <motion.div
@@ -75,16 +72,16 @@ export const TabsList = () => {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.05 }}
-                className="flex gap-4 items-start"
+                className="flex flex-col gap-1 border-b border-line py-4 sm:flex-row sm:items-baseline sm:gap-6"
               >
-                <span className="text-xs font-medium text-gray-500 whitespace-nowrap mt-0.5">
+                <span className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft sm:w-24">
                   {tDate(language, item.date)}
                 </span>
                 <Link
                   href={item.href}
                   target={item.href.startsWith("http") ? "_blank" : undefined}
                   rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="text-sm text-charcoal transition-colors hover:text-brand"
+                  className="text-base text-charcoal transition-colors hover:text-brand"
                 >
                   {t(language, item.title)}
                 </Link>

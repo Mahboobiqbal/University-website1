@@ -5,7 +5,9 @@ export const IMAGES = {
   },
   hero: {
     fallback: "/uos/hero-1.jpg",
-    video: "/student_video2.mp4",
+    // Web-optimised 1280×720 encode (~1 MB, no audio) of the original 4K
+    // campus clip; the 31 MB source was removed from the repo.
+    video: "/hero-video.mp4",
     slides: [
       "/uos/hero-1.jpg",
       "/uos/hero-2.jpg",

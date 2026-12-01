@@ -49,7 +49,6 @@ export default async function AdmissionGuidePage({ params, searchParams }: Props
 
   return (
     <InnerPageLayout
-      className="!bg-white"
       breadcrumbs={[
         { label: "Home", href: "/" },
         { label: "Admissions", href: "/admissions" },

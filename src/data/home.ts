@@ -355,8 +355,22 @@ export const FOOTER_BADGE = {
   ],
 };
 
+export type FooterLink = { label: string; href: string; external?: boolean };
+
 export const FOOTER = {
   logo: "/uos_logo_white.png",
+  tagline: "Aspiring for Quality Education with Relevance",
+  about:
+    "A public-sector university serving the Swat Valley with 22 teaching departments, 49 academic programmes and two sub-campuses.",
+  established: "Est. 2010",
+  contact: {
+    address: "Main Campus, Charbagh, Swat, Khyber Pakhtunkhwa",
+    phone: "+92 946 924 0006",
+    phoneHref: "tel:+929469240006",
+    email: "info@uswat.edu.pk",
+    emailHref: "mailto:info@uswat.edu.pk",
+    hours: "Monday \u2013 Friday, 08:30 \u2013 16:30",
+  },
   social: [
     { label: "Facebook", href: "https://www.facebook.com/universityofswat/", icon: "facebook" },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/university-of-swat1/", icon: "linkedin" },
@@ -364,41 +378,46 @@ export const FOOTER = {
     { label: "YouTube", href: "https://www.youtube.com/@Campus_Tv_UoS", icon: "youtube" },
   ],
   newsletterTitle: "Subscribe to the official University of Swat newsletter",
+  newsletterNote: "Official university updates only. Unsubscribe at any time.",
   columns: [
     {
-      heading: "Faculties & Departments",
+      heading: "Study",
       links: [
-        { label: "Religious, Languages, Humanities & Legal Studies", href: "/faculties" },
-        { label: "Physical, Numerical & Computational Sciences", href: "/faculties" },
-        { label: "Management, Art & Social Sciences", href: "/faculties" },
-        { label: "Biological & Chemical Sciences", href: "/faculties" },
-        { label: "Allied Health Sciences", href: "/faculties" },
-        { label: "Hunerkada", href: "/faculties" },
+        { label: "Undergraduate Programs", href: "/programs?level=undergraduate" },
+        { label: "MS/MPhil Programs", href: "/programs?level=ms-mphil" },
+        { label: "PhD Programs", href: "/programs?level=phd" },
+        { label: "All Programs", href: "/programs" },
+        { label: "Fee Structure", href: "/fee-structure" },
+        { label: "Affiliated Colleges", href: "/affiliated-colleges" },
+        { label: "Admission Process", href: "/admission-process" },
       ],
     },
     {
-      heading: "Research Centres",
-      links: [
-        { label: "ORIC", href: "https://uswat.edu.pk/oric-2/", external: true },
-        { label: "QEC", href: "https://uswat.edu.pk/quality-enhancement-cell/", external: true },
-        { label: "ASRB", href: "/research" },
-        { label: "SUJRIS Journal", href: "https://sujris.uswat.edu.pk/", external: true },
-        { label: "View More", href: "/research" },
-      ],
-    },
-    {
-      heading: "Useful Links",
+      heading: "University",
       links: [
         { label: "About University", href: "/about" },
         { label: "University History", href: "/history" },
+        { label: "Leadership", href: "/leadership" },
         { label: "Vice Chancellor's Message", href: "/vice-chancellor" },
-        { label: "Academics", href: "/faculties" },
+        { label: "Campuses", href: "/campuses" },
+        { label: "Faculties & Departments", href: "/faculties" },
         { label: "Research", href: "/research" },
-        { label: "Admissions", href: "/admissions" },
-        { label: "Careers", href: "/careers" },
       ],
     },
-  ],
+    {
+      heading: "Services",
+      links: [
+        { label: "Admissions", href: "/admissions" },
+        { label: "Current Students", href: "/current-students" },
+        { label: "Examinations", href: "/examinations" },
+        { label: "Central Library", href: "/library" },
+        { label: "Downloads", href: "/downloads" },
+        { label: "Student Life", href: "/student-life" },
+        { label: "Quick Links", href: "/quick-links" },
+      ],
+    },
+  ] as { heading: string; links: FooterLink[] }[],
+  charter: "Chartered by the Government of Khyber Pakhtunkhwa",
   copyright: "\u00a9 2026 All rights reserved to University of Swat.",
   legal: [
     { label: "Submit a Complaint", href: "/complaints" },

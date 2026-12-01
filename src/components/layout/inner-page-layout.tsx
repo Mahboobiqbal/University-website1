@@ -73,11 +73,11 @@ export const InnerPageLayout: React.FC<InnerPageLayoutProps> = ({
       : "/faculties";
 
   return (
-    <div className={cn("inner-page-layout min-h-[calc(100vh-200px)] bg-[#f7f7f5]", className)}>
+    <div className={cn("inner-page-layout min-h-[calc(100vh-200px)] bg-paper", className)}>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mx-auto max-w-[1440px] px-4 pb-14 pt-24 sm:px-6 xl:pt-[190px]"
+        className="mx-auto max-w-[1440px] px-4 pb-14 pt-[108px] sm:px-6 xl:pt-[188px]"
       >
         <nav aria-label="Breadcrumb" className="mb-5">
           <ol className="flex flex-wrap items-center gap-2 text-xs font-medium text-gray-500 sm:text-sm">
@@ -94,11 +94,11 @@ export const InnerPageLayout: React.FC<InnerPageLayoutProps> = ({
                 )}
                 <li>
                   {item.href ? (
-                    <Link href={item.href} className="transition-colors hover:text-green-2">
+                    <Link href={item.href} className="transition-colors hover:text-brand">
                       {item.label}
                     </Link>
                   ) : (
-                    <span aria-current="page" className="text-green-2">
+                    <span aria-current="page" className="text-brand">
                       {item.label}
                     </span>
                   )}
@@ -109,7 +109,7 @@ export const InnerPageLayout: React.FC<InnerPageLayoutProps> = ({
         </nav>
         <div
           className={cn(
-            "inner-page-content overflow-hidden border border-[#e7e5df] bg-white shadow-[0_12px_40px_rgba(27,35,27,0.04)]",
+            "inner-page-content overflow-hidden rounded-lg border border-line bg-surface shadow-soft",
             contentClassName
           )}
         >
