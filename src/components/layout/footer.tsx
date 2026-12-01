@@ -3,9 +3,9 @@
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUp, BadgeCheck, Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUp, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { FOOTER, FOOTER_BADGE } from "@/data/home";
+import { FOOTER } from "@/data/home";
 import {
   FacebookIcon,
   LinkedinIcon,
@@ -23,8 +23,6 @@ const SOCIAL_ICONS: Record<string, React.ElementType> = {
   youtube: YoutubeIcon,
 };
 
-const BADGE_ICONS = [BadgeCheck, ShieldCheck];
-
 export const Footer = () => {
   const { language } = useLanguage();
   const [showTop, setShowTop] = React.useState(false);
@@ -39,24 +37,18 @@ export const Footer = () => {
   return (
     <>
       <footer className="bg-green text-white">
-        {/* Thin accent rule marks the start of the footer without covering any content */}
-        <div
-          aria-hidden="true"
-          className="h-1 w-full bg-gradient-to-r from-brand via-gold to-brand"
-        />
-
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
           <div className="grid gap-12 py-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,2fr)] lg:gap-20">
             {/* Identity + contact */}
             <Reveal>
               <Link href="/" className="group inline-flex items-center gap-3.5">
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/[0.07] p-1.5">
+                <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white p-1 shadow-sm">
                   <Image
                     src={FOOTER.logo}
                     alt={t(language, "University of Swat Logo")}
-                    width={46}
-                    height={46}
-                    className="h-11 w-auto"
+                    width={60}
+                    height={60}
+                    className="h-14 w-auto"
                   />
                 </span>
                 <span>
@@ -199,32 +191,12 @@ export const Footer = () => {
             </form>
           </div>
 
-          {/* Accreditation */}
-          <div className="flex flex-col gap-4 border-t border-white/10 py-6 lg:flex-row lg:items-center lg:justify-between">
-            <ul className="flex flex-wrap items-center gap-x-10 gap-y-4">
-              {FOOTER_BADGE.items.map((badge, index) => {
-                const Icon = BADGE_ICONS[index] ?? BadgeCheck;
-                return (
-                  <li key={badge.value} className="flex items-center gap-3">
-                    <Icon aria-hidden="true" size={20} className="shrink-0 text-white/45" />
-                    <span className="leading-tight">
-                      <span className="block text-[10px] uppercase tracking-[0.16em] text-white/40">
-                        {t(language, badge.label)}
-                      </span>
-                      <span className="block text-sm font-medium text-white/85">
-                        {badge.value} — {t(language, badge.caption)}
-                      </span>
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-            <p className="text-xs text-white/45">{t(language, FOOTER.charter)}</p>
-          </div>
-
           {/* Legal */}
           <div className="flex flex-col gap-4 border-t border-white/10 py-6 md:flex-row md:items-center md:justify-between">
-            <p className="text-xs text-white/50">{t(language, FOOTER.copyright)}</p>
+            <div>
+              <p className="text-xs text-white/40">{t(language, FOOTER.charter)}</p>
+              <p className="mt-1 text-xs text-white/50">{t(language, FOOTER.copyright)}</p>
+            </div>
 
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
               <nav aria-label={t(language, "Legal")} className="flex flex-wrap gap-x-6 gap-y-2">

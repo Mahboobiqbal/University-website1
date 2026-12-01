@@ -99,6 +99,15 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
 
   const bsCount = dept.programs.filter((p) => p.level === "Undergraduate").length;
 
+  const headingBreak = dept.name.lastIndexOf(" and ");
+  const headingLead = headingBreak > 0 ? dept.name.slice(0, headingBreak + 5).trim() : dept.name;
+  const headingTail = headingBreak > 0 ? dept.name.slice(headingBreak + 5).trim() : "";
+
+  const descriptionBreak = dept.description.indexOf("Undergraduate pathways");
+  const descriptionLead =
+    descriptionBreak > 0 ? dept.description.slice(0, descriptionBreak).trim() : dept.description;
+  const descriptionTail = descriptionBreak > 0 ? dept.description.slice(descriptionBreak).trim() : "";
+
   return (
     <div className="bg-white text-charcoal">
       {/* ================= HERO ================= */}
@@ -126,12 +135,25 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
 
           <div className="mt-6">
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80">{dept.faculty}</p>
-            <h1 className="mt-3 text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">
-              {dept.name}
+            <h1 className="mt-3 text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl">
+              {headingLead}
+              {headingTail && (
+                <>
+                  <br />
+                  {headingTail}
+                </>
+              )}
             </h1>
-            <p className="mt-4 text-base leading-7 text-white/90 max-w-none">
-              {dept.description}
-            </p>
+            <div className="mt-6 border-l-2 border-white/40 pl-4 max-w-[90ch]">
+              <p className="text-sm leading-8 text-white/90 sm:text-base sm:leading-8">
+                {descriptionLead}
+              </p>
+              {descriptionTail && (
+                <p className="mt-3 text-sm leading-8 text-white/80 sm:text-base sm:leading-8">
+                  {descriptionTail}
+                </p>
+              )}
+            </div>
 
             <div className="mt-5 flex flex-wrap gap-2">
               {[
@@ -221,19 +243,6 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
       {/* ================= CONTENT ================= */}
       <div className="mx-auto max-w-[1440px] px-5 py-8 sm:px-8 lg:px-12">
         <div className="space-y-8">
-          {/* About */}
-          <motion.section
-            initial="hidden"
-            whileInView="show"
-            viewport={viewport}
-            variants={stagger}
-          >
-            <SectionHeading eyebrow="Introduction" title="About the Department" />
-            <motion.p variants={fadeUp} className="whitespace-pre-line text-base leading-7 text-gray-600">
-              {dept.description}
-            </motion.p>
-          </motion.section>
-
           {/* Vision & Mission */}
           {(dept.vision || dept.mission) && (
             <section className="grid gap-4 md:grid-cols-2">
@@ -446,7 +455,7 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
               )}
 
               {otherFaculty.length > 0 && (
-                <div className="space-y-2">
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {otherFaculty.map((member) => (
                     <motion.div
                       key={member.name}
@@ -486,27 +495,29 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
             </motion.section>
           )}
 
-          {/* Objective */}
-          {dept.objective && (
-            <motion.section initial="hidden" whileInView="show" viewport={viewport} variants={stagger}>
-              <SectionHeading eyebrow="Purpose" title="Objective" />
-              <motion.p variants={fadeUp} className="text-base leading-7 text-gray-600">{dept.objective}</motion.p>
-            </motion.section>
-          )}
-
-          {/* Achievements */}
-          {dept.achievements && dept.achievements.length > 0 && (
-            <motion.section initial="hidden" whileInView="show" viewport={viewport} variants={stagger}>
-              <SectionHeading eyebrow="Milestones" title="Achievements" />
-              <ul className="space-y-2">
-                {dept.achievements.map((item) => (
-                  <motion.li key={item} variants={fadeUp} className="flex items-start gap-2 text-sm leading-7 text-gray-700">
-                    <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
-                    {item}
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.section>
+          {/* Objective & Achievements */}
+          {(dept.objective || (dept.achievements && dept.achievements.length > 0)) && (
+            <section className="grid gap-6 md:grid-cols-2">
+              {dept.objective && (
+                <motion.section initial="hidden" whileInView="show" viewport={viewport} variants={stagger}>
+                  <SectionHeading eyebrow="Purpose" title="Objective" />
+                  <motion.p variants={fadeUp} className="text-sm leading-6 text-gray-600 sm:text-base sm:leading-7 max-w-prose">{dept.objective}</motion.p>
+                </motion.section>
+              )}
+              {dept.achievements && dept.achievements.length > 0 && (
+                <motion.section initial="hidden" whileInView="show" viewport={viewport} variants={stagger}>
+                  <SectionHeading eyebrow="Milestones" title="Achievements" />
+                  <ul className="space-y-2">
+                    {dept.achievements.map((item) => (
+                      <motion.li key={item} variants={fadeUp} className="flex items-start gap-2 text-sm leading-7 text-gray-700">
+                        <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                        {item}
+                      </motion.li>
+                    ))}
+                  </ul>
+                </motion.section>
+              )}
+            </section>
           )}
 
           {/* Labs */}

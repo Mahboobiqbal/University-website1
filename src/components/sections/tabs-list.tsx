@@ -74,7 +74,7 @@ export const TabsList = () => {
                 transition={{ delay: i * 0.05 }}
                 className="flex flex-col gap-1 border-b border-line py-4 sm:flex-row sm:items-baseline sm:gap-6"
               >
-                <span className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft sm:w-24">
+                <span className="shrink-0 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft sm:w-44">
                   {tDate(language, item.date)}
                 </span>
                 <Link

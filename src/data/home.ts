@@ -311,7 +311,7 @@ export const ANNOUNCEMENTS = {
     { label: "Tenders", key: "tenders" },
   ],
   announcements: [
-    { title: "International Conference: One Planet One Health; Nature, Climate & Humanity", date: "November 8, 2026", href: "/events/one-planet-one-health" },
+    { title: "International Conference: One Planet One Health; Nature, Climate & Humanity", date: "November 8, 2026", href: "/events" },
     { title: "HEC DLSEI 3.0 – Cohort 4", date: "November 5, 2026", href: "https://uswat.edu.pk/category/announcements/" },
     { title: "ORIC training and research announcements", date: "November 2, 2026", href: "https://uswat.edu.pk/oric-2/" },
   ],
@@ -358,7 +358,7 @@ export const FOOTER_BADGE = {
 export type FooterLink = { label: string; href: string; external?: boolean };
 
 export const FOOTER = {
-  logo: "/uos_logo_white.png",
+  logo: "/uos_logo.png",
   tagline: "Aspiring for Quality Education with Relevance",
   about:
     "A public-sector university serving the Swat Valley with 22 teaching departments, 49 academic programmes and two sub-campuses.",
