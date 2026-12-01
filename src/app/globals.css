@@ -323,6 +323,138 @@
   --gold: #c2c9a0;
 }
 
+[data-theme="rose"] {
+  --brand: #b03060;
+  --brand-hover: #922750;
+  --brand-deep: #6e1d3c;
+  --brand-tint: #f0b8cc;
+  --green: #3a1f2a;
+  --green-2: #4d2a38;
+  --green-light: #633647;
+  --gold: #d9a86a;
+}
+
+[data-theme="coral"] {
+  --brand: #d95a3a;
+  --brand-hover: #b84a2f;
+  --brand-deep: #8f3823;
+  --brand-tint: #f2c4b8;
+  --green: #3d2620;
+  --green-2: #52332b;
+  --green-light: #6b4236;
+  --gold: #e0b85a;
+}
+
+[data-theme="amber"] {
+  --brand: #c98a1a;
+  --brand-hover: #a87215;
+  --brand-deep: #825710;
+  --brand-tint: #f0d8a8;
+  --green: #332a18;
+  --green-2: #453822;
+  --green-light: #5c4a2e;
+  --gold: #e8c85a;
+}
+
+[data-theme="sunflower"] {
+  --brand: #d4a017;
+  --brand-hover: #b38613;
+  --brand-deep: #8c680f;
+  --brand-tint: #f2e2a8;
+  --green: #2f3318;
+  --green-2: #3f4522;
+  --green-light: #545c2e;
+  --gold: #f0d060;
+}
+
+[data-theme="lime"] {
+  --brand: #6a9a1a;
+  --brand-hover: #588015;
+  --brand-deep: #436310;
+  --brand-tint: #d4e8a8;
+  --green: #263318;
+  --green-2: #334522;
+  --green-light: #445c2e;
+  --gold: #b8c85a;
+}
+
+[data-theme="teal"] {
+  --brand: #1a7a7a;
+  --brand-hover: #156363;
+  --brand-deep: #0f4a4a;
+  --brand-tint: #a8e0e0;
+  --green: #183333;
+  --green-2: #224545;
+  --green-light: #2e5c5c;
+  --gold: #c8b86a;
+}
+
+[data-theme="cyan"] {
+  --brand: #1a8aa8;
+  --brand-hover: #15728c;
+  --brand-deep: #0f566b;
+  --brand-tint: #a8e0ef;
+  --green: #182f38;
+  --green-2: #223f4a;
+  --green-light: #2e5463;
+  --gold: #c8c86a;
+}
+
+[data-theme="indigo"] {
+  --brand: #3a3a8a;
+  --brand-hover: #2f2f70;
+  --brand-deep: #232355;
+  --brand-tint: #b8b8e8;
+  --green: #1f1f33;
+  --green-2: #2a2a45;
+  --green-light: #383859;
+  --gold: #c8b86a;
+}
+
+[data-theme="violet"] {
+  --brand: #7a4a9a;
+  --brand-hover: #653d80;
+  --brand-deep: #4d2e61;
+  --brand-tint: #d8c4e8;
+  --green: #2a1f33;
+  --green-2: #382a45;
+  --green-light: #4a3859;
+  --gold: #c8a86a;
+}
+
+[data-theme="fuchsia"] {
+  --brand: #a81a8a;
+  --brand-hover: #8a1572;
+  --brand-deep: #660f55;
+  --brand-tint: #e8a8e0;
+  --green: #331833;
+  --green-2: #452245;
+  --green-light: #5c2e5c;
+  --gold: #d8a86a;
+}
+
+[data-theme="slate"] {
+  --brand: #4a5a6a;
+  --brand-hover: #3d4b58;
+  --brand-deep: #2f3a45;
+  --brand-tint: #c4ccd4;
+  --green: #23282e;
+  --green-2: #2d333a;
+  --green-light: #3c444d;
+  --gold: #b8b8a0;
+}
+
+[data-theme="crimson"] {
+  --brand: #a81a2a;
+  --brand-hover: #8a1522;
+  --brand-deep: #660f1a;
+  --brand-tint: #e8a8b0;
+  --green: #33181c;
+  --green-2: #452226;
+  --green-light: #5c2e32;
+  --gold: #d8a86a;
+}
+
 /* Must sit outside @layer base so it beats unlayered :root vars */
 :root.high-contrast {
   color-scheme: dark;

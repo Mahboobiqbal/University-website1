@@ -27,7 +27,7 @@ describe("ColorSwitcher", () => {
     await user.click(trigger);
     expect(screen.getByRole("dialog", { name: "Appearance settings" })).toBeVisible();
 
-    await user.click(screen.getByRole("button", { name: /Emerald/ }));
+    await user.click(screen.getByRole("button", { name: /^Emerald/ }));
     expect(document.documentElement.getAttribute("data-theme")).toBe("emerald");
     expect(window.localStorage.getItem("uos-theme")).toBe("emerald");
 

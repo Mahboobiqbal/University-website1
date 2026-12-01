@@ -30,7 +30,6 @@ import {
   readStoredContrast,
   readStoredTheme,
   setContrast,
-  setTheme,
   subscribeToTheme,
   type ThemeId,
 } from "@/lib/theme";
@@ -889,30 +888,26 @@ export const Header = () => {
                 </div>
 
                 <div className="mt-6 rounded-xl border border-gray-200 p-4">
-                  <p className="mb-3 text-xs font-medium uppercase tracking-wider text-gray-400">
-                    {t(language, "Colour theme")}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {THEMES.map((option) => (
-                      <button
-                        key={option.id}
-                        type="button"
-                        onClick={() => setTheme(option.id)}
-                        aria-pressed={theme === option.id}
-                        className={cn(
-                          "flex items-center gap-2 rounded-full border px-2.5 py-1.5 text-xs transition-colors",
-                          theme === option.id
-                            ? "border-brand font-medium text-charcoal"
-                            : "border-gray-200 text-gray-600 hover:border-brand/50"
-                        )}
-                      >
-                        <span className="flex overflow-hidden rounded-full border border-black/10">
-                          <span className="h-3.5 w-2" style={{ backgroundColor: option.brand }} />
-                          <span className="h-3.5 w-2" style={{ backgroundColor: option.green }} />
-                        </span>
-                        {option.name}
-                      </button>
-                    ))}
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <p className="text-xs font-medium uppercase tracking-wider text-gray-400">
+                        {t(language, "Colour theme")}
+                      </p>
+                      <p className="mt-1 text-sm font-medium text-charcoal">
+                        {THEMES.find((option) => option.id === theme)?.name ?? "Theme"}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileOpen(false);
+                        window.dispatchEvent(new CustomEvent(THEME_PANEL_EVENT));
+                      }}
+                      className="inline-flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm text-charcoal transition-colors hover:border-brand hover:text-brand"
+                    >
+                      <Palette size={16} strokeWidth={ICON_STROKE} />
+                      {t(language, "Change")}
+                    </button>
                   </div>
                 </div>
 
