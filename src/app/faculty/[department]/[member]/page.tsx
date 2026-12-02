@@ -74,8 +74,16 @@ export default async function FacultyProfilePage({ params }: Props) {
                     className="object-cover object-top"
                   />
                 ) : (
-                  <div className="flex h-full items-center justify-center text-7xl font-light text-white/75">
-                    {initial}
+                  <div className="relative flex h-full flex-col items-center justify-center gap-4 bg-gradient-to-b from-[#2b4430] via-[#20331f] to-[#17231d] px-6 text-center">
+                    <span className="flex h-24 w-24 items-center justify-center rounded-full border border-white/25 font-heading text-4xl font-light text-white/85">
+                      {initial}
+                    </span>
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/55">
+                      Portrait not published
+                    </span>
+                    <span className="absolute inset-x-6 bottom-5 border-t border-white/15 pt-3 text-[11px] leading-relaxed text-white/60">
+                      {dept.name.replace(/^Department of\s+/i, "")}
+                    </span>
                   </div>
                 )}
               </div>

@@ -42,9 +42,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       data-scroll-behavior="smooth"
+      data-theme="heritage"
+      // The inline script above sets the palette and `high-contrast` before
+      // hydration, so the client attributes intentionally differ from SSR.
+      suppressHydrationWarning
       className={`${roboto.variable} ${rubik.variable} h-full antialiased`}
     >
       <head>
+        {/* Apply the saved palette and contrast preference before first paint */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var d=document.documentElement;var t=localStorage.getItem('uos-theme');var customs=[];try{customs=JSON.parse(localStorage.getItem('uos-custom-themes')||'[]')}catch(e){}var found=null;for(var i=0;i<customs.length;i++){if(customs[i]&&customs[i].id===t){found=customs[i];break}}if(found){d.removeAttribute('data-theme');var v=found.vars;d.style.setProperty('--brand',v.brand);d.style.setProperty('--brand-hover',v.brandHover);d.style.setProperty('--brand-deep',v.brandDeep);d.style.setProperty('--brand-tint',v.brandTint);d.style.setProperty('--green',v.green);d.style.setProperty('--green-2',v.green2);d.style.setProperty('--green-light',v.greenLight);d.style.setProperty('--gold',v.gold)}else if(t){d.setAttribute('data-theme',t)}if(localStorage.getItem('uos-high-contrast')==='true'){d.classList.add('high-contrast')}}catch(e){}",
+          }}
+        />
         <link rel="preconnect" href="https://uswat.edu.pk" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://uswat.edu.pk" />
       </head>

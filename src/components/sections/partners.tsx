@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { ArrowUpRight, Handshake } from "lucide-react";
 import { FEATURED_PARTNERS, PARTNERS } from "@/data/partners";
+import { SectionHeading } from "@/components/ui/section-heading";
 
 function initials(name: string) {
   return name
@@ -19,29 +19,15 @@ export function PartnersSection() {
   );
 
   return (
-    <section className="bg-white px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+    <section className="section-pad bg-white px-5 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-[1440px]">
-        <div className="mb-9 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
-              Partnerships &amp; MoUs
-            </p>
-            <h2 className="mt-3 text-3xl font-semibold text-charcoal md:text-4xl">
-              Trusted partners &amp; collaborators
-            </h2>
-            <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">
-              From banking and industry to research and community development — every partnership
-              below is verified from the University of Swat&apos;s official ORIC portfolio and
-              announcements.
-            </p>
-          </div>
-          <Link
-            href="/partners"
-            className="inline-flex w-fit items-center gap-2 rounded-lg border border-brand px-5 py-3 text-sm font-medium text-brand transition-colors hover:bg-brand hover:text-white"
-          >
-            View all {PARTNERS.length} partners <ArrowUpRight aria-hidden="true" size={16} />
-          </Link>
-        </div>
+        <SectionHeading
+          eyebrow="Partnerships & MoUs"
+          title="Trusted partners & collaborators"
+          description="From banking and industry to research and community development — every partnership below is verified from the University of Swat's official ORIC portfolio and announcements."
+          action={{ label: `View all ${PARTNERS.length} partners`, href: "/partners" }}
+          className="mb-9"
+        />
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((partner) => (
@@ -50,7 +36,7 @@ export function PartnersSection() {
               href={partner.source}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col rounded-lg border border-line bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand hover:shadow-[0_12px_30px_rgba(35,54,35,0.08)]"
+              className="group flex flex-col rounded-lg border border-line bg-surface p-6 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:border-brand hover:shadow-lift"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-green text-sm font-semibold text-white">
                 {initials(partner.name)}

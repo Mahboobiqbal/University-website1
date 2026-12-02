@@ -6,6 +6,7 @@ import { LanguageProvider } from "@/components/providers/language-provider";
 
 vi.mock("framer-motion", () => ({
   motion: new Proxy({}, { get: () => (props: Record<string, unknown>) => <div {...props} /> }),
+  useReducedMotion: () => false,
 }));
 
 function renderEvents() {

@@ -10,62 +10,56 @@ import { t } from "@/lib/i18n";
 export const StatsSection = () => {
   const { language } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
+
   const containerVariants: Variants = {
     hidden: {},
     visible: {
       transition: {
         delayChildren: prefersReducedMotion ? 0 : 0.08,
-        staggerChildren: prefersReducedMotion ? 0 : 0.16,
+        staggerChildren: prefersReducedMotion ? 0 : 0.12,
       },
     },
   };
   const itemVariants: Variants = {
-    hidden: { opacity: 0, y: prefersReducedMotion ? 0 : 64 },
+    hidden: { opacity: 0, y: prefersReducedMotion ? 0 : 32 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: {
-        duration: prefersReducedMotion ? 0 : 0.7,
-        ease: "easeOut",
-      },
+      transition: { duration: prefersReducedMotion ? 0 : 0.6, ease: "easeOut" },
     },
   };
 
   return (
-    <section
-      aria-label={t(language, STATS.subtext)}
-      className="bg-[#f5f4e9] py-12 sm:py-16 lg:py-20"
-    >
-      <div className="max-w-[1280px] mx-auto px-4 lg:px-6">
-        <motion.div
-          className="grid grid-cols-2 gap-y-8 sm:gap-y-12 lg:grid-cols-4 lg:gap-y-0"
+    <section aria-label={t(language, STATS.subtext)} className="section-pad bg-green text-white">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="eyebrow text-white/60">{t(language, "University profile")}</p>
+            <h2 className="text-h2 mt-3 font-semibold text-white">{t(language, STATS.heading)}</h2>
+          </div>
+          <p className="max-w-sm text-sm leading-relaxed text-white/70">
+            {t(language, STATS.subtext)}
+          </p>
+        </div>
+
+        <motion.dl
+          className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/15 pt-10 sm:mt-12 lg:grid-cols-4 lg:gap-x-10"
           initial={prefersReducedMotion ? false : "hidden"}
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.2 }}
           variants={containerVariants}
         >
-          {STATS.counters.map((stat, index) => (
-            <motion.div
-              key={stat.label}
-              variants={itemVariants}
-              className="relative flex min-h-40 flex-col items-center justify-center px-2 py-6 text-center sm:px-5 lg:min-h-56"
-            >
-              <Counter
-                value={stat.value}
-                suffix={stat.suffix}
-                label={t(language, stat.label)}
-              />
-              {index < STATS.counters.length - 1 && (
-                <span
-                  aria-hidden="true"
-                  className={`absolute right-0 top-1/2 h-14 w-px -translate-y-1/2 rotate-[35deg] bg-brand/25 ${
-                    index % 2 === 0 ? "block" : "hidden"
-                  } lg:block`}
-                />
-              )}
+          {STATS.counters.map((stat) => (
+            <motion.div key={stat.label} variants={itemVariants} className="flex flex-col-reverse">
+              <dt className="mt-3 max-w-[12rem] text-xs font-semibold uppercase tracking-[0.16em] text-white/60">
+                {t(language, stat.label)}
+              </dt>
+              <dd>
+                <Counter value={stat.value} suffix={stat.suffix} />
+              </dd>
             </motion.div>
           ))}
-        </motion.div>
+        </motion.dl>
       </div>
     </section>
   );
