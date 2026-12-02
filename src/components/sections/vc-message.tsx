@@ -35,7 +35,7 @@ export const VCMessageSection = () => {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="mb-5 text-3xl font-light leading-tight sm:text-4xl lg:text-5xl"
+              className="text-h1 mb-5 font-semibold leading-tight"
             >
               {t(language, VC_MESSAGE.heading)}
             </motion.h2>
@@ -43,7 +43,7 @@ export const VCMessageSection = () => {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35 }}
-              className="max-w-[580px] text-base leading-relaxed text-white/82 sm:text-lg"
+              className="max-w-[580px] text-base leading-relaxed text-white/85 sm:text-lg"
             >
               {t(language, VC_MESSAGE.excerpt)}
             </motion.p>

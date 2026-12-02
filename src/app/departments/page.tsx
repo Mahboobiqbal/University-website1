@@ -42,7 +42,7 @@ export default function DepartmentsPage() {
                 >
                   <div className="relative h-40 w-full overflow-hidden">
                     <Image
-                      src={detail?.image || "/next.svg"}
+                      src={detail?.image || "/uos/campus-main.jpg"}
                       alt={dept.name}
                       fill
                       className="object-cover transition-transform duration-500 group-hover:scale-105"

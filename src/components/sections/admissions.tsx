@@ -254,7 +254,7 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70">
                 {t(language, "Official University of Swat information")}
               </p>
-              <h3 className="mt-2 text-2xl font-light sm:text-3xl">
+              <h3 className="text-h3 mt-2 font-semibold">
                 {t(language, "Find the program that fits your goals")}
               </h3>
               <Link
@@ -314,7 +314,7 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
               {t(language, "How to apply")}
             </p>
-            <h3 className="text-3xl font-light text-charcoal">{t(language, "Admission process")}</h3>
+            <h3 className="text-h2 font-semibold text-charcoal">{t(language, "Admission process")}</h3>
           </div>
           <ol className="grid gap-px border border-gray-200 bg-gray-200 sm:grid-cols-2 lg:grid-cols-5">
             {[
@@ -342,7 +342,7 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
               {t(language, "Program finder")}
             </p>
-            <h3 className="text-3xl font-light text-charcoal">{t(language, "Find your program")}</h3>
+            <h3 className="text-h2 font-semibold text-charcoal">{t(language, "Find your program")}</h3>
           </div>
           <div className="grid gap-3 border border-gray-200 bg-[#f7f8fa] p-4 md:grid-cols-[180px_1fr_1fr_auto]">
             <label className="text-xs font-medium text-gray-500">
@@ -447,7 +447,7 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
             {t(language, "Undergraduate")}
           </p>
-          <h3 className="text-3xl font-light text-charcoal">{t(language, "BS Admissions")}</h3>
+          <h3 className="text-h2 font-semibold text-charcoal">{t(language, "BS Admissions")}</h3>
           <p className="mt-5 font-semibold text-green-2">{t(language, "Check the current undergraduate admission notice")}</p>
           <p className="mt-3 leading-relaxed text-gray-600">
             {t(language, "BS applicants should review the programme availability, eligibility, selection process, required documents, fees, and deadlines in the official intake notice.")}
@@ -457,7 +457,7 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/65">
             {t(language, "Postgraduate")}
           </p>
-          <h3 id="phd" className="text-3xl font-light">{t(language, "MS/MPhil & PhD Admissions")}</h3>
+          <h3 id="phd" className="text-h2 font-semibold">{t(language, "MS/MPhil & PhD Admissions")}</h3>
           <p className="mt-5 font-semibold text-white">{t(language, "Programme-specific test requirements")}</p>
           <p className="mt-3 leading-relaxed text-white/75">
             {t(language, "MS/MPhil and PhD test requirements, subjects, exemptions, and evaluation stages must be confirmed from the relevant current admission notice.")}
@@ -471,7 +471,7 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
               {t(language, "Document checklist")}
             </p>
-            <h3 className="text-3xl font-light text-charcoal">{t(language, "Prepare your documents")}</h3>
+            <h3 className="text-h2 font-semibold text-charcoal">{t(language, "Prepare your documents")}</h3>
             <div className="mt-6 flex flex-wrap gap-2">
               {(["Undergraduate", "MS/MPhil", "PhD"] as AdmissionLevel[]).map((item) => (
                 <button
@@ -509,7 +509,7 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
               {t(language, "Scholarships")}
             </p>
-            <h3 className="text-3xl font-light text-charcoal">{t(language, "Financial assistance")}</h3>
+            <h3 className="text-h2 font-semibold text-charcoal">{t(language, "Financial assistance")}</h3>
             <div className="mt-6 grid gap-4">
               {[
                 ["KPEF Merit-cum-Inaffordability Scheme 2025–26", "The University published this scheme in November 2026. Verify the notice for eligibility and application-window status."],
@@ -544,7 +544,7 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
             {t(language, "Frequently asked questions")}
           </p>
-          <h3 className="mb-8 text-3xl font-light text-charcoal">{t(language, "Admissions FAQ")}</h3>
+          <h3 className="text-h2 mb-8 font-semibold text-charcoal">{t(language, "Admissions FAQ")}</h3>
           <div className="border-t border-gray-200">
             {faqs.map((faq, index) => {
               const open = openFaq === index;

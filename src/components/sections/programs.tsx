@@ -12,8 +12,8 @@ import { t } from "@/lib/i18n";
 export const ProgramsSection = () => {
   const { language } = useLanguage();
   return (
-    <section className="py-16 lg:py-24 bg-white">
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-6">
+    <section className="section-pad bg-white">
+      <div className="mx-auto max-w-[1440px] px-4 lg:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <div className="order-2 lg:order-1">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
@@ -28,10 +28,11 @@ export const ProgramsSection = () => {
           </div>
 
           <div className="order-1 lg:order-2 lg:pl-8">
+            <p className="eyebrow mb-3 text-brand">{t(language, "Academics")}</p>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="top-line text-2xl lg:text-3xl font-semibold text-charcoal mb-4"
+              className="text-h2 mb-4 font-semibold text-charcoal"
             >
               {t(language, PROGRAMS.heading)}
             </motion.h2>
@@ -39,7 +40,7 @@ export const ProgramsSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15 }}
-              className="text-lg text-gray-600 font-light leading-relaxed mb-8 max-w-[520px]"
+              className="mb-8 max-w-[520px] text-lg leading-relaxed text-ink-soft"
             >
               {t(language, PROGRAMS.subtext)}
             </motion.p>
@@ -54,7 +55,7 @@ export const ProgramsSection = () => {
                 <Link
                   key={btn.label}
                   href={btn.href}
-                  className="group inline-flex items-center justify-between gap-3 px-5 py-3.5 rounded-md border border-brand text-brand text-sm font-medium hover:bg-brand hover:text-white transition-all duration-300"
+                  className="group inline-flex items-center justify-between gap-3 px-5 py-3.5 rounded-lg border border-brand text-brand text-sm font-medium hover:bg-brand hover:text-white transition-all duration-300"
                 >
                   {t(language, btn.label)}
                   <ChevronRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-1" />
@@ -69,7 +70,7 @@ export const ProgramsSection = () => {
             >
               <Link
                 href={PROGRAMS.viewAll.href}
-                className="inline-flex items-center justify-center px-10 py-3 rounded-md border border-brand text-brand text-sm font-medium hover:bg-brand hover:text-white transition-all duration-300"
+                className="inline-flex items-center justify-center px-10 py-3 rounded-lg border border-brand text-brand text-sm font-medium hover:bg-brand hover:text-white transition-all duration-300"
               >
                 {t(language, PROGRAMS.viewAll.label)}
               </Link>

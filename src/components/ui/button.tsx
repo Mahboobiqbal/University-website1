@@ -18,19 +18,19 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const variants = {
-    primary: "bg-charcoal text-white hover:bg-charcoal-hover transition-colors",
-    secondary: "bg-brand text-white hover:bg-brand-hover transition-colors",
-    ghost: "text-charcoal hover:bg-gray-100 transition-colors",
-    outline: "border border-charcoal text-charcoal hover:bg-charcoal hover:text-white transition-colors",
+    primary: "bg-brand text-white hover:bg-brand-hover transition-colors",
+    secondary: "border border-brand bg-transparent text-brand hover:bg-brand hover:text-white transition-colors",
+    ghost: "text-charcoal hover:bg-paper transition-colors",
+    outline: "border border-white/80 bg-transparent text-white hover:bg-white hover:text-green transition-colors",
   };
   const sizes = {
-    sm: "px-3 py-1.5 text-sm",
-    md: "px-6 py-2.5 text-base",
-    lg: "px-8 py-3 text-lg",
+    sm: "h-9 px-4 text-sm",
+    md: "h-11 px-6 text-base",
+    lg: "h-[52px] px-8 text-base",
   };
 
   const classes = cn(
-    "inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none",
+    "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none",
     variants[variant],
     sizes[size],
     className

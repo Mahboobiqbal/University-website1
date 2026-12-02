@@ -113,7 +113,6 @@ export function ProgrammeDetail({ level, campus, group, programme }: Props) {
 
   return (
     <InnerPageLayout
-      className="!bg-white"
       breadcrumbs={[
         { label: "Home", href: "/" },
         { label: "Admissions", href: "/admissions" },

@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { InnerPageLayout } from "@/components/layout/inner-page-layout";
 import { DEPARTMENTS, slugifyFacultyName } from "@/data/departments";
+import { facultyInitials } from "@/data/faculties";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -52,7 +53,14 @@ async function ExpertsContent({ searchParams }: { searchParams: Promise<{ q?: st
                   {member.image ? (
                     <Image src={member.image} alt={member.name} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-105" />
                   ) : (
-                    <div className="flex h-full items-center justify-center text-5xl font-light text-white/70">{member.name.charAt(0)}</div>
+                    <div className="flex h-full flex-col items-center justify-center gap-2">
+                      <span className="flex h-20 w-20 items-center justify-center rounded-full border border-white/20 font-heading text-2xl font-semibold text-white/80">
+                        {facultyInitials(member.name)}
+                      </span>
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
+                        Portrait not published
+                      </span>
+                    </div>
                   )}
                 </div>
                 <div className="p-5">

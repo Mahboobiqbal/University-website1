@@ -5,6 +5,7 @@ import { ArrowUpRight, Mail, MapPin, FileText, ArrowLeft, Wallet, Info } from "l
 import { InnerPageLayout } from "@/components/layout/inner-page-layout";
 import { CstDepartmentPage } from "@/components/departments/cst-department-page";
 import { DEPARTMENTS, getDepartmentById, slugifyFacultyName, slugifyProgramName } from "@/data/departments";
+import { facultyInitials } from "@/data/faculties";
 import { getDepartmentFees, formatFee } from "@/data/department-fees";
 
 interface Props {
@@ -233,8 +234,8 @@ export default async function DepartmentPage({ params }: Props) {
                             />
                           </div>
                         ) : (
-                          <div className="w-16 h-16 shrink-0 rounded-none border border-gray-200 bg-gray-100 flex items-center justify-center text-gray-400 font-light text-xl">
-                            {member.name.charAt(0)}
+                          <div className="flex h-16 w-16 shrink-0 items-center justify-center border border-gray-200 bg-[#233623] font-heading text-lg font-semibold text-white/75">
+                            {facultyInitials(member.name)}
                           </div>
                         )}
                         <Link

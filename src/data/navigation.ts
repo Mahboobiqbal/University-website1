@@ -39,7 +39,7 @@ export const NAVIGATION = {
             links: [
               { label: "About University", href: "/about" },
               { label: "Vice Chancellor's Message", href: "/vice-chancellor" },
-              { label: "Affiliated Colleges", href: "/about" },
+              { label: "Affiliated Colleges", href: "/affiliated-colleges" },
               { label: "Campuses", href: "/campuses" },
               { label: "Contact List", href: "/contact" },
               { label: "History", href: "/history" },
@@ -49,8 +49,8 @@ export const NAVIGATION = {
           {
             heading: "Affiliated Colleges",
             links: [
-              { label: "Public Sector Affiliated Colleges", href: "/about" },
-              { label: "Private Sector Affiliated Colleges", href: "/about" },
+              { label: "Public Sector Affiliated Colleges", href: "/affiliated-colleges#public" },
+              { label: "Private Sector Affiliated Colleges", href: "/affiliated-colleges#private" },
             ],
           },
           {
@@ -132,6 +132,7 @@ export const NAVIGATION = {
           heading: "Resources",
           links: [
             { label: "Academic Calendar", href: "/events" },
+            { label: "Faculty Directory", href: "/faculties" },
             { label: "Downloads", href: "/downloads" },
             { label: "Rules/Policies", href: "/downloads" },
             { label: "Exam", href: "http://exam.uswat.edu.pk/", external: true },

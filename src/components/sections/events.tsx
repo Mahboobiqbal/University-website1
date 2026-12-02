@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { EVENTS } from "@/data/home";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { useLanguage } from "@/components/providers/language-provider";
 import { t, tDate } from "@/lib/i18n";
 
@@ -49,22 +50,13 @@ export const EventsSection = () => {
   }, [paused, scrollBy]);
 
   return (
-    <section id="events" className="overflow-hidden bg-white py-16 lg:py-24">
+    <section id="events" className="section-pad overflow-hidden bg-white">
       <div className="mx-auto max-w-[1440px] px-4 lg:px-6">
-        <div className="mb-10 flex flex-col gap-5 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
-              {t(language, EVENTS.label)}
-            </p>
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              className="text-3xl font-light text-charcoal sm:text-4xl lg:text-5xl"
-            >
-              {t(language, EVENTS.heading)}
-            </motion.h2>
-          </div>
+        <SectionHeading
+          eyebrow={t(language, EVENTS.label)}
+          title={t(language, EVENTS.heading)}
+          className="mb-10 lg:mb-14"
+        >
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -92,7 +84,7 @@ export const EventsSection = () => {
               <ChevronRight size={18} />
             </button>
           </div>
-        </div>
+        </SectionHeading>
 
         <div
           ref={scrollerRef}
@@ -116,8 +108,8 @@ export const EventsSection = () => {
               transition={{ delay: i * 0.05 }}
               className="group w-[300px] shrink-0 snap-start sm:w-[360px] lg:w-[390px]"
             >
-              <Link href={event.href} target={event.href.startsWith("http") ? "_blank" : undefined} rel={event.href.startsWith("http") ? "noopener noreferrer" : undefined} className="block h-full border border-gray-200 bg-white transition-shadow duration-300 hover:shadow-[0_18px_40px_rgba(35,54,35,0.1)]">
-                <div className="relative h-[320px] overflow-hidden bg-[#233623] sm:h-[360px]">
+              <Link href={event.href} target={event.href.startsWith("http") ? "_blank" : undefined} rel={event.href.startsWith("http") ? "noopener noreferrer" : undefined} className="block h-full overflow-hidden rounded-lg border border-line bg-surface shadow-soft transition-shadow duration-300 hover:shadow-lift">
+                <div className="relative h-[320px] overflow-hidden bg-green sm:h-[360px]">
                   <Image
                     src={event.image}
                     alt={t(language, event.title)}
@@ -137,7 +129,7 @@ export const EventsSection = () => {
                   <p className="mb-3 text-xs font-medium uppercase tracking-[0.12em] text-gray-500">
                     {t(language, event.location)}
                   </p>
-                  <h3 className="line-clamp-2 min-h-[3.5rem] text-xl font-medium leading-snug text-charcoal transition-colors group-hover:text-brand">
+                  <h3 className="line-clamp-2 min-h-[3.5rem] text-xl font-semibold leading-snug text-charcoal transition-colors group-hover:text-brand">
                     {t(language, event.title)}
                   </h3>
                   <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-gray-600">

@@ -3,6 +3,7 @@ import { AboutSection } from "@/components/sections/about";
 import { ProgramsSection } from "@/components/sections/programs";
 import { ResearchSection } from "@/components/sections/research";
 import { StatsSection } from "@/components/sections/stats";
+import { HistoryTeaserSection } from "@/components/sections/history-teaser";
 import { EventsSection } from "@/components/sections/events";
 import { NewsSection } from "@/components/sections/news";
 import { LifeSection } from "@/components/sections/life";
@@ -23,6 +24,7 @@ export default function HomePage() {
       <ProgramsSection />
       <ResearchSection />
       <StatsSection />
+      <HistoryTeaserSection />
       <EventsSection />
       <AdmissionsSection compact />
       <UniversityGuideMapSection />

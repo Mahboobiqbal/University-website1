@@ -19,7 +19,7 @@ export const QUICK_LINKS: QuickLink[] = [
   { label: "Administration", href: "/administration", category: "Administration", description: "Offices, directorates and university leadership." },
   { label: "Admission Process", href: "/admission-process", category: "Admissions", description: "Step-by-step guide to applying for admission." },
   { label: "Admissions", href: "/admissions", category: "Admissions", description: "Choose BS, MS/MPhil or PhD pathways." },
-  { label: "Affiliated Colleges", href: `${OFFICIAL}/public-sector-affiliated-colleges/`, category: "Academics", description: "Public and private sector affiliated colleges.", external: true },
+  { label: "Affiliated Colleges", href: "/affiliated-colleges", category: "Academics", description: "Public and private sector affiliated colleges." },
   { label: "Alumni", href: "/alumni", category: "Community", description: "Stories and activities of UOS graduates." },
   { label: "Announcements", href: "/announcements", category: "News", description: "Official notices and updates." },
   { label: "Apply Now", href: "/apply", category: "Admissions", description: "Complete the online admission application." },
