@@ -67,6 +67,22 @@ export const BUILT_IN_THEMES: BuiltInTheme[] = [
     },
   },
   {
+    id: "pine",
+    name: "Pine",
+    tagline: "Pine & gold",
+    builtIn: true,
+    vars: {
+      brand: "#6e1a24",
+      brandHover: "#8d2430",
+      brandDeep: "#4f1219",
+      brandTint: "#e6d3a3",
+      green: "#0a2f24",
+      green2: "#134536",
+      greenLight: "#1b5a45",
+      gold: "#d4b56a",
+    },
+  },
+  {
     id: "emerald",
     name: "Emerald",
     tagline: "Valley green",

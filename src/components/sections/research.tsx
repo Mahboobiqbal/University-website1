@@ -26,7 +26,7 @@ export const ResearchSection = () => {
 
   return (
     <section className="section-pad bg-paper">
-      <div className="mx-auto max-w-[1440px] px-4 lg:px-6">
+      <div className="site-container">
         <SectionHeading
           eyebrow={t(language, "Research and innovation")}
           title={t(language, RESEARCH.heading)}
@@ -35,7 +35,7 @@ export const ResearchSection = () => {
         />
 
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-8"
+          className="card-grid mx-auto grid max-w-[1100px] grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
           initial={prefersReducedMotion ? false : "hidden"}
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
@@ -58,7 +58,7 @@ export const ResearchSection = () => {
                 href={card.href}
                 target={card.external ? "_blank" : undefined}
                 rel={card.external ? "noopener noreferrer" : undefined}
-                className="group relative block aspect-[3/4] overflow-hidden rounded-lg border border-white/10 bg-green shadow-soft transition-[transform,box-shadow] duration-500 hover:-translate-y-0.5 hover:shadow-lift motion-reduce:transition-none"
+                className="group relative block aspect-[4/5] overflow-hidden rounded-lg border border-white/10 bg-green shadow-soft transition-[transform,box-shadow] duration-500 hover:-translate-y-0.5 hover:shadow-lift motion-reduce:transition-none"
               >
                 <Image
                   src={card.image}
@@ -68,11 +68,11 @@ export const ResearchSection = () => {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-green/95 via-green/30 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5">
-                  <h3 className="text-h3 font-semibold leading-snug text-white">
+                <div className="absolute inset-x-0 bottom-0 p-4">
+                  <h3 className="text-h4 font-semibold leading-snug text-white">
                     {t(language, card.title)}
                   </h3>
-                  <span className="mt-2 block h-0.5 w-8 bg-white/70 transition-all duration-300 group-hover:w-14" />
+                  <span className="mt-1.5 block h-0.5 w-7 bg-white/70 transition-all duration-300 group-hover:w-12" />
                 </div>
               </Link>
             </motion.div>

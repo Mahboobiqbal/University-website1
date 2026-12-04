@@ -27,6 +27,26 @@ function renderHeader() {
 }
 
 describe("Header", () => {
+  it("does not render the announcement bar", () => {
+    renderHeader();
+
+    expect(screen.queryByText(/Admissions Open for Fall 2026/i)).not.toBeInTheDocument();
+  });
+
+  it("opens mega dropdown menus on hover", async () => {
+    const user = userEvent.setup();
+    renderHeader();
+
+    const academics = screen.getByRole("button", { name: "Academics" });
+    await user.hover(academics);
+
+    expect(academics).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("link", { name: /English & Foreign Languages/ })).toBeInTheDocument();
+    expect(
+      screen.queryByText("Religious, Languages, Humanities & Legal Studies")
+    ).not.toBeInTheDocument();
+  });
+
   it("maps the Administration nav item to its own data", async () => {
     const user = userEvent.setup();
     renderHeader();
@@ -36,7 +56,7 @@ describe("Header", () => {
     expect(screen.queryByRole("button", { name: /Innovation/ })).not.toBeInTheDocument();
 
     await user.click(administration);
-    expect(screen.getAllByText("Offices").length).toBeGreaterThan(0);
+    expect(screen.getByRole("link", { name: /VC Secretariat/ })).toBeInTheDocument();
   });
 
   it("submits the header search to the search page with an encoded query", async () => {

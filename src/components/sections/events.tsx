@@ -51,7 +51,7 @@ export const EventsSection = () => {
 
   return (
     <section id="events" className="section-pad overflow-hidden bg-white">
-      <div className="mx-auto max-w-[1440px] px-4 lg:px-6">
+      <div className="site-container">
         <SectionHeading
           eyebrow={t(language, EVENTS.label)}
           title={t(language, EVENTS.heading)}
@@ -109,7 +109,7 @@ export const EventsSection = () => {
               className="group w-[300px] shrink-0 snap-start sm:w-[360px] lg:w-[390px]"
             >
               <Link href={event.href} target={event.href.startsWith("http") ? "_blank" : undefined} rel={event.href.startsWith("http") ? "noopener noreferrer" : undefined} className="block h-full overflow-hidden rounded-lg border border-line bg-surface shadow-soft transition-shadow duration-300 hover:shadow-lift">
-                <div className="relative h-[320px] overflow-hidden bg-green sm:h-[360px]">
+                <div className="relative aspect-[4/3] overflow-hidden bg-green">
                   <Image
                     src={event.image}
                     alt={t(language, event.title)}

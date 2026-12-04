@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Roboto, Rubik } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -7,17 +7,18 @@ import { LanguageProvider } from "@/components/providers/language-provider";
 import { Chatbot } from "@/components/chat/chatbot";
 import { ColorSwitcher } from "@/components/ui/color-switcher";
 
-const roboto = Roboto({
+const jakarta = Plus_Jakarta_Sans({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
-const rubik = Rubik({
-  variable: "--font-rubik",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -46,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       // The inline script above sets the palette and `high-contrast` before
       // hydration, so the client attributes intentionally differ from SSR.
       suppressHydrationWarning
-      className={`${roboto.variable} ${rubik.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${cormorant.variable} h-full antialiased`}
     >
       <head>
         {/* Apply the saved palette and contrast preference before first paint */}

@@ -139,7 +139,7 @@ export default function CampusMapClient() {
         <iframe
           title="Live Google Map of University of Swat"
           src={`https://www.google.com/maps?q=${CAMPUS_CENTRE[0]},${CAMPUS_CENTRE[1]}&z=16&output=embed`}
-          className="h-[560px] w-full border-0"
+          className="h-[280px] w-full border-0 sm:h-[320px] lg:h-[360px]"
           loading="lazy"
         />
       ) : (
@@ -147,7 +147,7 @@ export default function CampusMapClient() {
           center={CAMPUS_CENTRE}
           zoom={CAMPUS_ZOOM}
           scrollWheelZoom={false}
-          className="h-[560px] w-full"
+          className="h-[280px] w-full sm:h-[320px] lg:h-[360px]"
         >
           {layer === "osm" ? (
             <TileLayer

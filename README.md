@@ -71,7 +71,7 @@ Core data files: `images.ts`, `navigation.ts`, `home.ts`, `faculties.ts`,
 ## Design System
 
 - Brand maroon `#74201e` (hover `#5e1917`), dark green `#1f3624` / `#233623`
-- Roboto body + Rubik headings, strong 600-weight heading hierarchy
+- Plus Jakarta Sans body/headings + Cormorant Garamond italic accents, BKU-style hierarchy
 - One 8px radius language, 24px card padding, 1440px max container
 - Sticky two-tier header with mega-menu, high-contrast toggle, bilingual EN/UR toggle
 - Full details in [`DESIGN_SPEC.md`](./DESIGN_SPEC.md)

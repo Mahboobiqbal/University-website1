@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Building2, GraduationCap } from "lucide-react";
 import { ABOUT } from "@/data/home";
+import { AccentTitle } from "@/components/ui/section-heading";
 import { useLanguage } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
 
@@ -14,18 +15,18 @@ export const AboutSection = () => {
 
   return (
     <section id="about" className="section-pad scroll-mt-36 bg-white">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-4 lg:grid-cols-2 lg:px-6">
+      <div className="site-container grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
         <motion.div
           initial={{ opacity: 0, x: -24 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          className="relative mx-auto w-full max-w-[620px]"
+          className="relative mx-auto w-full max-w-[540px]"
         >
-          <div className="grid grid-cols-2 gap-4">
-            <div className="relative mt-10 aspect-[3/4] overflow-hidden rounded-lg">
+          <div className="grid grid-cols-2 gap-3">
+            <div className="relative mt-8 aspect-[4/5] overflow-hidden rounded-lg">
               <Image src="/au-demo/about-1.jpg" alt={t(language, "University of Swat campus")} fill className="object-cover" sizes="(max-width: 1024px) 50vw, 25vw" />
             </div>
-            <div className="space-y-4">
+            <div className="space-y-3">
               <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
                 <Image src="/au-demo/about-2.jpg" alt={t(language, "University of Swat students")} fill className="object-cover" sizes="(max-width: 1024px) 50vw, 25vw" />
               </div>
@@ -55,8 +56,8 @@ export const AboutSection = () => {
           <p className="eyebrow mb-3 text-brand">
             {t(language, "About Us")}
           </p>
-          <h2 className="text-h2 mb-5 font-semibold leading-tight text-charcoal">
-            {t(language, "Welcome to University of Swat")}
+          <h2 className="text-h2 mb-5 font-bold leading-tight text-charcoal">
+            <AccentTitle text={t(language, "Welcome to University of Swat")} />
           </h2>
           <p className="mb-8 max-w-2xl text-base leading-relaxed text-ink-soft">
             {t(language, ABOUT.intro)}
@@ -94,7 +95,7 @@ export const AboutSection = () => {
 
           <Link
             href={ABOUT.href}
-            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
+            className="btn-anim mt-8 inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
           >
             {t(language, ABOUT.readMore)} <ArrowRight aria-hidden="true" size={16} />
           </Link>

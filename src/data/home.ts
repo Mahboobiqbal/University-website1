@@ -341,7 +341,7 @@ export const QUICK_ACCESS = {
     { label: "Administrative Offices", href: "https://uswat.edu.pk/maincampus/", external: true, image: "/uos/offices/admin.jpg" },
     { label: "Examinations", href: "http://exam.uswat.edu.pk/", external: true, image: "/uos/offices/exam.jpg" },
     { label: "Quality Enhancement Cell", href: "https://uswat.edu.pk/quality-enhancement-cell/", external: true, image: "/uos/offices/qec.jpeg" },
-    { label: "ORIC", href: "https://uswat.edu.pk/oric-2/", external: true, image: "/uos/offices/oric.jpeg" },
+    { label: "ORIC", href: "https://uswat.edu.pk/oric-2/", external: true, image: "/uos/offices/oric-logo.png" },
     { label: "Main Campus", href: "/campuses", image: "/uos/campus-main.jpg" },
     { label: "Women Campus", href: "/campuses", image: "/uos/offices/women-campus.jpg" },
   ],
@@ -377,8 +377,6 @@ export const FOOTER = {
     { label: "TikTok", href: "https://www.tiktok.com/@universityofswat2010", icon: "tiktok" },
     { label: "YouTube", href: "https://www.youtube.com/@Campus_Tv_UoS", icon: "youtube" },
   ],
-  newsletterTitle: "Subscribe to the official University of Swat newsletter",
-  newsletterNote: "Official university updates only. Unsubscribe at any time.",
   columns: [
     {
       heading: "Study",

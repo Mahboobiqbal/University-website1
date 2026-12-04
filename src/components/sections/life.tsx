@@ -32,22 +32,18 @@ export const LifeSection = () => {
   };
 
   return (
-    <section className="section-pad relative isolate overflow-hidden bg-green">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-1/4 h-[30rem] w-[30rem] rounded-full border-[5rem] border-white/[0.04]"
-      />
-      <div className="relative mx-auto max-w-[1440px] px-4 lg:px-6">
+    <section className="section-pad bg-paper">
+      <div className="site-container">
         <SectionHeading
           eyebrow={t(language, "Campus life")}
           title={t(language, LIFE.heading)}
           align="center"
-          tone="light"
-          className="mb-9 sm:mb-12"
+          tone="dark"
+          className="mb-10 lg:mb-14"
         />
 
         <motion.div
-          className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4 lg:gap-7"
+          className="card-grid mx-auto grid max-w-[1100px] grid-cols-2 lg:grid-cols-4"
           initial={prefersReducedMotion ? false : "hidden"}
           whileInView="visible"
           viewport={{ once: true, amount: 0.12 }}
@@ -57,7 +53,7 @@ export const LifeSection = () => {
             <motion.article
               key={video.id}
               variants={cardVariants}
-              className="relative aspect-[2/3] overflow-hidden rounded-lg border border-white/15 bg-black shadow-lift"
+              className="relative aspect-[3/4] overflow-hidden rounded-lg border border-line bg-black shadow-soft"
             >
               <iframe
                 title={t(language, video.title)}
@@ -77,13 +73,13 @@ export const LifeSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.5, delay: prefersReducedMotion ? 0 : 0.2 }}
-          className="mt-9 text-center sm:mt-12"
+          className="mt-8 text-center sm:mt-10"
         >
           <Link
             href={LIFE.button.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-[52px] items-center justify-center rounded-lg border border-white bg-white px-8 text-sm font-semibold text-green transition-colors hover:bg-brand hover:text-white"
+            className="btn-anim inline-flex h-11 items-center justify-center rounded-lg bg-brand px-6 text-[13px] font-semibold text-white transition-colors hover:bg-brand-hover"
           >
             {t(language, LIFE.button.label)}
           </Link>

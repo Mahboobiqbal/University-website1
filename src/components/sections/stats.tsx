@@ -3,6 +3,7 @@
 import * as React from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { Counter } from "@/components/ui/counter";
+import { AccentTitle } from "@/components/ui/section-heading";
 import { STATS } from "@/data/home";
 import { useLanguage } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
@@ -30,12 +31,14 @@ export const StatsSection = () => {
   };
 
   return (
-    <section aria-label={t(language, STATS.subtext)} className="section-pad bg-green text-white">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+    <section aria-label={t(language, STATS.subtext)} className="surface-blend section-pad bg-green text-white">
+      <div className="site-container">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="eyebrow text-white/60">{t(language, "University profile")}</p>
-            <h2 className="text-h2 mt-3 font-semibold text-white">{t(language, STATS.heading)}</h2>
+            <h2 className="text-h2 mt-3 font-bold text-white">
+              <AccentTitle text={t(language, STATS.heading)} accentClassName="text-gold" />
+            </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-white/70">
             {t(language, STATS.subtext)}

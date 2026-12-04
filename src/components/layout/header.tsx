@@ -82,13 +82,22 @@ function isSearchSuggestionResponse(
   );
 }
 
-function UniversityWordmark({ drawer = false, dark = false }: { drawer?: boolean; dark?: boolean }) {
+function UniversityWordmark({
+  drawer = false,
+  dark = false,
+  intro = false,
+}: {
+  drawer?: boolean;
+  dark?: boolean;
+  intro?: boolean;
+}) {
   return (
     <span
       className={cn(
         "flex shrink-0 flex-col justify-center text-right",
         drawer ? "w-[125px]" : "w-[118px] sm:w-[128px] xl:w-[140px]",
-        drawer || dark ? "text-charcoal" : "text-white"
+        drawer || dark ? "text-charcoal" : "text-white",
+        intro && "brand-wordmark-intro"
       )}
     >
       <span
@@ -171,6 +180,24 @@ export const Header = () => {
   );
   const [headerHeight, setHeaderHeight] = useState(143);
   const headerRef = useRef<HTMLElement>(null);
+  const megaMenuCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const cancelMegaMenuClose = React.useCallback(() => {
+    if (megaMenuCloseTimer.current) {
+      clearTimeout(megaMenuCloseTimer.current);
+      megaMenuCloseTimer.current = null;
+    }
+  }, []);
+
+  const scheduleMegaMenuClose = React.useCallback(() => {
+    cancelMegaMenuClose();
+    megaMenuCloseTimer.current = setTimeout(() => {
+      setOpenMenu(null);
+      megaMenuCloseTimer.current = null;
+    }, 120);
+  }, [cancelMegaMenuClose]);
+
+  useEffect(() => () => cancelMegaMenuClose(), [cancelMegaMenuClose]);
 
   useEffect(() => {
     const query = searchQuery.trim();
@@ -322,27 +349,6 @@ export const Header = () => {
           !atHeroTop && !highContrast && "shadow-lg"
         )}
       >
-        <div className="relative z-20 flex h-7 items-center overflow-hidden bg-brand text-white">
-          <div className="animate-marquee flex w-max whitespace-nowrap">
-            {[0, 1].map((copy) => (
-              <span key={copy} className="flex items-center" aria-hidden={copy === 1}>
-                {[
-                  "🎓 Admissions Open for Fall 2026 — apply now",
-                  "Scholarships & financial aid available",
-                  "49 academic programs across 22 teaching departments",
-                  "Main Campus Charbagh · Women Campus",
-                  "Learn with relevance — University of Swat",
-                ].map((message) => (
-                  <span key={message} className="mx-6 text-[10px] font-semibold uppercase tracking-[0.16em]">
-                    {message}
-                    <span aria-hidden="true" className="ml-6 text-white/50">✦</span>
-                  </span>
-                ))}
-              </span>
-            ))}
-          </div>
-        </div>
-
         <div
           aria-hidden="true"
           className={cn(
@@ -366,7 +372,7 @@ export const Header = () => {
           >
             <Link
               href="/"
-              className="flex items-center gap-0 py-3"
+              className="brand-intro flex items-center gap-0 py-3"
               aria-label="University of Swat home"
             >
               <span className="relative block h-11 w-11 shrink-0 sm:h-12 sm:w-12 xl:h-[76px] xl:w-[76px]">
@@ -402,7 +408,7 @@ export const Header = () => {
           <div className="flex min-w-0 flex-1 flex-col">
             <div
               className={cn(
-                "hidden h-[58px] shrink-0 items-center justify-end gap-6 border-b px-6 transition-colors duration-500 xl:flex 2xl:px-8",
+                "hidden h-[58px] shrink-0 items-center justify-end gap-3 border-b px-6 transition-colors duration-500 xl:flex 2xl:px-8",
                 atHeroTop ? "border-white/20" : "border-gray-200"
               )}
             >
@@ -411,7 +417,7 @@ export const Header = () => {
                   key={item.label}
                   href={item.href}
                   className={cn(
-                    "text-[17px] font-normal transition-colors duration-200 hover:text-brand",
+                    "text-[13px] font-normal transition-colors duration-200 hover:text-brand",
                     atHeroTop ? "text-white/90" : "text-charcoal"
                   )}
                 >
@@ -429,11 +435,11 @@ export const Header = () => {
                   )}
                 >
                   <Palette
-                    size={19}
+                    size={17}
                     strokeWidth={ICON_STROKE}
                     className="transition-transform duration-500 group-hover:rotate-12"
                   />
-                  <span className="hidden text-[15px] 2xl:inline">
+                  <span className="hidden text-[13px] 2xl:inline">
                     {THEMES.find((option) => option.id === theme)?.name ?? "Theme"}
                   </span>
                 </button>
@@ -447,25 +453,37 @@ export const Header = () => {
                     highContrast ? "text-brand" : atHeroTop ? "text-white/90" : "text-charcoal"
                   )}
                 >
-                  <Contrast size={19} strokeWidth={ICON_STROKE} />
+                  <Contrast size={17} strokeWidth={ICON_STROKE} />
                 </button>
               </div>
             </div>
 
-            <div className="header-bottom flex min-h-[72px] items-center justify-end gap-3 px-4 py-3 sm:px-6 xl:h-[85px] xl:min-h-0 xl:justify-between xl:px-6 2xl:px-8">
+            <div data-no-btn-motion className="header-bottom flex min-h-[72px] items-center justify-end gap-3 px-4 py-3 sm:px-6 xl:h-[85px] xl:min-h-0 xl:justify-between xl:px-6 2xl:px-8">
               <nav className="hidden items-center gap-3 xl:flex 2xl:gap-5">
                 {navItems.map((item) => {
                   const active = isNavActive(item, pathname);
                   const isOpen = openMenu === item.label;
                   return (
-                    <div key={item.label} data-nav-root className="nav-item relative">
+                    <div
+                      key={item.label}
+                      data-nav-root
+                      className="nav-item relative"
+                      onMouseEnter={() => {
+                        if (!item.mega) return;
+                        cancelMegaMenuClose();
+                        setOpenMenu(item.label);
+                        setLangOpen(false);
+                        setUserOpen(false);
+                      }}
+                      onMouseLeave={item.mega ? scheduleMegaMenuClose : undefined}
+                    >
                       <button
                         type="button"
-                        onClick={() => setOpenMenu(isOpen ? null : item.label)}
+                        onClick={() => setOpenMenu(item.mega ? item.label : (isOpen ? null : item.label))}
                         aria-expanded={isOpen}
                         aria-haspopup={item.mega ? "true" : undefined}
                         className={cn(
-                          "nav-link inline-flex items-center gap-1.5 whitespace-nowrap text-[16px] font-normal transition-colors duration-200 hover:text-brand 2xl:text-[19px]",
+                          "nav-link nav-motion inline-flex items-center gap-1.5 whitespace-nowrap text-[16px] font-normal transition-colors duration-200 hover:text-brand 2xl:text-[19px]",
                           active || isOpen
                             ? "text-brand"
                             : atHeroTop ? "text-white/90" : "text-charcoal"
@@ -507,7 +525,7 @@ export const Header = () => {
                     aria-expanded={langOpen}
                     aria-label={t(language, "Select language")}
                     className={cn(
-                      "inline-flex items-center gap-2 text-[15px] font-normal transition-colors duration-200 hover:text-brand",
+                      "nav-motion inline-flex items-center gap-2 text-[15px] font-normal transition-colors duration-200 hover:text-brand",
                       atHeroTop ? "text-white/90" : "text-charcoal"
                     )}
                   >
@@ -566,7 +584,7 @@ export const Header = () => {
 
                 <Link
                   href={NAVIGATION.topBar.actions[0].href}
-                  className="hidden h-[50px] items-center justify-center gap-2 rounded-md border-l border-white/20 bg-white px-4 text-[15px] font-medium text-green transition-colors duration-200 hover:bg-brand hover:text-white md:inline-flex xl:w-[132px] 2xl:w-[150px]"
+                  className="btn-anim hidden h-[50px] items-center justify-center gap-2 rounded-md border-l border-white/20 bg-white px-4 text-[15px] font-medium text-green transition-colors duration-200 hover:bg-brand hover:text-white md:inline-flex xl:w-[132px] 2xl:w-[150px]"
                 >
                   <GraduationCap size={19} strokeWidth={ICON_STROKE} />
                   {t(language, "Apply Now")}
@@ -657,6 +675,8 @@ export const Header = () => {
             pathname={pathname}
             language={language}
             onNavigate={() => setOpenMenu(null)}
+            onMouseEnter={cancelMegaMenuClose}
+            onMouseLeave={scheduleMegaMenuClose}
           />
         )}
       </AnimatePresence>
@@ -963,12 +983,16 @@ const MegaPanel = ({
   pathname = "",
   language,
   onNavigate,
+  onMouseEnter,
+  onMouseLeave,
 }: {
   content?: MegaContent;
   top: number;
   pathname?: string | null;
   language: "en" | "ur";
   onNavigate?: () => void;
+  onMouseEnter?: () => void;
+  onMouseLeave?: () => void;
 }) => {
   if (!content) return null;
 
@@ -976,14 +1000,12 @@ const MegaPanel = ({
     ...content.columns.flatMap((col) =>
       col.links.map((link) => ({
         title: link.label,
-        description: col.heading,
         href: link.href,
       }))
     ),
     ...(content.resources
       ? content.resources.links.map((link) => ({
           title: link.label,
-          description: content.resources!.heading,
           href: link.href,
         }))
       : []),
@@ -996,53 +1018,52 @@ const MegaPanel = ({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.2 }}
-      style={{ top: top + 2 }}
-      className="fixed left-1/2 -translate-x-1/2 z-40 w-[min(94vw,1280px)]"
+      style={{ top: top + 8 }}
+      className="fixed left-1/2 z-40 w-[min(92vw,860px)] -translate-x-1/2"
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
     >
       <div
-        className="nav-scroll overflow-y-auto rounded-2xl border border-gray-100 bg-white px-6 py-7 shadow-2xl sm:px-9 sm:py-8"
+        className="nav-scroll overflow-y-auto rounded-xl border border-gray-100 bg-white px-5 py-5 shadow-2xl sm:px-6 sm:py-6"
         style={{ maxHeight: `calc(100vh - ${top + 20}px)` }}
       >
-        <div className="grid gap-8 lg:grid-cols-[280px_1fr] lg:gap-12">
+        <div className="grid gap-5 lg:grid-cols-[200px_1fr] lg:gap-6">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-soft">
               Under the UoS umbrella
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-ink-soft">
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
               {t(language, content.promo.text)}
             </p>
             <Link
               href={content.promo.href}
               onClick={onNavigate}
-              className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-charcoal underline decoration-brand/60 underline-offset-4 transition-colors hover:text-brand"
+              className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-charcoal underline decoration-brand/60 underline-offset-4 transition-colors hover:text-brand"
             >
               {t(language, content.promo.button)} <ArrowRight size={15} />
             </Link>
           </div>
 
-          <ul className="divide-y divide-line border-y border-line">
+          <ul className="grid gap-x-4 sm:grid-cols-2">
             {rows.map((row, i) => (
-              <li key={`${row.title}-${i}`}>
+              <li key={`${row.title}-${i}`} className="border-b border-line">
                 <Link
                   href={row.href}
                   onClick={onNavigate}
-                  className="group flex items-center gap-3 py-3.5 sm:gap-4"
+                  className="group flex min-h-10 items-center gap-2 py-2"
                 >
                   <span
                     aria-hidden="true"
-                    className="h-1.5 w-1.5 shrink-0 bg-gray-300 transition-colors group-hover:bg-brand"
+                    className="h-1 w-1 shrink-0 bg-gray-300 transition-colors group-hover:bg-brand"
                   />
                   <span
-                    className={`shrink-0 text-sm font-semibold text-charcoal transition-colors group-hover:text-brand ${pathname === row.href ? "text-brand" : ""}`}
+                    className={`min-w-0 flex-1 text-sm font-semibold text-charcoal transition-colors group-hover:text-brand ${pathname === row.href ? "text-brand" : ""}`}
                   >
                     {t(language, row.title)}
                   </span>
-                  <span className="hidden truncate text-sm text-ink-soft sm:block">
-                    {t(language, row.description)}
-                  </span>
                   <ArrowRight
-                    size={16}
-                    className="ml-auto shrink-0 text-gray-300 transition-all group-hover:translate-x-1 group-hover:text-brand"
+                    size={14}
+                    className="shrink-0 text-gray-300 transition-all group-hover:translate-x-1 group-hover:text-brand"
                   />
                 </Link>
               </li>

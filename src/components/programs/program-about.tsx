@@ -79,7 +79,7 @@ export function ProgramAbout({ program }: ProgramAboutProps) {
           <div className="absolute inset-0 bg-gradient-to-r from-[#233623]/90 via-[#17231d]/75 to-[#17231d]/90" />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-[1440px] px-6 pb-12 pt-28 sm:px-10 sm:pb-16 sm:pt-36 lg:px-14 lg:pb-20 lg:pt-44 xl:pt-[185px]">
+        <div className="page-header-space relative z-10 mx-auto max-w-[1440px] px-6 pb-12 sm:px-10 sm:pb-16 lg:px-14 lg:pb-20">
           {/* Breadcrumbs */}
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-2 text-xs font-medium text-white/75 sm:text-sm">

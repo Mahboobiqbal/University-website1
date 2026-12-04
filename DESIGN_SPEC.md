@@ -58,11 +58,12 @@ Define in `src/app/globals.css` under `:root`. **No component may hard-code a br
 **Remove** the current `--brand-hover: #233623` (green hover on maroon — muddies the system).
 
 ### Typography
-Keep **Roboto** (body) + **Rubik** (headings) — both are already loaded in `layout.tsx`
-and Roboto is what the official site uses. Do **not** introduce serif for main headings.
-A serif may be used *only* for the VC pull-quote and alumni quotes as an editorial accent.
+Adopt the **Bacha Khan University** type system: **Plus Jakarta Sans** (body, UI and
+headings) paired with **Cormorant Garamond** italic for accent words inside headings.
+Both are loaded in `layout.tsx` via `next/font`. Latin-only accent words are wrapped by
+`AccentTitle` (`src/components/ui/section-heading.tsx`) so Urdu strings are never affected.
 
-Weights: headings **600**, subheads **600**, body **400**, eyebrow **600**.
+Weights: headings **700–800**, subheads **600–700**, body **400**, eyebrow **600**.
 Delete the global `font-weight: 300` rule (`globals.css:57-61`) — it is the main reason the
 site looks unfinished.
 
@@ -83,7 +84,7 @@ Implement as CSS variables `--fs-display`, `--fs-h1`, … and Tailwind `@theme` 
 ### Spacing & layout
 - Spacing scale: `4, 8, 12, 16, 24, 32, 48, 64, 96, 128` px.
 - Container: `max-width: 1440px`; gutters `20px` mobile / `32px` tablet / `48px` desktop.
-- Section padding: `56px` mobile / `80px` desktop (more only for full-bleed feature sections).
+- Section padding: `40px` mobile / `56px` desktop via the shared `.section-pad` utility.
 - Cards: `padding: 24px`; gap `24px`.
 
 ### Radius, border, shadow, motion
@@ -125,7 +126,7 @@ Two tiers, matching the official site but elevated:
 - Acceptance: at **1440×900** the H1 and both CTAs are visible without scrolling.
 
 ### 3.3 Inner pages (`src/components/layout/inner-page-layout.tsx`)
-- Reduce top padding from `xl:pt-[167px]` to `xl:pt-[128px]` (header is shorter now).
+- Use shared `.page-header-space` offsets: `96px` mobile, `112px` tablet, `160px` desktop.
 - Breadcrumb stays; add a small maroon accent rule above the page H1.
 - Content card: white, `radius 8px`, `border var(--line)`, soft shadow (already close).
 

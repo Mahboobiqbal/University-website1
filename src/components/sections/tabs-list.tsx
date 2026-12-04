@@ -27,11 +27,11 @@ export const TabsList = () => {
 
   return (
     <section className="section-pad bg-white">
-      <div className="mx-auto max-w-[1440px] px-4 lg:px-6">
+      <div className="site-container">
         <SectionHeading
           eyebrow={t(language, "University notices")}
           title={t(language, ANNOUNCEMENTS.heading)}
-          className="mb-10"
+          className="mb-10 lg:mb-14"
         />
 
         <motion.div

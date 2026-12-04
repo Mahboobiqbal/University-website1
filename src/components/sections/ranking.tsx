@@ -10,8 +10,8 @@ import { t } from "@/lib/i18n";
 export const RankingSection = () => {
   const { language } = useLanguage();
   return (
-    <section className="border-b border-line bg-white py-10 lg:py-12">
-      <div className="max-w-[1440px] mx-auto px-4 lg:px-6 flex flex-col lg:flex-row items-center justify-between gap-8">
+    <section className="section-pad border-b border-line bg-white">
+      <div className="site-container flex flex-col items-center justify-between gap-8 lg:flex-row">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}

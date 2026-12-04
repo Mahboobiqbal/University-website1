@@ -84,8 +84,11 @@
   --color-gold: var(--gold);
   --color-charcoal: var(--charcoal);
   --color-charcoal-hover: var(--charcoal-hover);
-  --font-sans: var(--font-body), "Roboto", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-rubik), "Rubik", ui-sans-serif, system-ui, sans-serif;
+  /* English typography mirrors Bacha Khan University: Plus Jakarta Sans for
+     UI/body, Cormorant Garamond for the italic accent words in headings. */
+  --font-sans: var(--font-body), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-body), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   /* Body copy must never render thinner than weight 400 (design spec: no weight-300 text) */
   --font-weight-light: 400;
@@ -115,8 +118,12 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  h1, h2 {
+    font-weight: 800;
   }
 
   /* Consistent focus ring across all interactive elements */
@@ -129,15 +136,6 @@
     background: var(--brand);
     color: #ffffff;
   }
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.animate-marquee {
-  animation: marquee 30s linear infinite;
 }
 
 @keyframes uos-fade-up {
@@ -155,10 +153,56 @@
   50% { transform: translateY(-6px); }
 }
 
+@keyframes uos-brand-slide-in {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
 @layer utilities {
+  .site-container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  .page-header-space {
+    padding-top: 96px;
+  }
+
+  @media (min-width: 768px) {
+    .site-container {
+      padding-inline: 32px;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .page-header-space {
+      padding-top: 112px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-container {
+      padding-inline: 48px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .page-header-space {
+      padding-top: 160px;
+    }
+  }
+
   /* One-shot entrance used by server-rendered sections */
   .uos-fade-up {
     animation: uos-fade-up 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  /* Navbar brand entrance on page load */
+  .brand-intro {
+    animation: uos-brand-slide-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   /* Animated underline for text links */
@@ -193,9 +237,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
   .uos-fade-up,
-  .uos-float {
+  .uos-float,
+  .brand-intro {
     animation: none;
   }
 
@@ -209,6 +253,30 @@
   /* Existing pages still carry font-light on headings; keep one heading weight */
   :is(h1, h2, h3, h4, h5, h6).font-light {
     font-weight: 600;
+  }
+
+  /* Serif accent words inside headings, the signature of the BKU type system. */
+  .heading-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+
+  .section-title-serif {
+    font-family: var(--font-serif);
+  }
+
+  .section-title-sans {
+    font-family: var(--font-heading);
+    font-weight: 700;
   }
 
   .text-display {
@@ -251,14 +319,157 @@
     text-transform: uppercase;
   }
 
-  /* One vertical rhythm for every page section: 56px mobile / 80px desktop */
+  /* Shared section rhythm: 40px mobile / 56px desktop. */
   .section-pad {
-    padding-block: 56px;
+    padding-block: 40px;
+  }
+
+  .card-grid {
+    gap: 24px;
+  }
+
+  @media (max-width: 639px) {
+    .card-grid {
+      gap: 16px;
+    }
+  }
+
+  /* Dark surfaces mix forest green with brand maroon so the site reads as a
+     single green-and-red palette instead of separate colour blocks. */
+  .surface-blend {
+    background-image: linear-gradient(
+      135deg,
+      var(--green) 0%,
+      var(--green-2) 45%,
+      var(--brand) 100%
+    );
+  }
+
+  .surface-blend-reverse {
+    background-image: linear-gradient(
+      225deg,
+      var(--green) 0%,
+      var(--green-2) 45%,
+      var(--brand) 100%
+    );
+  }
+
+  /* VC panel fades green to brand maroon, ending exactly on the colour of the
+     portrait seam so the two halves blend without a visible line. */
+  .vc-panel-blend {
+    background-image: linear-gradient(
+      180deg,
+      var(--green) 0%,
+      var(--green-2) 45%,
+      var(--brand-hover) 100%
+    );
+  }
+
+  /* Shared hover motion: lift, soft shadow and a gold sheen sweep. Applies to
+     every native button and to links marked with .btn-anim, except controls
+     inside regions opted out with data-no-btn-motion (e.g. the header nav). */
+  button:not(:disabled):not([data-no-btn-motion] button),
+  .btn-anim.btn-anim {
+    overflow: hidden;
+    transition:
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms ease,
+      background-color 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease,
+      opacity 200ms ease;
+  }
+
+  button:not(:disabled):not([data-no-btn-motion] button):not(.fixed):not(.absolute):not(.sticky),
+  .btn-anim.btn-anim {
+    position: relative;
+  }
+
+  button:not(:disabled):not([data-no-btn-motion] button)::after,
+  .btn-anim::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 35%,
+      color-mix(in srgb, var(--gold) 35%, transparent) 50%,
+      transparent 65%
+    );
+    transform: translateX(-130%) skewX(-18deg);
+    pointer-events: none;
+  }
+
+  button:not(:disabled):not([data-no-btn-motion] button):hover,
+  .btn-anim:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--brand) 55%, transparent);
+  }
+
+  button:not(:disabled):not([data-no-btn-motion] button):hover::after,
+  .btn-anim:hover::after {
+    animation: uos-sheen 700ms ease-out;
+  }
+
+  button:not(:disabled):not([data-no-btn-motion] button):active,
+  .btn-anim:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: none;
+  }
+
+  /* Nav controls keep a small text shift on hover, without the lift or sheen. */
+  .nav-motion {
+    transition:
+      color 200ms ease,
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-motion:hover {
+    transform: translateY(-1px);
+  }
+
+  @media (min-width: 1024px) {
+    .vc-panel-blend {
+      background-image: linear-gradient(
+        to right,
+        var(--green) 0%,
+        var(--green-2) 45%,
+        var(--brand-hover) 100%
+      );
+    }
+
+    [dir="rtl"] .vc-panel-blend {
+      background-image: linear-gradient(
+        to left,
+        var(--green) 0%,
+        var(--green-2) 45%,
+        var(--brand-hover) 100%
+      );
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button:not(:disabled):not([data-no-btn-motion] button):hover,
+    .btn-anim:hover,
+    button:not(:disabled):not([data-no-btn-motion] button):active,
+    .btn-anim:active {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .nav-motion:hover {
+      transform: none;
+    }
+
+    button:not(:disabled):not([data-no-btn-motion] button)::after,
+    .btn-anim::after {
+      display: none;
+    }
   }
 
   @media (min-width: 1024px) {
     .section-pad {
-      padding-block: 80px;
+      padding-block: 56px;
     }
   }
 }
@@ -453,6 +664,18 @@
   --green-2: #452226;
   --green-light: #5c2e32;
   --gold: #d8a86a;
+}
+
+/* Pine & gold palette (source: swat-portal-two.vercel.app) */
+[data-theme="pine"] {
+  --brand: #6e1a24;
+  --brand-hover: #8d2430;
+  --brand-deep: #4f1219;
+  --brand-tint: #e6d3a3;
+  --green: #0a2f24;
+  --green-2: #134536;
+  --green-light: #1b5a45;
+  --gold: #d4b56a;
 }
 
 /* Must sit outside @layer base so it beats unlayered :root vars */

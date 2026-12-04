@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, Landmark } from "lucide-react";
 import { FOUNDING_FACTS, HISTORY_MILESTONES } from "@/data/university-history";
+import { AccentTitle } from "@/components/ui/section-heading";
 
 const TEASER_YEARS = ["1972", "29 May 2010", "2016", "2026"];
 
@@ -19,7 +20,7 @@ export const HistoryTeaserSection = () => {
       aria-labelledby="history-heading"
       className="section-pad scroll-mt-36 border-y border-[#e7e1d6] bg-[#faf8f3]"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <div className="site-container">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
           {/* Intro */}
           <motion.div
@@ -34,9 +35,9 @@ export const HistoryTeaserSection = () => {
             </p>
             <h2
               id="history-heading"
-              className="text-h2 font-semibold leading-tight text-charcoal"
+              className="text-h2 font-bold leading-tight text-charcoal"
             >
-              A university born from the valley&apos;s long wait
+              <AccentTitle text="A university born from the valley's long wait" />
             </h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-soft">
               The demand for a university in Swat was first raised in 1972. It stayed a promise

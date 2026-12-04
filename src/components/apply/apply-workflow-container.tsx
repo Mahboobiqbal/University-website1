@@ -191,7 +191,7 @@ export function ApplyWorkflowContainer({ initialProgramId }: { initialProgramId?
   return (
     <div className="w-full">
       {/* Editorial Header Banner - Clean, properly spaced below fixed header */}
-      <section className="relative overflow-hidden bg-[#17231d] pt-36 sm:pt-40 lg:pt-44 xl:pt-[180px] pb-8 text-white border-b border-[#2d4233]">
+      <section className="page-header-space relative overflow-hidden bg-[#17231d] pb-8 text-white border-b border-[#2d4233]">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-5xl">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>

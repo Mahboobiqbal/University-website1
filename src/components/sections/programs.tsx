@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { PROGRAMS } from "@/data/home";
+import { AccentTitle } from "@/components/ui/section-heading";
 import { useLanguage } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
 
@@ -13,7 +14,7 @@ export const ProgramsSection = () => {
   const { language } = useLanguage();
   return (
     <section className="section-pad bg-white">
-      <div className="mx-auto max-w-[1440px] px-4 lg:px-6">
+      <div className="site-container">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <div className="order-2 lg:order-1">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
@@ -32,9 +33,9 @@ export const ProgramsSection = () => {
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-h2 mb-4 font-semibold text-charcoal"
+              className="text-h2 mb-4 font-bold text-charcoal"
             >
-              {t(language, PROGRAMS.heading)}
+              <AccentTitle text={t(language, PROGRAMS.heading)} />
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -55,7 +56,7 @@ export const ProgramsSection = () => {
                 <Link
                   key={btn.label}
                   href={btn.href}
-                  className="group inline-flex items-center justify-between gap-3 px-5 py-3.5 rounded-lg border border-brand text-brand text-sm font-medium hover:bg-brand hover:text-white transition-all duration-300"
+                  className="btn-anim group inline-flex items-center justify-between gap-3 px-5 py-3.5 rounded-lg border border-brand text-brand text-sm font-medium hover:bg-brand hover:text-white transition-all duration-300"
                 >
                   {t(language, btn.label)}
                   <ChevronRight className="w-4 h-4 shrink-0 transition-transform group-hover:translate-x-1" />
@@ -70,7 +71,7 @@ export const ProgramsSection = () => {
             >
               <Link
                 href={PROGRAMS.viewAll.href}
-                className="inline-flex items-center justify-center px-10 py-3 rounded-lg border border-brand text-brand text-sm font-medium hover:bg-brand hover:text-white transition-all duration-300"
+                className="btn-anim inline-flex items-center justify-center px-10 py-3 rounded-lg border border-brand text-brand text-sm font-medium hover:bg-brand hover:text-white transition-all duration-300"
               >
                 {t(language, PROGRAMS.viewAll.label)}
               </Link>

@@ -193,7 +193,7 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
 
   return (
     <div id="admissions">
-      <section className="relative isolate overflow-hidden bg-[#17231d] py-12 text-white lg:py-16">
+      <section className="section-pad relative isolate overflow-hidden bg-[#17231d] text-white">
         <Image
           src="/class-picture.jpg"
           alt={t(language, "University of Swat students")}
@@ -204,7 +204,7 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
         />
         <div className="absolute inset-0 bg-[#233623]/82" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#17231d]/20 via-transparent to-[#17231d]/55" />
-        <div className="relative mx-auto max-w-[1280px] px-4 lg:px-6">
+        <div className="site-container relative">
           <div className="text-center">
             <h2 className="text-3xl font-semibold uppercase tracking-[0.08em] sm:text-4xl">
               {t(language, "Admissions")}
@@ -308,8 +308,8 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
         </div>
       </section>
 
-      <section className="bg-[#f7f8fa] px-4 py-14 lg:px-6 lg:py-20">
-        <div className="mx-auto max-w-[1280px]">
+      <section className="section-pad bg-[#f7f8fa]">
+        <div className="site-container">
           <div className="mb-8">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
               {t(language, "How to apply")}
@@ -336,8 +336,8 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
         </div>
       </section>
 
-      <section id="program-finder" className="bg-white px-4 py-14 lg:px-6 lg:py-20">
-        <div className="mx-auto max-w-[1280px]">
+      <section id="program-finder" className="section-pad bg-white">
+        <div className="site-container">
           <div className="mb-8 max-w-2xl">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
               {t(language, "Program finder")}
@@ -465,8 +465,8 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
         </div>
       </section>
 
-      <section className="bg-[#f7f8fa] px-4 py-14 lg:px-6 lg:py-20">
-        <div className="mx-auto grid max-w-[1280px] gap-8 lg:grid-cols-2">
+      <section className="section-pad bg-[#f7f8fa]">
+        <div className="site-container grid gap-8 lg:grid-cols-2">
           <div>
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
               {t(language, "Document checklist")}
@@ -539,8 +539,8 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
         </div>
       </section>
 
-      <section className="bg-white px-4 py-14 lg:px-6 lg:py-20">
-        <div className="mx-auto max-w-[1280px]">
+      <section className="section-pad bg-white">
+        <div className="site-container">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand">
             {t(language, "Frequently asked questions")}
           </p>

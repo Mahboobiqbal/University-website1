@@ -21,7 +21,7 @@ export const AlumniSection = () => {
 
   return (
     <section className="section-pad overflow-hidden bg-paper">
-      <div className="mx-auto max-w-[1440px] px-4 lg:px-6">
+      <div className="site-container">
         <SectionHeading
           eyebrow={t(language, ALUMNI.label)}
           title={t(language, ALUMNI.heading)}
@@ -60,7 +60,7 @@ export const AlumniSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ delay: index * 0.04 }}
-              className="group relative h-[420px] w-[280px] shrink-0 snap-start overflow-hidden rounded-lg border border-white/10 bg-green sm:w-[320px] lg:h-[460px] lg:w-[calc(100%/5)] lg:min-w-[260px]"
+              className="group relative h-[340px] w-[240px] shrink-0 snap-start overflow-hidden rounded-lg border border-white/10 bg-green sm:w-[270px] lg:h-[380px] lg:w-[calc(100%/5)] lg:min-w-[220px]"
             >
               {story.image ? (
                 <Image
@@ -68,7 +68,7 @@ export const AlumniSection = () => {
                   alt={t(language, story.name)}
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  sizes="(max-width: 640px) 280px, (max-width: 1024px) 320px, 20vw"
+                  sizes="(max-width: 640px) 240px, (max-width: 1024px) 270px, 18vw"
                 />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-green-2 to-green text-6xl font-semibold text-white/90">
@@ -77,34 +77,34 @@ export const AlumniSection = () => {
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-green/95 via-green/20 to-transparent transition-opacity duration-300 group-hover:opacity-0" />
 
-              <div className="absolute inset-x-0 bottom-0 p-5 transition-all duration-300 group-hover:opacity-0 group-hover:translate-y-3">
-                <h3 className="text-xl font-medium text-white">{t(language, story.name)}</h3>
-                <p className="mt-1 text-sm text-white/75">{t(language, story.role)}</p>
+              <div className="absolute inset-x-0 bottom-0 p-4 transition-all duration-300 group-hover:opacity-0 group-hover:translate-y-3">
+                <h3 className="text-[17px] font-medium text-white">{t(language, story.name)}</h3>
+                <p className="mt-0.5 text-[13px] text-white/75">{t(language, story.role)}</p>
               </div>
 
-              <div className="absolute inset-0 flex flex-col justify-end bg-green/95 p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:p-6">
-                <svg aria-hidden="true" viewBox="0 0 24 24" className="mb-4 h-8 w-8 fill-gold">
+              <div className="absolute inset-0 flex flex-col justify-end bg-green/95 p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:p-5">
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="mb-3 h-6 w-6 fill-gold">
                   <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
                 </svg>
-                <p className="text-sm leading-relaxed text-white/90">{t(language, story.quote)}</p>
+                <p className="text-[13px] leading-relaxed text-white/90">{t(language, story.quote)}</p>
                 {story.links && story.links.length > 0 && (
-                  <div className="mt-4 flex flex-wrap gap-2">
+                  <div className="mt-3 flex flex-wrap gap-2">
                     {story.links.map((link) => (
                       <a
                         key={link.href}
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-full border border-white/40 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white hover:text-green"
+                        className="rounded-full border border-white/40 px-2.5 py-1 text-[11px] font-medium text-white transition-colors hover:bg-white hover:text-green"
                       >
                         {link.label} ↗
                       </a>
                     ))}
                   </div>
                 )}
-                <div className="mt-5 border-t border-white/20 pt-4">
-                  <h3 className="text-lg font-medium text-white">{t(language, story.name)}</h3>
-                  <p className="mt-1 text-xs uppercase tracking-[0.14em] text-white/70">{t(language, story.role)}</p>
+                <div className="mt-4 border-t border-white/20 pt-3">
+                  <h3 className="text-[15px] font-medium text-white">{t(language, story.name)}</h3>
+                  <p className="mt-0.5 text-[10px] uppercase tracking-[0.14em] text-white/70">{t(language, story.role)}</p>
                 </div>
               </div>
             </motion.article>

@@ -77,9 +77,9 @@ export const InnerPageLayout: React.FC<InnerPageLayoutProps> = ({
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="mx-auto max-w-[1440px] px-4 pb-14 pt-[108px] sm:px-6 xl:pt-[188px]"
+        className="page-header-space mx-auto w-full max-w-[1440px] pb-10 sm:pb-12"
       >
-        <nav aria-label="Breadcrumb" className="mb-5">
+        <nav aria-label="Breadcrumb" className="site-container mb-5">
           <ol className="flex flex-wrap items-center gap-2 text-xs font-medium text-gray-500 sm:text-sm">
             {(breadcrumbs ?? [
               { label: t(language, "Home"), href: "/" },
@@ -109,7 +109,7 @@ export const InnerPageLayout: React.FC<InnerPageLayoutProps> = ({
         </nav>
         <div
           className={cn(
-            "inner-page-content overflow-hidden rounded-lg border border-line bg-surface shadow-soft",
+            "inner-page-content overflow-hidden border-y border-line bg-surface shadow-soft sm:border-x sm:rounded-lg",
             contentClassName
           )}
         >

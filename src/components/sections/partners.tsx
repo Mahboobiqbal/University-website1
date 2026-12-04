@@ -19,17 +19,17 @@ export function PartnersSection() {
   );
 
   return (
-    <section className="section-pad bg-white px-5 sm:px-8 lg:px-12">
-      <div className="mx-auto max-w-[1440px]">
+    <section className="section-pad bg-white">
+      <div className="site-container">
         <SectionHeading
           eyebrow="Partnerships & MoUs"
           title="Trusted partners & collaborators"
           description="From banking and industry to research and community development — every partnership below is verified from the University of Swat's official ORIC portfolio and announcements."
           action={{ label: `View all ${PARTNERS.length} partners`, href: "/partners" }}
-          className="mb-9"
+          className="mb-10 lg:mb-14"
         />
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((partner) => (
             <a
               key={partner.name}

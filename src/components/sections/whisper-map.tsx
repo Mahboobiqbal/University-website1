@@ -9,8 +9,8 @@ export function UniversityGuideMapSection() {
   const { language } = useLanguage();
 
   return (
-    <section className="section-pad bg-paper px-5 sm:px-8 lg:px-12">
-      <div className="mx-auto max-w-[1440px]">
+    <section className="section-pad bg-paper">
+      <div className="site-container">
         <SectionHeading
           eyebrow={t(language, "Campus navigation")}
           title={t(language, "University Guide Map")}
@@ -19,7 +19,7 @@ export function UniversityGuideMapSection() {
             "Find your campus, admissions office, department, faculty expert or student service quickly and easily."
           )}
           action={{ label: t(language, "Open Interactive Campus Map"), href: "/campus-map" }}
-          className="mb-8"
+          className="mb-10 lg:mb-14"
         />
 
         <CampusMapLoader />

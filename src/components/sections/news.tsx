@@ -14,7 +14,7 @@ export const NewsSection = () => {
   const { language } = useLanguage();
   return (
     <section className="section-pad bg-paper">
-      <div className="mx-auto max-w-[1440px] px-4 lg:px-6">
+      <div className="site-container">
         <SectionHeading
           eyebrow={t(language, "University updates")}
           title={t(language, NEWS.heading)}
@@ -30,7 +30,7 @@ export const NewsSection = () => {
           <Link
             href={NEWS.featured.href}
             aria-label={`${t(language, "Read more")} ${t(language, NEWS.featured.title)}`}
-            className="relative min-h-[260px] overflow-hidden lg:min-h-[360px]"
+            className="relative aspect-[4/3] overflow-hidden lg:aspect-[16/10]"
           >
             <Image
               src={NEWS.featured.image}
@@ -67,7 +67,7 @@ export const NewsSection = () => {
           </div>
         </motion.article>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {NEWS.list.map((item, i) => (
             <motion.div
               key={item.href}

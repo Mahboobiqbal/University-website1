@@ -8,6 +8,7 @@ import { t } from "@/lib/i18n";
 import {
   type Theme,
   type ThemeVars,
+  BUILT_IN_THEMES,
   THEME_PANEL_EVENT,
   CUSTOM_THEMES_CHANGE_EVENT,
   DEFAULT_THEME,
@@ -49,9 +50,10 @@ const EMPTY_VARS: ThemeVars = {
 export const ColorSwitcher = () => {
   const { language } = useLanguage();
   const [open, setOpen] = React.useState(false);
-  const [, setRefresh] = React.useState(0);
+  const [allThemes, setAllThemes] = React.useState<Theme[]>(BUILT_IN_THEMES);
   React.useEffect(() => {
-    const handler = () => setRefresh((value) => value + 1);
+    const handler = () => setAllThemes(getAllThemes());
+    handler();
     window.addEventListener(CUSTOM_THEMES_CHANGE_EVENT, handler);
     window.addEventListener("storage", handler);
     return () => {
@@ -97,8 +99,6 @@ export const ColorSwitcher = () => {
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
-
-  const allThemes = getAllThemes();
 
   const startCreate = () => {
     setEditingId(null);

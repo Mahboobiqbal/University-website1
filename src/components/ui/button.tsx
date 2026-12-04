@@ -30,7 +30,7 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none",
+    "btn-anim inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none",
     variants[variant],
     sizes[size],
     className
