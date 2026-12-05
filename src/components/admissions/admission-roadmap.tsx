@@ -64,7 +64,7 @@ export function AdmissionRoadmap({ level, initialCampus }: Props) {
     <article className="bg-white">
       <header className="page-header-space relative overflow-hidden bg-[#17231d] px-6 pb-12 text-white sm:px-10 sm:pb-14 lg:px-14 lg:pb-16">
         <div className="absolute inset-0 bg-gradient-to-br from-[#233623] via-[#233623]/95 to-[#17231d]" aria-hidden="true" />
-        <div className="relative z-10 mx-auto flex max-w-[1440px] flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="relative z-10 mx-auto flex max-w-[var(--site-max)] flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <Link
               href="/admissions"
@@ -94,7 +94,7 @@ export function AdmissionRoadmap({ level, initialCampus }: Props) {
         </div>
       </header>
 
-      <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:px-12 lg:py-14">
+      <div className="mx-auto max-w-[var(--site-max)] px-4 py-10 sm:px-8 lg:px-12 lg:py-14">
         <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
             <label htmlFor="programme-search" className="text-sm font-medium text-charcoal">

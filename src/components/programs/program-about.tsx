@@ -79,7 +79,7 @@ export function ProgramAbout({ program }: ProgramAboutProps) {
           <div className="absolute inset-0 bg-gradient-to-r from-[#233623]/90 via-[#17231d]/75 to-[#17231d]/90" />
         </div>
 
-        <div className="page-header-space relative z-10 mx-auto max-w-[1440px] px-6 pb-12 sm:px-10 sm:pb-16 lg:px-14 lg:pb-20">
+        <div className="page-header-space relative z-10 mx-auto max-w-[var(--site-max)] px-6 pb-12 sm:px-10 sm:pb-16 lg:px-14 lg:pb-20">
           {/* Breadcrumbs */}
           <nav aria-label="Breadcrumb" className="mb-6">
             <ol className="flex flex-wrap items-center gap-2 text-xs font-medium text-white/75 sm:text-sm">
@@ -200,7 +200,7 @@ export function ProgramAbout({ program }: ProgramAboutProps) {
         aria-label="Program sections navigation"
         className="sticky top-[72px] sm:top-[80px] lg:top-[128px] z-30 border-b border-gray-200 bg-white/95 backdrop-blur-md shadow-sm transition-all"
       >
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-14">
+        <div className="mx-auto max-w-[var(--site-max)] px-4 sm:px-6 lg:px-14">
           <ul className="flex items-center gap-1 sm:gap-2 overflow-x-auto py-3 no-scrollbar text-xs sm:text-sm font-medium text-gray-600">
             {navItems.map((item) => (
               <li key={item.href} className="shrink-0">
@@ -217,7 +217,7 @@ export function ProgramAbout({ program }: ProgramAboutProps) {
       </nav>
 
       {/* Main Content Area */}
-      <main className="mx-auto max-w-[1440px] px-6 py-12 sm:px-10 lg:px-14 lg:py-16 space-y-16 lg:space-y-24">
+      <main className="mx-auto max-w-[var(--site-max)] px-6 py-12 sm:px-10 lg:px-14 lg:py-16 space-y-16 lg:space-y-24">
         {/* 1. About the Program */}
         <section id="overview" className="scroll-mt-36">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">

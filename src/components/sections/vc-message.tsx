@@ -53,7 +53,7 @@ export const VCMessageSection = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.35 }}
-          className="vc-panel-blend relative flex items-center px-6 py-6 sm:px-10 sm:py-7 lg:px-[clamp(3rem,7vw,7rem)] lg:py-8"
+          className="vc-panel-blend site-gutter relative flex items-center py-6 sm:py-7 lg:py-8"
         >
           <div
             aria-hidden="true"

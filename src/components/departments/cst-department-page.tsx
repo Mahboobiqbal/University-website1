@@ -124,7 +124,7 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
           <div className="absolute inset-0 bg-black/55" />
         </div>
 
-        <div className="relative mx-auto max-w-[1440px] px-5 py-10 sm:px-8 lg:px-12 lg:py-16">
+        <div className="relative mx-auto max-w-[var(--site-max)] px-5 py-10 sm:px-8 lg:px-12 lg:py-16">
           <Link
             href="/departments"
             className="group inline-flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-white"
@@ -191,7 +191,7 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
 
       {/* ================= STATS ================= */}
       <section className="border-b border-[#e7e5df]">
-        <div className="mx-auto max-w-[1440px] px-5 py-6 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[var(--site-max)] px-5 py-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {stats.map((stat) => (
               <div key={stat.label} className="flex items-center gap-3">
@@ -212,7 +212,7 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
 
       {/* ================= CONTACT STRIP ================= */}
       <section className="border-b border-[#e7e5df] bg-[#fafaf8]">
-        <div className="mx-auto max-w-[1440px] px-5 py-4 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[var(--site-max)] px-5 py-4 sm:px-8 lg:px-12">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-6 text-sm">
               <span className="flex items-center gap-2 text-gray-600">
@@ -241,7 +241,7 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
       </section>
 
       {/* ================= CONTENT ================= */}
-      <div className="mx-auto max-w-[1440px] px-5 py-8 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[var(--site-max)] px-5 py-8 sm:px-8 lg:px-12">
         <div className="space-y-8">
           {/* Vision & Mission */}
           {(dept.vision || dept.mission) && (

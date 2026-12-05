@@ -118,6 +118,10 @@ export interface SectionHeadingProps {
   action?: { label: string; href: string };
   /** Extra controls (carousel arrows etc.) shown opposite the title. */
   children?: React.ReactNode;
+  /** Additional classes for the action link (e.g. a page-specific glass style). */
+  actionClassName?: string;
+  /** Adds the gold-to-brand rule beneath the section title. */
+  underline?: boolean;
   align?: "start" | "center";
   /** "light" for dark brand surfaces, "dark" for paper/white surfaces. */
   tone?: "dark" | "light";
@@ -135,6 +139,8 @@ export function SectionHeading({
   description,
   action,
   children,
+  actionClassName,
+  underline = false,
   align = "start",
   tone = "dark",
   level = "h2",
@@ -189,6 +195,12 @@ export function SectionHeading({
         >
           <ScrollRevealText text={title} accentLastWord={isLatinTitle} />
         </Heading>
+        {underline ? (
+          <span
+            aria-hidden="true"
+            className={cn("section-rule mt-4", align === "center" && "mx-auto")}
+          />
+        ) : null}
         {description ? (
           <p
             className={cn(
@@ -207,10 +219,11 @@ export function SectionHeading({
             <Link
               href={action.href}
               className={cn(
-                "btn-anim inline-flex w-fit items-center gap-2 rounded-lg border px-5 py-3 text-sm font-medium transition-colors",
+                "btn-anim inline-flex w-fit items-center gap-2 rounded-[var(--radius-control)] border px-5 py-3 text-sm font-semibold transition-colors",
                 tone === "light"
                   ? "border-white/50 text-white hover:bg-white hover:text-green"
-                  : "border-brand text-brand hover:bg-brand hover:text-white"
+                  : "border-brand text-brand hover:bg-brand hover:text-white",
+                actionClassName
               )}
             >
               {action.label}
