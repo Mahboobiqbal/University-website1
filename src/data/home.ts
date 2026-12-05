@@ -347,6 +347,75 @@ export const QUICK_ACCESS = {
   ],
 };
 
+export interface GalleryImage {
+  src: string;
+  alt: string;
+  caption: string;
+  location: string;
+}
+
+export const GALLERY: {
+  heading: string;
+  description: string;
+  viewAll: { label: string; href: string };
+  images: GalleryImage[];
+} = {
+  heading: "Media Gallery",
+  description:
+    "Recent moments from conferences, ceremonies, research fieldwork and campus life at the University of Swat.",
+  viewAll: { label: "View All", href: "/gallery" },
+  images: [
+    {
+      src: "/uos/gallery/fb-01-nclcc-opening.jpg",
+      alt: "Audience at the opening session of the 3rd NCLCC 2026",
+      caption: "3rd NCLCC 2026 opening session",
+      location: "Main Campus",
+    },
+    {
+      src: "/uos/gallery/fb-02-oceanic-realms-visitors.jpg",
+      alt: "Visitors viewing the Oceanic Realms exhibition",
+      caption: "Oceanic Realms exhibition",
+      location: "Main Campus",
+    },
+    {
+      src: "/uos/gallery/fb-03-oceanic-realms-projects.jpg",
+      alt: "Student projects displayed at the Oceanic Realms exhibition",
+      caption: "Oceanic Realms student projects",
+      location: "Main Campus",
+    },
+    {
+      src: "/uos/gallery/fb-04-oceanic-realms-guests.jpg",
+      alt: "Guests touring the Oceanic Realms exhibition",
+      caption: "Guests at the Oceanic Realms exhibition",
+      location: "Main Campus",
+    },
+    {
+      src: "/uos/gallery/fb-05-nclcc-hall.jpg",
+      alt: "Participants at the 3rd National Conference on Literature, Culture and Climate",
+      caption: "3rd NCLCC 2026 conference",
+      location: "Main Campus",
+    },
+    {
+      src: "/uos/gallery/fb-06-nclcc-panel.jpg",
+      alt: "Panel discussion at the 3rd NCLCC 2026",
+      caption: "Panel discussion at NCLCC 2026",
+      location: "Main Campus",
+    },
+    {
+      src: "/uos/gallery/fb-07-nclcc-delegates.jpg",
+      alt: "Delegates meeting at the University of Swat conference",
+      caption: "Delegates at the conference",
+      location: "Main Campus",
+    },
+    {
+      src: "/uos/gallery/fb-08-nclcc-speaker.jpg",
+      alt: "Speaker addressing the 3rd NCLCC 2026 at the University of Swat",
+      caption: "Address at the 3rd NCLCC 2026",
+      location: "Main Campus",
+    },
+  ],
+};
+
 export const WHY_CHOOSE = {
   heading: "Why Choose the University of Swat",
   subtext:

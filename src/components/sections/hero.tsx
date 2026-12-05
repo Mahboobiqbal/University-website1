@@ -17,6 +17,12 @@ import {
 } from "@/components/ui/social-icons";
 import { useLanguage } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
+import {
+  DEFAULT_THEME,
+  readStoredTheme,
+  subscribeToTheme,
+  type ThemeId,
+} from "@/lib/theme";
 
 const SOCIAL_ICONS: Record<string, React.ElementType> = {
   facebook: FacebookIcon,
@@ -39,6 +45,12 @@ const SOCIAL_ICONS: Record<string, React.ElementType> = {
 export const Hero = () => {
   const { language } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
+  const theme = React.useSyncExternalStore<ThemeId>(
+    subscribeToTheme,
+    readStoredTheme,
+    () => DEFAULT_THEME
+  );
+  const isSpecialDay = theme === "pakistan-day";
   const videoRef = React.useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = React.useState(false);
   const [videoUnavailable, setVideoUnavailable] = React.useState(false);
@@ -170,6 +182,17 @@ export const Hero = () => {
 
       <div className="site-container relative z-10 pb-8 pt-[132px] lg:pb-12 xl:pt-[196px]">
         <div className="max-w-[860px]">
+          {isSpecialDay && (
+            <div className="mb-6">
+              <svg viewBox="0 0 60 30" className="h-8 w-12" aria-hidden="true">
+                <rect width="60" height="10" fill="#009246" />
+                <rect y="10" width="60" height="10" fill="#ffffff" />
+                <rect y="20" width="60" height="10" fill="#ce1126" />
+                <path d="M15 1.8 A3.4 3.4 0 1 0 15 8.2 A2.6 2.6 0 1 1 15 1.8 Z" fill="#ffffff" />
+                <polygon points="45,22.8 47.1,24.32 46.29,26.78 43.71,26.78 42.9,24.32 45.53,24.27 45.86,25.28 45,25.9 44.14,25.28 44.47,24.27" fill="#ffffff" />
+              </svg>
+            </div>
+          )}
           <div className="mb-6 flex items-center gap-3">
             <span aria-hidden="true" className="h-px w-10 bg-gold sm:w-14" />
             <span className="text-eyebrow font-semibold uppercase text-white/90">

@@ -32,12 +32,13 @@ export default async function DepartmentPage({ params }: Props) {
 
   const fees = getDepartmentFees(dept.id, dept.programs);
 
+  if (dept.id === "computer-software-technology") {
+    return <CstDepartmentPage dept={dept} fees={fees} />;
+  }
+
   return (
     <InnerPageLayout>
-      {dept.id === "computer-software-technology" ? (
-        <CstDepartmentPage dept={dept} fees={fees} />
-      ) : (
-        <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
+      <section className="bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
           <Link
             href="/departments"
             className="inline-flex items-center gap-2 text-sm text-brand hover:text-charcoal transition-colors mb-6"
@@ -348,8 +349,7 @@ export default async function DepartmentPage({ params }: Props) {
               </div>
             </aside>
           </div>
-        </section>
-      )}
+      </section>
     </InnerPageLayout>
   );
 }

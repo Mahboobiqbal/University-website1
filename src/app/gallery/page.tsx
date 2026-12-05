@@ -1,19 +1,14 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import { InnerPageLayout } from "@/components/layout/inner-page-layout";
+import { GALLERY } from "@/data/home";
 
 export const metadata: Metadata = { title: "Media Gallery | University of Swat" };
 
-const images: { title: string; src: string }[] = [
-  { title: "Campus", src: "/uos/campus-main.jpg" },
-  { title: "Campus Grounds", src: "/uos/campus-detail.jpg" },
-  { title: "Academic Life", src: "/uos/academic-council.jpg" },
-  { title: "Learning Spaces", src: "/uos/qec-seminar.jpg" },
-  { title: "Student Moments", src: "/uos/convocation.jpg" },
-  { title: "University Events", src: "/uos/seminar.jpg" },
-  { title: "Seminars & Research", src: "/uos/corona-seminar.jpg" },
-  { title: "Campus Life", src: "/uos/hero-2.jpg" },
-];
+const images = GALLERY.images.map((image) => ({
+  title: image.caption,
+  src: image.src,
+}));
 
 export default function GalleryPage() {
   return (

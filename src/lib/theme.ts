@@ -354,6 +354,22 @@ export const BUILT_IN_THEMES: BuiltInTheme[] = [
       gold: "#d8a86a",
     },
   },
+  {
+    id: "pakistan-day",
+    name: "Pakistan Day",
+    tagline: "Green, red & white",
+    builtIn: true,
+    vars: {
+      brand: "#009246",
+      brandHover: "#007a38",
+      brandDeep: "#005c2b",
+      brandTint: "#bfe6cf",
+      green: "#0b3d22",
+      green2: "#11482b",
+      greenLight: "#17603a",
+      gold: "#ce1126",
+    },
+  },
 ];
 
 // Backwards-compatible alias used by existing components.
@@ -484,6 +500,22 @@ export function applyTheme(id: string) {
     root.removeAttribute("data-theme");
     applyVarsToElement(theme.vars, root);
   }
+}
+
+export type SpecialDay = {
+  month: number;
+  day: number;
+  themeId: string;
+  label: string;
+};
+
+export const SPECIAL_DAYS: SpecialDay[] = [
+  { month: 8, day: 14, themeId: "pakistan-day", label: "Pakistan Day" },
+];
+
+export function getSpecialDayTheme(month: number, day: number): string | undefined {
+  const found = SPECIAL_DAYS.find((entry) => entry.month === month && entry.day === day);
+  return found?.themeId;
 }
 
 export function setTheme(id: string) {

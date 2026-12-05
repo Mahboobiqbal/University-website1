@@ -13,6 +13,7 @@ import { NewsSection } from "@/components/sections/news";
 import { VCMessageSection } from "@/components/sections/vc-message";
 import { TabsList } from "@/components/sections/tabs-list";
 import { QuickAccessSection } from "@/components/sections/quick-access";
+import { GallerySection } from "@/components/sections/gallery";
 import { LifeSection } from "@/components/sections/life";
 import { AlumniSection } from "@/components/sections/alumni";
 import { RankingSection } from "@/components/sections/ranking";
@@ -37,6 +38,7 @@ export default function HomePage() {
       <VCMessageSection />
       <TabsList />
       <QuickAccessSection />
+      <GallerySection />
       <LifeSection />
       <AlumniSection />
       <RankingSection />

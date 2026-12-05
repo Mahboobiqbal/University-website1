@@ -39,10 +39,10 @@ export const DEPARTMENTS_SCIENCES: DepartmentDetail[] = [
       "Growing postgraduate pathways through MS and PhD in Computer Science",
     ],
     labs: [
-      { name: "Programming & Software Engineering Lab", description: "Workstations for programming fundamentals, software projects, version control and testing practice.", image: "/uos/campus-detail.jpg" },
-      { name: "Networking Lab", description: "Hands-on networking configuration and wireless systems experiments supporting teaching and research.", image: "/uos/academic-council.jpg" },
-      { name: "AI & Data Science Lab", description: "A shared environment for machine learning, data analysis and student AI/Data Science projects.", image: "/uos/campus-detail.jpg" },
-      { name: "Database & Information Systems Lab", description: "Practical space for database design, information systems and applied IT coursework.", image: "/uos/campus-main.jpg" },
+      { name: "Programming & Software Engineering Lab", description: "Workstations for programming fundamentals, software projects, version control and testing practice.", image: "/uos/department-cst/lab-programming.avif" },
+      { name: "Networking Lab", description: "Hands-on networking configuration and wireless systems experiments supporting teaching and research.", image: "/uos/department-cst/lab-network.avif" },
+      { name: "AI & Data Science Lab", description: "A shared environment for machine learning, data analysis and student AI/Data Science projects.", image: "/uos/department-cst/lab-project.avif" },
+      { name: "Database & Information Systems Lab", description: "Practical space for database design, information systems and applied IT coursework.", image: "/uos/department-cst/lab-programming.avif" },
     ],
     careerPaths: [
       "Software Engineer / Full-stack Developer",

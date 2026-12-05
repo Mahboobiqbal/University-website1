@@ -458,8 +458,8 @@ export const Header = () => {
               </div>
             </div>
 
-            <div data-no-btn-motion className="header-bottom flex min-h-[72px] items-center justify-end gap-3 px-4 py-3 sm:px-6 xl:h-[85px] xl:min-h-0 xl:justify-between xl:px-6 2xl:px-8">
-              <nav className="hidden items-center gap-3 xl:flex 2xl:gap-5">
+            <div data-no-btn-motion className="header-bottom flex min-h-[72px] items-center justify-end gap-3 px-4 py-3 sm:px-6 xl:h-[85px] xl:min-h-0 xl:justify-between xl:px-6 2xl:px-6">
+              <nav className="hidden items-center gap-0 xl:flex 2xl:gap-0">
                 {navItems.map((item) => {
                   const active = isNavActive(item, pathname);
                   const isOpen = openMenu === item.label;
@@ -483,7 +483,7 @@ export const Header = () => {
                         aria-expanded={isOpen}
                         aria-haspopup={item.mega ? "true" : undefined}
                         className={cn(
-                          "nav-link nav-motion inline-flex items-center gap-1.5 whitespace-nowrap text-[16px] font-medium transition-colors duration-200 hover:text-brand 2xl:text-[19px]",
+                          "nav-link nav-motion inline-flex items-center gap-1.5 whitespace-nowrap text-[14px] font-medium transition-colors duration-200 hover:text-brand 2xl:text-[15px]",
                           active || isOpen
                             ? "text-brand"
                             : atHeroTop ? "text-white" : "text-charcoal"

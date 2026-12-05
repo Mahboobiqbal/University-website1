@@ -87,11 +87,23 @@
   --color-gold: var(--gold);
   --color-charcoal: var(--charcoal);
   --color-charcoal-hover: var(--charcoal-hover);
+  /* CS&ST department page palette (source: swat-portal-two.vercel.app) */
+  --color-pine: #0a2f24;
+  --color-pine-deep: #061a14;
+  --color-pine-soft: #134536;
+  --color-oxblood: #6e1a24;
+  --color-oxblood-bright: #8d2430;
+  --color-antique-gold: #d4b56a;
+  --color-gold-soft: #e6d3a3;
+  --color-cst-mist: #eef3f0;
+  --color-cst-fog: #d7e3dc;
+  --color-cst-muted: #5b6f64;
   /* English typography mirrors Bacha Khan University: Plus Jakarta Sans for
      UI/body, Cormorant Garamond for the italic accent words in headings. */
   --font-sans: var(--font-body), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-body), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-cormorant), "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-display: var(--font-source-serif), "Source Serif 4", "Iowan Old Style", Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   /* Body copy must never render thinner than weight 400 (design spec: no weight-300 text) */
   --font-weight-light: 400;
@@ -708,6 +720,17 @@
   --green-2: #452226;
   --green-light: #5c2e32;
   --gold: #d8a86a;
+}
+
+[data-theme="pakistan-day"] {
+  --brand: #009246;
+  --brand-hover: #007a38;
+  --brand-deep: #005c2b;
+  --brand-tint: #bfe6cf;
+  --green: #0b3d22;
+  --green-2: #11482b;
+  --green-light: #17603a;
+  --gold: #ce1126;
 }
 
 /* Pine & gold palette (source: swat-portal-two.vercel.app) */
@@ -1597,4 +1620,46 @@ header {
 
 .high-contrast .nav-scroll::-webkit-scrollbar-thumb:hover {
   background: rgba(240, 168, 166, 0.65);
+}
+/* CS&ST department page — typography mirrors swat-portal-two.vercel.app */
+.cst-page {
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+  --text-7xl: 4.5rem;
+  font-family: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.015rem;
+  line-height: 1.7;
+}
+
+.cst-page :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.cst-page :is(p, li, dd, td, summary, label) {
+  line-height: revert-layer;
+}
+
+.cst-page p {
+  text-wrap: pretty;
+}
+
+.cst-page .eyebrow {
+  font-family: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
 }
