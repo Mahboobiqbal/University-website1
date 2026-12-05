@@ -517,6 +517,64 @@ export const URDU_DICTIONARY: Record<string, string> = {
     "کیمپس کی خدمات، آن لائن پورٹلز اور طلبہ کے وسائل۔",
   "49 academic programs across 22 teaching departments and 2 sub-campuses.":
     "22 تعلیمی شعبہ جات اور 2 ذیلی کیمپسز میں 49 تعلیمی پروگرام۔",
+  "The Swat experience": "سوات کا تجربہ",
+  "Why Choose the University of Swat": "جامعہ سوات کا انتخاب کیوں؟",
+  "A public university shaped by the valley it serves, with a clear focus on teaching quality, research, student support and campus life.":
+    "ایک سرکاری جامعہ جو اپنی وادی کی خدمت کے لیے تشکیل دیا گیا اور تدریسی معیار، تحقیق، طلبہ کی معاونت اور کیمپس زندگی پر توجہ دیتا ہے۔",
+  "Quality Education": "معیاری تعلیم",
+  "Learn from experienced faculty across 22 teaching departments and 49 academic programs.":
+    "22 تعلیمی شعبہ جات اور 49 تعلیمی پروگراموں میں تجربہ کار اساتذہ سے سیکھیں۔",
+  "Research & Innovation": "تحقیق اور جدت",
+  "Research centers, journals and funded projects create space for inquiry and practical impact.":
+    "تحقیقی مراکز، جرائد اور فنڈ شدہ منصوبے تحقیق اور عملی اثر کے مواقع پیدا کرتے ہیں۔",
+  "Support & Scholarships": "معاونت اور وظائف",
+  "Merit-based and need-based support options are published through official university notices.":
+    "میرٹ اور ضرورت کی بنیاد پر معاونت کے اختیارات سرکاری جامعہ نوٹسز کے ذریعے شائع کیے جاتے ہیں۔",
+  "Campus Life": "کیمپس زندگی",
+  "A main campus in Charbagh and two sub-campuses support a connected student community.":
+    "چارباغ میں مرکزی کیمپس اور دو ذیلی کیمپسز ایک مربوط طلبہ برادری کو سہارا دیتے ہیں۔",
+  "Academic departments": "تعلیمی شعبہ جات",
+  "Explore our departments": "ہمارے شعبہ جات دیکھیں",
+  "Discover the disciplines, faculty and programs that make up the University of Swat's academic community.":
+    "جامعہ سوات کی تعلیمی برادری کے مضامین، اساتذہ اور پروگرام دریافت کریں۔",
+  "View all departments": "تمام شعبہ جات دیکھیں",
+  programs: "پروگرام",
+  "Teaching departments": "تعلیمی شعبہ جات",
+  "Academic programs": "تعلیمی پروگرام",
+  "Explore research": "تحقیق دیکھیں",
+  "Learn more": "مزید جانیں",
+  "All services": "تمام خدمات",
+  "Open the portals, offices and campus resources students use most often.":
+    "وہ پورٹلز، دفاتر اور کیمپس وسائل کھولیں جو طلبہ سب سے زیادہ استعمال کرتے ہیں۔",
+  "BS and professional degree programs": "بی ایس اور پیشہ ورانہ ڈگری پروگرام",
+  "Advanced coursework and research": "اعلیٰ درسی کورسز اور تحقیق",
+  "Original research and scholarship": "اصلی تحقیق اور علمی کام",
+  "Admissions help": "داخلہ رہنمائی",
+  "BS programs": "بی ایس پروگرام",
+  "MS/MPhil programs": "ایم ایس/ایم فل پروگرام",
+  "Doctoral programs": "ڈاکٹریٹ پروگرام",
+  "Begin your journey at the University of Swat": "جامعہ سوات میں اپنے سفر کا آغاز کریں",
+  "Explore undergraduate, MS/MPhil and PhD routes, review the admission process and prepare your application with confidence.":
+    "انڈرگریجویٹ، ایم ایس/ایم فل اور پی ایچ ڈی راستے دیکھیں، داخلہ عمل کا جائزہ لیں اور اعتماد کے ساتھ درخواست تیار کریں۔",
+  "Admission requirements, test requirements and deadlines are published in the current official notice.":
+    "داخلہ تقاضے، ٹیسٹ کی شرائط اور آخری تاریخیں موجودہ سرکاری نوٹس میں شائع کی جاتی ہیں۔",
+  "Choose your path": "اپنا راستہ منتخب کریں",
+  "Questions before you apply?": "درخواست سے پہلے سوالات؟",
+  "Clear answers to the questions students ask most often about admissions, tests, merit lists and financial support.":
+    "داخلے، ٹیسٹ، میرٹ فہرستوں اور مالی معاونت کے بارے میں طلبہ کے عام سوالات کے واضح جوابات۔",
+  "Entry tests": "داخلہ ٹیسٹ",
+  "Merit lists": "میرٹ فہرستیں",
+  "Choose your study level and program, review the current official notice, prepare the required documents and submit your application through the published University of Swat application procedure.":
+    "اپنی تعلیمی سطح اور پروگرام منتخب کریں، موجودہ سرکاری نوٹس دیکھیں، مطلوبہ دستاویزات تیار کریں اور جامعہ سوات کے شائع شدہ طریقہ کار کے مطابق درخواست جمع کروائیں۔",
+  "Undergraduate applicants should follow the requirements in the current BS admission notice. Postgraduate test requirements do not automatically apply to undergraduate programmes.":
+    "انڈرگریجویٹ امیدواروں کو موجودہ بی ایس داخلہ نوٹس کی شرائط پر عمل کرنا چاہیے۔ پوسٹ گریجویٹ ٹیسٹ کی شرائط خود بخود انڈرگریجویٹ پروگراموں پر لاگو نہیں ہوتیں۔",
+  "Test requirements depend on the current programme admission notice. Check the latest notice for the applicable test subjects and any exemption policy.":
+    "ٹیسٹ کی شرائط موجودہ پروگرام داخلہ نوٹس پر منحصر ہیں۔ قابلِ اطلاق مضامین اور کسی بھی استثنیٰ کی پالیسی کے لیے تازہ ترین نوٹس دیکھیں۔",
+  "Merit-based scholarships and need-based financial assistance may be available according to current university and government policy. Always confirm eligibility in the latest official notice.":
+    "موجودہ جامعہ اور حکومتی پالیسی کے مطابق میرٹ پر مبنی وظائف اور ضرورت پر مبنی مالی معاونت دستیاب ہو سکتی ہے۔ اہلیت کی تصدیق ہمیشہ تازہ ترین سرکاری نوٹس سے کریں۔",
+  "Where can I confirm deadlines and document requirements?": "آخری تاریخوں اور دستاویزات کی شرائط کی تصدیق کہاں سے کروں؟",
+  "The current admission notice is the authoritative source for deadlines, eligibility and document requirements. Review it before submitting your application.":
+    "آخری تاریخوں، اہلیت اور دستاویزات کی شرائط کے لیے موجودہ داخلہ نوٹس مستند ذریعہ ہے۔ درخواست جمع کروانے سے پہلے اس کا جائزہ لیں۔",
   Page: "صفحہ",
   Department: "شعبہ",
   Program: "پروگرام",

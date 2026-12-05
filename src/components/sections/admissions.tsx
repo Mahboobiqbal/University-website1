@@ -213,7 +213,7 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
               {t(language, "Your Journey Towards Academic Excellence Starts Here!")}
             </p>
           </div>
-          <div className="mt-8 grid overflow-hidden border-y border-white/55 md:grid-cols-3">
+          <div className={`mt-8 grid overflow-hidden border-y border-white/55 md:grid-cols-3${compact ? " glass-card-dark" : ""}`}>
             {admissionCategories.map((category) => (
               <Link
                 key={category.level}

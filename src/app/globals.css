@@ -15,9 +15,11 @@
   --ink: #1a1a1a;
   --ink-soft: #4b4f58;
   --paper: #f7f7f5;
+  --mist: #f4f7f5;
   --surface: #ffffff;
   --line: #e7e5df;
   --gold: #eab308;
+  --site-max: 1280px;
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -79,6 +81,7 @@
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-paper: var(--paper);
+  --color-mist: var(--mist);
   --color-surface: var(--surface);
   --color-line: var(--line);
   --color-gold: var(--gold);
@@ -95,6 +98,11 @@
   /* Elevation — the only two shadows used on raised cards */
   --shadow-soft: 0 12px 40px rgba(27, 35, 27, 0.06);
   --shadow-lift: 0 18px 44px rgba(27, 35, 27, 0.12);
+  --shadow-card: 0 1px 2px rgba(27, 35, 27, 0.04), 0 16px 38px -24px rgba(27, 35, 27, 0.32);
+  --shadow-card-hover: 0 2px 4px rgba(27, 35, 27, 0.05), 0 24px 52px -26px rgba(27, 35, 27, 0.36);
+  --radius-card: 20px;
+  --radius-panel: 28px;
+  --radius-control: 12px;
 }
 
 @layer base {
@@ -162,9 +170,16 @@
   .site-container {
     box-sizing: border-box;
     width: 100%;
-    max-width: 1440px;
+    max-width: var(--site-max);
     margin-inline: auto;
     padding-inline: 20px;
+  }
+
+  /* Matches .site-container's gutter for full-bleed children that cannot be
+     wrapped in the container itself (e.g. split panels). */
+  .site-gutter {
+    box-sizing: border-box;
+    padding-inline: max(20px, calc((100vw - var(--site-max)) / 2 + 20px));
   }
 
   .page-header-space {
@@ -174,6 +189,10 @@
   @media (min-width: 768px) {
     .site-container {
       padding-inline: 32px;
+    }
+
+    .site-gutter {
+      padding-inline: max(32px, calc((100vw - var(--site-max)) / 2 + 32px));
     }
   }
 
@@ -186,6 +205,10 @@
   @media (min-width: 1024px) {
     .site-container {
       padding-inline: 48px;
+    }
+
+    .site-gutter {
+      padding-inline: max(48px, calc((100vw - var(--site-max)) / 2 + 48px));
     }
   }
 
@@ -472,6 +495,27 @@
       padding-block: 56px;
     }
   }
+
+  .home-page {
+    background-color: var(--surface);
+    overflow-x: clip;
+  }
+
+  .home-page .section-pad {
+    padding-block: 48px;
+  }
+
+  @media (min-width: 768px) {
+    .home-page .section-pad {
+      padding-block: 72px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .home-page .section-pad {
+      padding-block: 88px;
+    }
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -692,6 +736,7 @@
   --ink: #f2f4f2;
   --ink-soft: #d8e0d9;
   --paper: #0d1210;
+  --mist: #111915;
   --surface: #141b18;
   --line: #33423a;
   --charcoal: #f2f4f2;
@@ -733,6 +778,38 @@
   .high-contrast .bg-gray-200,
   .high-contrast .bg-gray-50\/75 {
     background-color: #1a221f !important;
+  }
+
+  .high-contrast .glass-card,
+  .high-contrast .glass-button-outline,
+  .high-contrast .glass-icon {
+    background-color: #141b18 !important;
+    background-image: none !important;
+    border-color: #33423a !important;
+  }
+
+  .high-contrast .glass-icon-dark {
+    background-color: #1a221f !important;
+    background-image: none !important;
+    border-color: #33423a !important;
+  }
+
+  .high-contrast .glass-card-dark {
+    background-color: #1a221f !important;
+    background-image: none !important;
+    border-color: #33423a !important;
+  }
+
+  .high-contrast .glass-button {
+    background-color: #a63c3a !important;
+    background-image: none !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+  }
+
+  .high-contrast .glass-button-light {
+    background-color: #1a221f !important;
+    background-image: none !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
   }
 
   .high-contrast .bg-gray-800\/50 {
@@ -1068,6 +1145,286 @@
   }
   .top-line-white::before {
     background: #ffffff;
+  }
+
+  .glass-card {
+    background-color: color-mix(in srgb, var(--surface) 55%, transparent);
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.1) 55%, rgba(255, 255, 255, 0.45));
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 18px 44px rgba(27, 35, 27, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  .glass-card-dark {
+    background-color: rgba(255, 255, 255, 0.08);
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0.1));
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .glass-button {
+    background-color: color-mix(in srgb, var(--brand) 82%, transparent);
+    background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0.1));
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    border: 1px solid color-mix(in srgb, #ffffff 30%, transparent);
+    box-shadow: 0 10px 26px rgba(97, 14, 19, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .glass-button-outline {
+    background-color: color-mix(in srgb, #ffffff 45%, transparent);
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.1) 60%, rgba(255, 255, 255, 0.4));
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    border: 1px solid color-mix(in srgb, var(--brand) 38%, transparent);
+    box-shadow: 0 10px 26px rgba(27, 35, 27, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
+
+  .glass-button-light {
+    background-color: rgba(255, 255, 255, 0.12);
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.04) 60%, rgba(255, 255, 255, 0.14));
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  .glass-icon {
+    background-color: rgba(255, 255, 255, 0.55);
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.2));
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(150%);
+    border: 1px solid color-mix(in srgb, var(--green) 16%, #ffffff);
+    box-shadow: 0 6px 18px rgba(27, 35, 27, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .glass-icon-dark {
+    background-color: rgba(255, 255, 255, 0.12);
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.02));
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    backdrop-filter: blur(12px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-card {
+      background-color: color-mix(in srgb, var(--surface) 92%, transparent);
+    }
+
+    .glass-card-dark {
+      background-color: rgba(20, 27, 24, 0.82);
+    }
+
+    .glass-button {
+      background-color: color-mix(in srgb, var(--brand) 94%, transparent);
+    }
+
+    .glass-button-outline {
+      background-color: color-mix(in srgb, #ffffff 82%, transparent);
+    }
+
+    .glass-button-light {
+      background-color: rgba(20, 27, 24, 0.55);
+    }
+
+    .glass-icon {
+      background-color: color-mix(in srgb, #ffffff 82%, transparent);
+    }
+
+    .glass-icon-dark {
+      background-color: rgba(20, 27, 24, 0.55);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-card {
+      background-color: var(--surface);
+      background-image: none;
+    }
+
+    .glass-card-dark {
+      background-color: var(--green-2);
+      background-image: none;
+    }
+
+    .glass-button {
+      background-color: var(--brand);
+      background-image: none;
+    }
+
+    .glass-button-outline {
+      background-color: var(--surface);
+      background-image: none;
+    }
+
+    .glass-button-light {
+      background-color: var(--green-2);
+      background-image: none;
+    }
+
+    .glass-icon {
+      background-color: var(--surface);
+      background-image: none;
+    }
+
+    .glass-icon-dark {
+      background-color: var(--green-2);
+      background-image: none;
+    }
+  }
+
+  .surface-card {
+    position: relative;
+    border: 1px solid color-mix(in srgb, var(--line) 88%, var(--brand) 12%);
+    border-radius: var(--radius-card);
+    background-color: color-mix(in srgb, var(--surface) 98%, var(--brand) 2%);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 240ms ease,
+      box-shadow 240ms ease;
+  }
+
+  .card-hover:hover {
+    border-color: color-mix(in srgb, var(--brand) 32%, var(--line));
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-4px);
+  }
+
+  .icon-tile {
+    display: inline-flex;
+    height: 48px;
+    width: 48px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    color: #ffffff;
+    box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--brand) 72%, transparent);
+  }
+
+  .icon-tile-brand {
+    background-image: linear-gradient(135deg, var(--brand), color-mix(in srgb, var(--brand) 62%, var(--gold)));
+  }
+
+  .icon-tile-green {
+    background-image: linear-gradient(135deg, var(--green), color-mix(in srgb, var(--green) 58%, var(--gold)));
+  }
+
+  .icon-tile-gold {
+    background-image: linear-gradient(135deg, var(--gold), color-mix(in srgb, var(--gold) 58%, var(--brand)));
+    color: #2b2110;
+    box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--gold) 72%, transparent);
+  }
+
+  .icon-tile-soft {
+    color: var(--brand);
+    background-color: color-mix(in srgb, var(--brand) 10%, var(--surface));
+    background-image: none;
+    border: 1px solid color-mix(in srgb, var(--brand) 18%, var(--line));
+    box-shadow: none;
+  }
+
+  .section-rule {
+    display: block;
+    height: 3px;
+    width: 48px;
+    border-radius: 999px;
+    background-image: linear-gradient(90deg, var(--brand), var(--gold));
+  }
+
+  .hero-pattern {
+    background-image: radial-gradient(
+      circle at center,
+      rgba(255, 255, 255, 0.24) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.62), transparent 72%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.62), transparent 72%);
+    opacity: 0.42;
+  }
+
+  .home-glow {
+    pointer-events: none;
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(72px);
+    opacity: 0.55;
+  }
+
+  .home-glow-brand {
+    background-color: color-mix(in srgb, var(--brand) 14%, transparent);
+  }
+
+  .home-glow-gold {
+    background-color: color-mix(in srgb, var(--gold) 14%, transparent);
+  }
+
+  .home-glow-green {
+    background-color: color-mix(in srgb, var(--green) 12%, transparent);
+  }
+
+  .home-media {
+    overflow: hidden;
+    border-radius: calc(var(--radius-card) - 6px);
+    background-color: var(--green);
+  }
+
+  .home-media img {
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group:hover .home-media img {
+    transform: scale(1.045);
+  }
+
+  .home-eyebrow-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid color-mix(in srgb, var(--brand) 18%, var(--line));
+    border-radius: 999px;
+    background-color: color-mix(in srgb, var(--surface) 88%, var(--brand) 4%);
+    padding: 6px 12px;
+    color: var(--brand);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .high-contrast .surface-card {
+    background-color: var(--surface) !important;
+    border-color: var(--line) !important;
+    box-shadow: none !important;
+  }
+
+  .high-contrast .hero-pattern,
+  .high-contrast .home-glow {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .surface-card {
+      background-color: var(--surface);
+      background-image: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-hover:hover {
+      transform: none;
+    }
+
+    .home-media img,
+    .group:hover .home-media img {
+      transform: none;
+    }
   }
 
   .inner-page-content h1 {

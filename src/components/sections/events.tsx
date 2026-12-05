@@ -50,7 +50,7 @@ export const EventsSection = () => {
   }, [paused, scrollBy]);
 
   return (
-    <section id="events" className="section-pad overflow-hidden bg-white">
+    <section id="events" className="section-pad overflow-hidden bg-paper">
       <div className="site-container">
         <SectionHeading
           eyebrow={t(language, EVENTS.label)}
@@ -63,7 +63,7 @@ export const EventsSection = () => {
               onClick={() => setUserPaused((v) => !v)}
               aria-label={userPaused ? t(language, "Play events carousel") : t(language, "Pause events carousel")}
               aria-pressed={userPaused}
-              className="inline-flex h-11 w-11 items-center justify-center border border-gray-300 text-charcoal transition-colors hover:border-brand hover:bg-brand hover:text-white"
+              className="surface-card inline-flex h-11 w-11 items-center justify-center rounded-full text-charcoal transition-colors hover:border-brand hover:bg-brand hover:text-white"
             >
               {userPaused ? <Play size={18} /> : <Pause size={18} />}
             </button>
@@ -71,7 +71,7 @@ export const EventsSection = () => {
               type="button"
               onClick={() => scrollBy(-1)}
               aria-label={t(language, "Previous events")}
-              className="hidden h-11 w-11 items-center justify-center border border-gray-300 text-charcoal transition-colors hover:border-brand hover:bg-brand hover:text-white sm:inline-flex"
+              className="surface-card hidden h-11 w-11 items-center justify-center rounded-full text-charcoal transition-colors hover:border-brand hover:bg-brand hover:text-white sm:inline-flex"
             >
               <ChevronLeft size={18} />
             </button>
@@ -79,7 +79,7 @@ export const EventsSection = () => {
               type="button"
               onClick={() => scrollBy(1)}
               aria-label={t(language, "Next events")}
-              className="hidden h-11 w-11 items-center justify-center border border-gray-300 text-charcoal transition-colors hover:border-brand hover:bg-brand hover:text-white sm:inline-flex"
+              className="surface-card hidden h-11 w-11 items-center justify-center rounded-full text-charcoal transition-colors hover:border-brand hover:bg-brand hover:text-white sm:inline-flex"
             >
               <ChevronRight size={18} />
             </button>
@@ -106,18 +106,18 @@ export const EventsSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ delay: i * 0.05 }}
-              className="group w-[300px] shrink-0 snap-start sm:w-[360px] lg:w-[390px]"
+              className="group w-[300px] shrink-0 snap-start sm:w-[350px] lg:w-[360px]"
             >
-              <Link href={event.href} target={event.href.startsWith("http") ? "_blank" : undefined} rel={event.href.startsWith("http") ? "noopener noreferrer" : undefined} className="block h-full overflow-hidden rounded-lg border border-line bg-surface shadow-soft transition-shadow duration-300 hover:shadow-lift">
-                <div className="relative aspect-[4/3] overflow-hidden bg-green">
+              <Link href={event.href} target={event.href.startsWith("http") ? "_blank" : undefined} rel={event.href.startsWith("http") ? "noopener noreferrer" : undefined} className="surface-card card-hover block h-full overflow-hidden">
+                <div className="home-media relative aspect-[4/3] rounded-none bg-green">
                   <Image
                     src={event.image}
                     alt={t(language, event.title)}
                     fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 640px) 300px, (max-width: 1024px) 360px, 390px"
+                    className="object-cover"
+                    sizes="(max-width: 640px) 300px, (max-width: 1024px) 350px, 360px"
                   />
-                  <div className="absolute left-0 top-0 bg-brand px-4 py-3 text-white shadow-md">
+                  <div className="absolute left-4 top-4 rounded-xl bg-brand px-4 py-3 text-white shadow-md">
                     <div className="text-2xl font-semibold leading-none">{event.day}</div>
                     <div className="mt-1 text-[11px] font-medium uppercase tracking-[0.14em] text-white/90">
                       {tDate(language, event.month)}, {event.year}
@@ -125,18 +125,21 @@ export const EventsSection = () => {
                   </div>
                 </div>
 
-                <div className="p-6">
-                  <p className="mb-3 text-xs font-medium uppercase tracking-[0.12em] text-gray-500">
-                    {t(language, event.location)}
-                  </p>
-                  <h3 className="line-clamp-2 min-h-[3.5rem] text-xl font-semibold leading-snug text-charcoal transition-colors group-hover:text-brand">
+                <div className="p-5">
+                  <div className="mb-3 flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-soft">
+                    <span className="rounded-full bg-brand/10 px-2.5 py-1 text-brand">
+                      {t(language, "Event")}
+                    </span>
+                    <span className="line-clamp-1">{t(language, event.location)}</span>
+                  </div>
+                  <h3 className="line-clamp-2 min-h-[3.25rem] text-lg font-semibold leading-snug text-charcoal transition-colors group-hover:text-brand">
                     {t(language, event.title)}
                   </h3>
-                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-gray-600">
+                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-soft">
                     {t(language, event.excerpt)}
                   </p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-brand">
-                    {t(language, "Read More")} <ArrowRight aria-hidden="true" size={16} />
+                  <span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-brand">
+                    {t(language, "Read More")} <ArrowRight aria-hidden="true" size={15} />
                   </span>
                 </div>
               </Link>

@@ -1,9 +1,9 @@
 "use client";
 
-import * as React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { QUICK_ACCESS } from "@/data/home";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { useLanguage } from "@/components/providers/language-provider";
@@ -12,18 +12,24 @@ import { t } from "@/lib/i18n";
 export const QuickAccessSection = () => {
   const { language } = useLanguage();
   return (
-    <section className="section-pad bg-paper">
+    <section className="section-pad bg-white">
       <div className="site-container">
         <SectionHeading
           eyebrow={t(language, "University services")}
           title={t(language, QUICK_ACCESS.heading)}
+          description={t(
+            language,
+            "Open the portals, offices and campus resources students use most often."
+          )}
+          action={{ label: t(language, "All services"), href: "/quick-links" }}
+          actionClassName="glass-button-outline border-brand/30"
           className="mb-10 lg:mb-14"
         />
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="card-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5"
         >
           {QUICK_ACCESS.tiles.map((tile) => (
             <Link
@@ -31,29 +37,29 @@ export const QuickAccessSection = () => {
               href={tile.href}
               target={tile.external ? "_blank" : undefined}
               rel={tile.external ? "noopener noreferrer" : undefined}
-              className="group relative block aspect-[4/3] overflow-hidden rounded-lg border border-line shadow-soft transition-colors hover:border-brand sm:aspect-square"
+              className="surface-card card-hover group flex items-center gap-4 p-4"
             >
-              <Image
-                src={tile.image}
-                alt={t(language, tile.label)}
-                fill
-                className={`transition-transform duration-500 ${
-                  tile.label === "ORIC"
-                    ? "bg-white object-contain p-3"
-                    : "object-cover group-hover:scale-105"
-                }`}
-                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
-              />
-              {tile.label !== "ORIC" && (
-                <div className="absolute inset-0 flex items-end bg-gradient-to-t from-green/90 via-green/20 to-transparent transition-colors group-hover:from-green/95" />
-              )}
-              <span
-                className={`absolute inset-x-0 bottom-0 p-4 text-sm font-semibold text-balance ${
-                  tile.label === "ORIC" ? "text-charcoal" : "text-white"
-                }`}
-              >
+              <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[14px] border border-line bg-paper">
+                <Image
+                  src={tile.image}
+                  alt=""
+                  fill
+                  className={
+                    tile.label === "ORIC"
+                      ? "object-contain p-2"
+                      : "object-cover"
+                  }
+                  sizes="56px"
+                />
+              </span>
+              <span className="min-w-0 flex-1 text-sm font-semibold leading-snug text-charcoal transition-colors group-hover:text-brand">
                 {t(language, tile.label)}
               </span>
+              <ArrowUpRight
+                aria-hidden="true"
+                size={16}
+                className="shrink-0 text-ink-soft transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
+              />
             </Link>
           ))}
         </motion.div>

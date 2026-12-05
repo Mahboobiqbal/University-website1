@@ -142,6 +142,7 @@ export const Hero = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-green/60 via-green/28 to-green/0" />
         <div className="absolute inset-0 bg-gradient-to-t from-green/55 via-green/0 to-green/10" />
         <div className="absolute inset-0 bg-gradient-to-tr from-brand/20 via-transparent to-transparent" />
+        <div aria-hidden="true" className="hero-pattern pointer-events-none absolute inset-0" />
       </div>
 
       {/* Social rail — desktop, vertically centred clear of the chatbot and
@@ -157,7 +158,7 @@ export const Hero = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:border-white hover:bg-white hover:text-green"
+                  className="glass-icon-dark flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors hover:border-white hover:bg-white hover:text-green"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -188,13 +189,13 @@ export const Hero = () => {
           </p>
 
           <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
-            <Button href="/apply" variant="primary" size="lg" className="justify-center">
+            <Button href="/apply" variant="accent" size="lg" className="justify-center">
               {t(language, "Apply Now")}
               <ArrowRight aria-hidden="true" size={17} />
             </Button>
             <Link
               href="/programs"
-              className="btn-anim inline-flex h-[52px] items-center justify-center rounded-lg border border-white/80 px-8 text-base font-medium text-white transition-colors hover:bg-white hover:text-green"
+              className="btn-anim glass-button-light inline-flex h-12 items-center justify-center rounded-[var(--radius-control)] px-7 text-base font-semibold text-white transition-colors hover:bg-white hover:text-green"
             >
               {t(language, "Explore Programs")}
             </Link>
@@ -222,7 +223,7 @@ export const Hero = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={social.label}
-                      className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 text-white transition-colors hover:border-white hover:bg-white hover:text-green"
+                      className="glass-icon-dark flex h-9 w-9 items-center justify-center rounded-full text-white transition-colors hover:border-white hover:bg-white hover:text-green"
                     >
                       <Icon className="h-3.5 w-3.5" />
                     </a>

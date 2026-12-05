@@ -18,7 +18,7 @@ export const HistoryTeaserSection = () => {
     <section
       id="history"
       aria-labelledby="history-heading"
-      className="section-pad scroll-mt-36 border-y border-[#e7e1d6] bg-[#faf8f3]"
+      className="section-pad scroll-mt-36 border-y border-line bg-[#eef3ee]"
     >
       <div className="site-container">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
