@@ -15,7 +15,6 @@ import {
   Mail,
   MapPin,
   Phone,
-  Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
@@ -26,10 +25,8 @@ import {
 import type { DepartmentFees } from "@/data/department-fees";
 import {
   CST_ACCREDITATIONS,
-  CST_ALUMNI,
   CST_CONTACT,
   CST_EVENTS,
-  CST_GALLERY,
   CST_HERO_DESCRIPTION,
   CST_LINKAGES,
   CST_MESSAGE,
@@ -37,6 +34,8 @@ import {
   CST_PROGRAMS,
   CST_TABS,
 } from "@/data/cst-department";
+import { CstAlumniSection } from "@/components/departments/cst-alumni-section";
+import { CstGallerySection } from "@/components/departments/cst-gallery-section";
 
 interface CstDepartmentPageProps {
   dept: Department;
@@ -219,56 +218,66 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
         </div>
       </div>
 
-      <section className="relative isolate min-h-[52vh] overflow-hidden bg-pine-deep text-white">
+      <section className="relative isolate min-h-[540px] overflow-hidden bg-pine-deep text-white md:min-h-[620px]">
         <Image
-          src="/uos/department-cst/hero-campus.jpg"
-          alt=""
+          src="/uos/department-cst/building-academic-block.avif"
+          alt="Academic Block A, Department of Computer and Software Technology"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[center_32%] opacity-50"
+          className="object-cover object-[64%_48%]"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(120deg,rgba(6,26,20,0.92)_20%,rgba(6,26,20,0.55)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,26,20,0.97)_0%,rgba(6,26,20,0.9)_32%,rgba(6,26,20,0.55)_58%,rgba(6,26,20,0.16)_80%,rgba(6,26,20,0.02)_100%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-y-0 left-0 w-full bg-pine-deep/20 backdrop-blur-[5px] [mask-image:linear-gradient(90deg,black_0%,black_40%,transparent_80%)] md:w-[74%]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-pine-deep/75 to-transparent md:hidden"
         />
 
         <div
           className={cn(
             CONTAINER,
-            "relative flex min-h-[52vh] flex-col justify-end pb-12 pt-10"
+            "relative flex min-h-[540px] items-end pb-12 pt-10 md:min-h-[620px] md:items-center md:pb-16 md:pt-16"
           )}
         >
-          <Link
-            href="/campuses"
-            className="mb-6 inline-flex w-fit items-center gap-2 text-sm text-white/75 transition-colors hover:text-gold-soft"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Main Campus
-          </Link>
+          <div className="max-w-2xl">
+            <Link
+              href="/campuses"
+              className="mb-6 inline-flex w-fit items-center gap-2 text-sm text-white/75 transition-colors hover:text-gold-soft"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Main Campus
+            </Link>
 
-          <p className="eyebrow text-gold-soft">
-            Main Campus · Physical, Numerical and Computational Sciences
-          </p>
+            <p className="eyebrow text-gold-soft">
+              Department · Main Campus, Charbagh
+            </p>
 
-          <h1 className="mt-3 max-w-4xl font-display text-4xl font-semibold text-white md:text-5xl">
-            Department of Computer and Software Technology
-          </h1>
+            <h1 className="mt-3 max-w-[20ch] font-display text-4xl font-semibold leading-[1.05] text-white md:text-5xl xl:text-6xl">
+              Computer &amp; Software Technology
+            </h1>
 
-          <p className="mt-4 max-w-3xl text-base text-white/80 md:text-lg">
-            {CST_HERO_DESCRIPTION}
-          </p>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">
+              {CST_HERO_DESCRIPTION}
+            </p>
 
-          <div className="mt-6 flex flex-wrap gap-2">
-            {CST_ACCREDITATIONS.map((badge) => (
-              <span
-                key={badge}
-                className="inline-flex items-center gap-2 rounded-full border border-antique-gold/35 bg-black/25 px-3 py-1.5 text-xs text-gold-soft"
-              >
-                <Award className="h-3.5 w-3.5" />
-                {badge}
-              </span>
-            ))}
+            <div className="mt-6 flex flex-wrap gap-2">
+              {CST_ACCREDITATIONS.map((badge) => (
+                <span
+                  key={badge}
+                  className="inline-flex items-center gap-2 rounded-full border border-antique-gold/35 bg-black/25 px-3 py-1.5 text-xs text-gold-soft backdrop-blur-sm"
+                >
+                  <Award className="h-3.5 w-3.5" />
+                  {badge}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -943,100 +952,9 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
         </div>
       </section>
 
-      <section id="alumni" className={cn(SECTION_SCROLL, "bg-white py-14")}>
-        <div className={CONTAINER}>
-          <SectionHeading
-            eyebrow="Alumni"
-            title={
-              <>
-                What Our <span className="text-oxblood">Alumni</span> Say
-              </>
-            }
-            className="mb-10"
-            action={
-              <Link
-                href="/alumni"
-                className="text-sm font-medium text-pine transition-colors hover:text-oxblood"
-              >
-                Meet all alumni →
-              </Link>
-            }
-          />
+      <CstAlumniSection />
 
-          <div className="grid gap-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12">
-            {CST_ALUMNI.map((story, index) => (
-              <Reveal key={story.name} delay={Math.min(index * 0.06, 0.18)}>
-                <figure className="flex flex-col items-center text-center">
-                  <div className="relative h-[13rem] w-[13rem] shrink-0 md:h-[15rem] md:w-[15rem] lg:h-[16rem] lg:w-[16rem]">
-                    <Image
-                      src="/uos/department-cst/brush-ring.png"
-                      alt=""
-                      fill
-                      sizes="(max-width: 768px) 208px, (max-width: 1024px) 240px, 256px"
-                      className="object-contain"
-                    />
-                    <div className="absolute inset-[13%] overflow-hidden rounded-full bg-[#f4f1ec]">
-                      {story.image ? (
-                        <Image
-                          src={story.image}
-                          alt={story.name}
-                          fill
-                          sizes="(max-width: 768px) 154px, (max-width: 1024px) 178px, 190px"
-                          className="object-cover object-[center_12%]"
-                        />
-                      ) : (
-                        <div className="grid h-full place-items-center text-gold-soft">
-                          <Users className="h-10 w-10" />
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  <figcaption className="mt-7">
-                    <h3 className="font-display text-2xl font-semibold text-pine">
-                      {story.name}
-                    </h3>
-                    <p className="mt-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-oxblood">
-                      {story.role}
-                    </p>
-                    <p className="mt-1 text-xs text-cst-muted">{story.company}</p>
-                  </figcaption>
-                  <blockquote className="mt-5 max-w-[20rem] text-[0.95rem] leading-relaxed text-cst-muted">
-                    {story.quote}
-                  </blockquote>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="gallery" className={cn(SECTION_SCROLL, "bg-cst-mist py-14")}>
-        <div className={CONTAINER}>
-          <SectionHeading eyebrow="Gallery" title="Department moments" className="mb-8" />
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {CST_GALLERY.map((item, index) => (
-              <Reveal key={item.caption} delay={Math.min(index * 0.04, 0.2)}>
-                <figure className="overflow-hidden rounded-[1.25rem] bg-white shadow-sm">
-                  <div className="relative h-52 overflow-hidden bg-cst-fog">
-                    <Image
-                      src={item.image}
-                      alt={item.caption}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <figcaption className="px-4 py-3 text-sm text-cst-muted">
-                    {item.caption}
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <CstGallerySection />
 
       <section id="contact" className={cn(SECTION_SCROLL, CONTAINER, "py-14")}>
         <SectionHeading eyebrow="Contact" title="Department office" />

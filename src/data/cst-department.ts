@@ -47,7 +47,7 @@ export const CST_TABS = [
 ] as const;
 
 export const CST_HERO_DESCRIPTION =
-  "The Department of Computer and Software Technology (Faculty of Physical, Numerical and Computational Sciences) is based at Main Campus, Charbagh, Swat. It aims to provide education and training at all levels and contribute to the national pool of computer scientists who can meet the demands of industry and academia. Undergraduate pathways cover Computer Science, Software Engineering, Information Technology, Artificial Intelligence and Data Science, with graduate study through MS and PhD Computer Science. AI themes include computing and mathematics, machine learning, NLP, vision, knowledge representation and ethics; Data Science combines statistics, algorithms, data management and machine learning for application areas such as agriculture, healthcare, governance, finance and education.";
+  "Accredited computing programs at Main Campus, Charbagh, preparing graduates for industry, academia and the region's digital economy.";
 
 export const CST_ACCREDITATIONS = [
   "NCEAC — BS Computer Science",
