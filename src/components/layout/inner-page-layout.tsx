@@ -77,7 +77,7 @@ export const InnerPageLayout: React.FC<InnerPageLayoutProps> = ({
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="page-header-space mx-auto w-full max-w-[1440px] pb-10 sm:pb-12"
+        className="page-header-space mx-auto w-full max-w-[var(--site-max)] pb-10 sm:pb-12"
       >
         <nav aria-label="Breadcrumb" className="site-container mb-5">
           <ol className="flex flex-wrap items-center gap-2 text-xs font-medium text-gray-500 sm:text-sm">

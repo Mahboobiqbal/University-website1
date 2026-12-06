@@ -255,13 +255,6 @@ export const ALUMNI: {
       image: "/alumni/khalil.jpg",
     },
     {
-      name: "Muhammad Anas",
-      role: "BS Computer Science Graduate",
-      quote:
-        "The University of Swat gave me the foundation to think critically, build practical skills, and pursue my goals with confidence.",
-      image: "/alumni/alumni-1.jpg",
-    },
-    {
       name: "Ayesha Rahman",
       role: "MPhil Education Graduate",
       quote:
@@ -288,6 +281,13 @@ export const ALUMNI: {
       quote:
         "The guidance from faculty and the values I learned at University of Swat continue to shape my career and leadership journey.",
       image: "/alumni/alumni-5.jpg",
+    },
+    {
+      name: "Muhammad Anas",
+      role: "BS Computer Science Graduate",
+      quote:
+        "The University of Swat gave me the foundation to think critically, build practical skills, and pursue my goals with confidence.",
+      image: "/alumni/alumni-1.jpg",
     },
   ],
 };
@@ -344,6 +344,34 @@ export const QUICK_ACCESS = {
     { label: "ORIC", href: "https://uswat.edu.pk/oric-2/", external: true, image: "/uos/offices/oric-logo.png" },
     { label: "Main Campus", href: "/campuses", image: "/uos/campus-main.jpg" },
     { label: "Women Campus", href: "/campuses", image: "/uos/offices/women-campus.jpg" },
+  ],
+};
+
+export const WHY_CHOOSE = {
+  heading: "Why Choose the University of Swat",
+  subtext:
+    "A public university shaped by the valley it serves, with a clear focus on teaching quality, research, student support and campus life.",
+  items: [
+    {
+      label: "Quality Education",
+      description:
+        "Learn from experienced faculty across 22 teaching departments and 49 academic programs.",
+    },
+    {
+      label: "Research & Innovation",
+      description:
+        "Research centers, journals and funded projects create space for inquiry and practical impact.",
+    },
+    {
+      label: "Support & Scholarships",
+      description:
+        "Merit-based and need-based support options are published through official university notices.",
+    },
+    {
+      label: "Campus Life",
+      description:
+        "A main campus in Charbagh and two sub-campuses support a connected student community.",
+    },
   ],
 };
 

@@ -363,7 +363,7 @@ export const Header = () => {
             atHeroTop ? "opacity-0" : "opacity-100"
           )}
         />
-        <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-stretch xl:h-[143px]">
+        <div className="relative z-10 mx-auto flex w-full max-w-[var(--site-max)] items-stretch xl:h-[143px]">
           <div
             className={cn(
               "flex shrink-0 items-center border-r pl-4 pr-4 transition-colors duration-500 sm:pl-6 sm:pr-6 xl:w-[285px] xl:justify-center xl:px-6",
@@ -483,10 +483,10 @@ export const Header = () => {
                         aria-expanded={isOpen}
                         aria-haspopup={item.mega ? "true" : undefined}
                         className={cn(
-                          "nav-link nav-motion inline-flex items-center gap-1.5 whitespace-nowrap text-[16px] font-normal transition-colors duration-200 hover:text-brand 2xl:text-[19px]",
+                          "nav-link nav-motion inline-flex items-center gap-1.5 whitespace-nowrap text-[16px] font-medium transition-colors duration-200 hover:text-brand 2xl:text-[19px]",
                           active || isOpen
                             ? "text-brand"
-                            : atHeroTop ? "text-white/90" : "text-charcoal"
+                            : atHeroTop ? "text-white" : "text-charcoal"
                         )}
                       >
                         {item.label}
@@ -828,7 +828,7 @@ export const Header = () => {
                           <Link
                             href={item.href}
                             onClick={() => setMobileOpen(false)}
-                            className="py-3 text-lg font-light transition-colors"
+                            className="py-3 text-lg font-medium transition-colors"
                             style={active ? { color: "var(--brand)" } : undefined}
                           >
                             {item.label}

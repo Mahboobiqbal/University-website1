@@ -70,7 +70,7 @@ export function AdmissionsLanding() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1440px] px-4 py-12 sm:px-8 lg:px-12 lg:py-16">
+      <section className="mx-auto max-w-[var(--site-max)] px-4 py-12 sm:px-8 lg:px-12 lg:py-16">
         <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-2">
             Choose your route
@@ -103,7 +103,7 @@ export function AdmissionsLanding() {
       </section>
 
       <section className="bg-[#f7f8f6] px-4 py-12 sm:px-8 lg:px-12 lg:py-16">
-        <div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[1.2fr_1fr]">
+        <div className="mx-auto grid max-w-[var(--site-max)] gap-10 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-green-2">
               Plan ahead
@@ -158,7 +158,7 @@ export function AdmissionsLanding() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:px-12">
+      <section className="mx-auto max-w-[var(--site-max)] px-4 py-10 sm:px-8 lg:px-12">
         <div className="flex flex-col items-start justify-between gap-4 border border-[#e7e5df] bg-white p-6 sm:flex-row sm:items-center sm:p-8">
           <div>
             <h2 className="text-lg font-medium text-charcoal">Looking for local admission notices?</h2>

@@ -105,7 +105,7 @@ export default function HistoryPage() {
             />
           </div>
           <div className="absolute inset-0 bg-[linear-gradient(120deg,rgba(35,54,35,.97),rgba(23,35,29,.78))]" aria-hidden="true" />
-          <div className="relative mx-auto max-w-[1440px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
+          <div className="relative mx-auto max-w-[var(--site-max)] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
             <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#b9d2bd]">
               <span className="h-px w-8 bg-[#b9d2bd]" aria-hidden="true" />
               Since 2010
@@ -135,7 +135,7 @@ export default function HistoryPage() {
           </div>
         </section>
 
-        <section className="mx-auto -mt-8 max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <section className="mx-auto -mt-8 max-w-[var(--site-max)] px-5 sm:px-8 lg:px-12">
           <div className="relative z-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {FOUNDING_FACTS.map((fact) => (
               <div
@@ -150,7 +150,7 @@ export default function HistoryPage() {
           </div>
         </section>
 
-        <div className="mx-auto max-w-[1440px] px-5 pb-14 pt-12 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[var(--site-max)] px-5 pb-14 pt-12 sm:px-8 lg:px-12">
           <section className="mb-12">
             <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-brand">
               <span className="h-px w-8 bg-brand" aria-hidden="true" />

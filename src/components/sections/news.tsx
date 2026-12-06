@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,89 +11,114 @@ import { t, tDate } from "@/lib/i18n";
 
 export const NewsSection = () => {
   const { language } = useLanguage();
+  const stories = NEWS.list.slice(0, 3);
+
   return (
-    <section className="section-pad bg-paper">
+    <section className="section-pad bg-white">
       <div className="site-container">
         <SectionHeading
           eyebrow={t(language, "University updates")}
           title={t(language, NEWS.heading)}
           action={{ label: t(language, "View all news"), href: "/news" }}
+          actionClassName="glass-button-outline border-brand/30"
           className="mb-10 lg:mb-14"
         />
 
         <motion.article
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="group mb-8 grid grid-cols-1 overflow-hidden rounded-lg border border-line bg-surface shadow-soft transition-shadow duration-300 hover:shadow-lift lg:grid-cols-2"
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          className="surface-card card-hover group mb-5 grid grid-cols-1 overflow-hidden lg:grid-cols-2"
         >
           <Link
             href={NEWS.featured.href}
             aria-label={`${t(language, "Read more")} ${t(language, NEWS.featured.title)}`}
-            className="relative aspect-[4/3] overflow-hidden lg:aspect-[16/10]"
+            className="home-media relative aspect-[4/3] overflow-hidden rounded-none lg:aspect-[16/10]"
           >
             <Image
               src={NEWS.featured.image}
               alt=""
               fill
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
+              className="object-cover"
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
-          </Link>
-          <div className="flex flex-col justify-center p-6 lg:p-10">
-            <span className="mb-3 text-xs font-semibold uppercase tracking-wider text-brand">
+            <span className="absolute left-4 top-4 rounded-full bg-brand px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white shadow-md">
               {t(language, "Featured story")}
             </span>
+          </Link>
+          <div className="flex flex-col justify-center p-6 lg:p-9">
+            <div className="mb-3 flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-soft">
+              <span className="rounded-full border border-line bg-paper px-3 py-1">
+                {t(language, "News")}
+              </span>
+              <span>
+                {NEWS.featured.date} {tDate(language, NEWS.featured.month)}
+              </span>
+            </div>
             <Link href={NEWS.featured.href} className="group/title">
-              <h3 className="mb-4 text-xl font-semibold leading-snug text-charcoal transition-colors group-hover/title:text-brand lg:text-2xl">
+              <h3 className="text-xl font-semibold leading-snug text-charcoal transition-colors group-hover/title:text-brand lg:text-2xl">
                 {t(language, NEWS.featured.title)}
               </h3>
             </Link>
-            <p className="mb-6 line-clamp-3 leading-relaxed text-gray-600">
+            <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-ink-soft">
               {t(language, NEWS.featured.excerpt)}
             </p>
-            <div className="flex items-center justify-between gap-4">
-              <span className="text-sm text-gray-500">
-                <span className="font-medium text-charcoal">{NEWS.featured.date}</span>{" "}
-                {tDate(language, NEWS.featured.month)}
-              </span>
-              <Link
-                href={NEWS.featured.href}
-                className="inline-flex items-center gap-1 text-sm font-medium text-brand"
-              >
-                {t(language, "Read more")} <ArrowRight aria-hidden="true" size={15} />
-              </Link>
-            </div>
+            <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand">
+              {t(language, "Read more")}
+              <ArrowRight
+                aria-hidden="true"
+                size={15}
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              />
+            </span>
           </div>
         </motion.article>
 
-        <div className="card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-          {NEWS.list.map((item, i) => (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {stories.map((item, index) => (
             <motion.div
               key={item.href}
               initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ delay: index * 0.05 }}
             >
               <Link
                 href={item.href}
-                className="group block h-full overflow-hidden rounded-lg border border-line bg-surface shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:shadow-lift"
+                className="surface-card card-hover group flex h-full flex-col overflow-hidden"
               >
-                <div className="relative h-40 overflow-hidden bg-green">
+                <div className="home-media relative aspect-[16/10] rounded-none">
                   <Image
                     src={item.image}
                     alt={t(language, item.title)}
                     fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                 </div>
-                <div className="p-5">
-                  <span className="text-xs text-gray-500">
-                    {item.date} {tDate(language, item.month)}
-                  </span>
-                  <h3 className="mt-2 line-clamp-3 text-base font-semibold leading-snug text-charcoal transition-colors group-hover:text-brand">
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-soft">
+                    <span className="rounded-full bg-brand/10 px-2.5 py-1 text-brand">
+                      {t(language, "News")}
+                    </span>
+                    <span>
+                      {item.date} {tDate(language, item.month)}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 line-clamp-3 text-base font-semibold leading-snug text-charcoal transition-colors group-hover:text-brand">
                     {t(language, item.title)}
                   </h3>
+                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink-soft">
+                    {t(language, item.excerpt)}
+                  </p>
+                  <span className="mt-auto inline-flex items-center gap-2 pt-4 text-xs font-semibold text-brand">
+                    {t(language, "Read more")}
+                    <ArrowRight
+                      aria-hidden="true"
+                      size={14}
+                      className="transition-transform duration-300 group-hover:translate-x-1"
+                    />
+                  </span>
                 </div>
               </Link>
             </motion.div>

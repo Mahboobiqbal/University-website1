@@ -26,7 +26,7 @@ export const TabsList = () => {
   const [activeKey, setActiveKey] = React.useState("announcements");
 
   return (
-    <section className="section-pad bg-white">
+    <section className="section-pad bg-paper">
       <div className="site-container">
         <SectionHeading
           eyebrow={t(language, "University notices")}
