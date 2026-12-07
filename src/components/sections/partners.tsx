@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight, Handshake } from "lucide-react";
 import { FEATURED_PARTNERS, PARTNERS } from "@/data/partners";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -32,11 +33,9 @@ export function PartnersSection() {
 
         <div className="card-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((partner) => (
-            <a
+            <Link
               key={partner.name}
-              href={partner.source}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/partners"
               className="surface-card card-hover group flex flex-col p-5"
             >
               <span className="icon-tile icon-tile-green text-sm font-semibold">
@@ -53,7 +52,7 @@ export function PartnersSection() {
                 <Handshake aria-hidden="true" size={14} /> Since {partner.since}
                 <ArrowUpRight aria-hidden="true" size={13} />
               </span>
-            </a>
+            </Link>
           ))}
         </div>
 

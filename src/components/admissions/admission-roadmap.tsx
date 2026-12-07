@@ -84,9 +84,7 @@ export function AdmissionRoadmap({ level, initialCampus }: Props) {
             </p>
           </div>
           <a
-            href="https://cms1.uswat.edu.pk/"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/apply"
             className="inline-flex shrink-0 items-center justify-center gap-2 bg-white px-6 py-3 text-sm font-semibold text-green-2 transition-colors hover:bg-[#e8efe9]"
           >
             Apply now <ArrowUpRight aria-hidden="true" size={17} />

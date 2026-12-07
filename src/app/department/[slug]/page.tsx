@@ -172,14 +172,12 @@ export default async function DepartmentPage({ params }: Props) {
                         One-time admission fee is payable at enrolment. Semester dues are charged twice a year.
                       </p>
                       <div className="flex flex-wrap gap-3 text-xs font-medium">
-                        <a
-                          href="https://uswat.edu.pk/fee-structure/"
-                          target="_blank"
-                          rel="noopener noreferrer"
+                        <Link
+                          href="/fee-structure"
                           className="inline-flex items-center gap-1.5 text-brand hover:text-brand-hover"
                         >
                           Official fee page <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
+                        </Link>
                         <a
                           href="mailto:admissions@uswat.edu.pk"
                           className="inline-flex items-center gap-1.5 text-brand hover:text-brand-hover"

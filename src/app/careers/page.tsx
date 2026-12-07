@@ -25,14 +25,12 @@ export default function CareersPage() {
               instructions through its official announcements. Check the latest notice before
               submitting an application.
             </p>
-            <a
-              href="https://uswat.edu.pk/category/jobs/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/announcements"
               className="mt-8 inline-flex w-fit items-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
             >
-              Browse official job notices <ExternalLink aria-hidden="true" size={16} />
-            </a>
+              Browse official job notices <ArrowRight aria-hidden="true" size={16} />
+            </Link>
           </div>
           <div className="flex min-h-[280px] flex-col justify-between bg-[#233623] p-8 text-white sm:p-10 lg:col-span-5 lg:p-12">
             <BriefcaseBusiness aria-hidden="true" size={30} className="text-white/75" />

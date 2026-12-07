@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { InnerPageLayout } from "@/components/layout/inner-page-layout";
 import { RESEARCH } from "@/data/home";
@@ -23,11 +24,9 @@ export default function ResearchPage() {
         </div>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {RESEARCH.cards.map((card) => (
-            <a
+            <Link
               key={card.id}
               href={card.href}
-              target={card.external ? "_blank" : undefined}
-              rel={card.external ? "noopener noreferrer" : undefined}
               className="group relative block aspect-[4/3] overflow-hidden border border-gray-200 bg-[#233623]"
             >
               <Image
@@ -42,7 +41,7 @@ export default function ResearchPage() {
                 <h2 className="text-lg font-medium leading-snug text-white">{card.title}</h2>
                 <ArrowUpRight aria-hidden="true" size={18} className="mb-1 shrink-0 text-white" />
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </section>

@@ -145,9 +145,7 @@ export default async function DecisionDeskPage({ searchParams }: DecisionDeskPro
                 Official Fee Guide <ArrowUpRight aria-hidden="true" size={16} />
               </Link>
               <Link
-                href="https://uswat.edu.pk/contact-list/"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/contact"
                 className="inline-flex items-center gap-2 rounded-lg border border-line px-5 py-3 text-sm font-medium text-charcoal transition-colors hover:border-brand hover:text-brand"
               >
                 Admissions Office: +92-946-920809 <ArrowUpRight aria-hidden="true" size={16} />

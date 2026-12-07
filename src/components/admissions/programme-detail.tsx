@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, BookOpen, CalendarDays, ExternalLink, FileText } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BookOpen, CalendarDays, FileText } from "lucide-react";
 import { InnerPageLayout } from "@/components/layout/inner-page-layout";
 import { LEVEL_SHORT_LABELS, type AdmissionCampus, type AdmissionLevel, type Programme, type ProgrammeGroup } from "@/data/admission-portal";
 import { getProgrammeDetail, type CourseRow, type PloRow, type Semester } from "@/data/programme-details";
@@ -109,7 +109,6 @@ function Chevron({ className = "" }: { className?: string }) {
 export function ProgrammeDetail({ level, campus, group, programme }: Props) {
   const detail = getProgrammeDetail(programme.detailKey);
   const backHref = `/admissions/${level}?campus=${campus.id}`;
-  const officialUrl = detail?.sourceUrl ?? programme.sourceUrl;
 
   return (
     <InnerPageLayout
@@ -226,14 +225,12 @@ export function ProgrammeDetail({ level, campus, group, programme }: Props) {
                     are not filled with sample data. Open the official department page for its
                     published scheme of studies and contact Admissions for current intake details.
                   </p>
-                  <a
-                    href={officialUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/admissions/guide/how-to-apply"
                     className="mt-5 inline-flex items-center gap-2 bg-[#233623] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1a2a1a]"
                   >
-                    Official programme details <ExternalLink aria-hidden="true" size={16} />
-                  </a>
+                    Programme admissions guidance
+                  </Link>
                 </div>
               </div>
             )}
@@ -244,14 +241,12 @@ export function ProgrammeDetail({ level, campus, group, programme }: Props) {
             <p className="mt-3 text-sm leading-relaxed text-gray-600">
               Check that the programme is offered at {campus.name} for the intake you are applying to.
             </p>
-            <a
-              href="https://cms1.uswat.edu.pk/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/apply"
               className="mt-5 inline-flex w-full items-center justify-center gap-2 bg-[#233623] px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1a2a1a]"
             >
               Apply now <ArrowUpRight aria-hidden="true" size={16} />
-            </a>
+            </Link>
             <div className="mt-4 space-y-2">
               {[
                 { label: "How to apply", href: "/admissions/guide/how-to-apply" },
@@ -268,14 +263,12 @@ export function ProgrammeDetail({ level, campus, group, programme }: Props) {
                 </Link>
               ))}
             </div>
-            <a
-              href={officialUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/decision-desk"
               className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-green-2 hover:underline"
             >
-              Official programme page <ExternalLink aria-hidden="true" size={15} />
-            </a>
+              Check programme on Decision Desk
+            </Link>
           </aside>
         </div>
       </article>

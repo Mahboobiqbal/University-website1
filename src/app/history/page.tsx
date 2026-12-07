@@ -475,25 +475,34 @@ export default function HistoryPage() {
               academic profiles; where no verified portrait was available, initials are shown.
             </p>
             <div className="mt-5 grid gap-3 md:grid-cols-2">
-              {HISTORY_SOURCES.map((source) => (
-                <a
-                  key={source.url}
-                  href={source.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-3 border border-[#e7e5df] bg-white p-4 text-sm text-charcoal transition-colors hover:border-brand hover:text-brand"
-                >
-                  <span className="flex items-center gap-3">
-                    <ExternalLink aria-hidden="true" size={16} className="shrink-0 text-brand" />
-                    {source.label}
-                  </span>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    size={16}
-                    className="shrink-0 text-gray-300 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
-                  />
-                </a>
-              ))}
+              {HISTORY_SOURCES.map((source) => {
+                const isInternal = source.url.startsWith("/");
+                const SourceLink = isInternal ? Link : "a";
+                return (
+                  <SourceLink
+                    key={source.url}
+                    href={source.url}
+                    {...(isInternal
+                      ? {}
+                      : { target: "_blank" as const, rel: "noopener noreferrer" as const })}
+                    className="group flex items-center justify-between gap-3 border border-[#e7e5df] bg-white p-4 text-sm text-charcoal transition-colors hover:border-brand hover:text-brand"
+                  >
+                    <span className="flex items-center gap-3">
+                      {isInternal ? (
+                        <ArrowRight aria-hidden="true" size={16} className="shrink-0 text-brand" />
+                      ) : (
+                        <ExternalLink aria-hidden="true" size={16} className="shrink-0 text-brand" />
+                      )}
+                      {source.label}
+                    </span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      size={16}
+                      className="shrink-0 text-gray-300 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
+                    />
+                  </SourceLink>
+                );
+              })}
             </div>
           </section>
         </div>

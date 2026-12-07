@@ -20,11 +20,9 @@ function firstLetter(label: string) {
 }
 
 function LinkCard({ link }: { link: QuickLink }) {
-  const external = Boolean(link.external);
   return (
-    <a
+    <Link
       href={link.href}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className="group flex min-h-[136px] flex-col justify-between rounded-lg border border-line bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand hover:shadow-[0_12px_30px_rgba(35,54,35,0.08)]"
     >
       <div>
@@ -41,7 +39,7 @@ function LinkCard({ link }: { link: QuickLink }) {
         size={16}
         className="mt-4 text-brand transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
       />
-    </a>
+    </Link>
   );
 }
 
@@ -70,7 +68,7 @@ export default async function QuickLinksPage({ searchParams }: QuickLinksPagePro
           </h1>
           <p className="max-w-2xl leading-relaxed text-ink-soft">
             New visitor? Search or jump by letter to open any page, office or service on the
-            University of Swat portal. External links open the official university website.
+            University of Swat portal.
           </p>
         </div>
 

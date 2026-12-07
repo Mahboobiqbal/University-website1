@@ -54,8 +54,6 @@ export const ResearchSection = () => {
             <motion.div key={card.id} variants={cardVariants}>
               <Link
                 href={card.href}
-                target={card.external ? "_blank" : undefined}
-                rel={card.external ? "noopener noreferrer" : undefined}
                 className="surface-card card-hover group flex h-full flex-col overflow-hidden"
               >
                 <div className="home-media relative aspect-[4/3] rounded-none">

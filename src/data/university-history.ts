@@ -165,11 +165,11 @@ export const REGISTRARS = [
 export const HISTORY_SOURCES = [
   {
     label: "University of Swat — About University (official history)",
-    url: "https://uswat.edu.pk/about-university",
+    url: "/about",
   },
   {
     label: "University of Swat — Vice Chancellor's Secretariat",
-    url: "https://uswat.edu.pk/vc-office",
+    url: "/vice-chancellor",
   },
   {
     label: "Higher Education Commission — University of Swat",

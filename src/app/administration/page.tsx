@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { InnerPageLayout } from "@/components/layout/inner-page-layout";
 import { NAVIGATION } from "@/data/navigation";
 
@@ -29,30 +29,21 @@ export default function AdministrationPage() {
             <section key={column.heading} className="border-t-2 border-brand pt-5">
               <h2 className="mb-4 text-xl font-medium text-charcoal">{column.heading}</h2>
               <ul className="divide-y divide-gray-200">
-                {column.links.map((item) => {
-                  const external = "external" in item && item.external;
-                  return (
-                    <li key={item.label}>
-                      <Link
-                        href={item.href}
-                        target={external ? "_blank" : undefined}
-                        rel={external ? "noopener noreferrer" : undefined}
-                        className="group flex items-center justify-between gap-3 py-3 text-sm text-gray-700 transition-colors hover:text-brand"
-                      >
-                        {item.label}
-                        {external ? (
-                          <ArrowUpRight aria-hidden="true" size={15} className="shrink-0" />
-                        ) : (
-                          <ArrowRight
-                            aria-hidden="true"
-                            size={15}
-                            className="shrink-0 text-brand transition-transform group-hover:translate-x-1"
-                          />
-                        )}
-                      </Link>
-                    </li>
-                  );
-                })}
+                {column.links.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      className="group flex items-center justify-between gap-3 py-3 text-sm text-gray-700 transition-colors hover:text-brand"
+                    >
+                      {item.label}
+                      <ArrowRight
+                        aria-hidden="true"
+                        size={15}
+                        className="shrink-0 text-brand transition-transform group-hover:translate-x-1"
+                      />
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </section>
           ))}

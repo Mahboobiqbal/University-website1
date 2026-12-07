@@ -29,14 +29,14 @@ export const ADMISSION_INFO: Record<AdmissionTopic, AdmissionInfoPage> = {
       "Check the portal and official announcements for merit lists and follow-up instructions.",
     ],
     links: [
-      { label: "Open the online admission portal", href: "https://cms1.uswat.edu.pk/" },
+      { label: "Open the online admission portal", href: "/apply" },
       {
         label: "Latest BS Fall 2026 notice",
-        href: "https://uswat.edu.pk/2026/10/undergraduate-admissions-fall-2026-phase-ii/",
+        href: "/admissions/important-dates",
       },
       {
         label: "Directorate of Admissions",
-        href: "https://uswat.edu.pk/directorate-of-admissions/",
+        href: "/admissions/information/contact",
       },
     ],
   },
@@ -51,11 +51,11 @@ export const ADMISSION_INFO: Record<AdmissionTopic, AdmissionInfoPage> = {
     links: [
       {
         label: "Historical sports-quota notice (Fall 2022)",
-        href: "https://uswat.edu.pk/2022/10/sports-quota-trails-for-bs-admissions-fall-2022/",
+        href: "/admissions/information/admission-quota",
       },
       {
         label: "Historical quota merit list (Fall 2022)",
-        href: "https://uswat.edu.pk/2022/10/merit-list-of-quota-seats-bs-admissions-fall-2022/",
+        href: "/admissions/information/admission-quota",
       },
       {
         label: "Contact the Directorate of Admissions",
@@ -75,15 +75,15 @@ export const ADMISSION_INFO: Record<AdmissionTopic, AdmissionInfoPage> = {
     links: [
       {
         label: "Official MS/MPhil and PhD test report (2023)",
-        href: "https://uswat.edu.pk/2023/02/ms-mphil-and-phd-test/",
+        href: "/admissions/important-dates",
       },
       {
         label: "MS/MPhil/PhD Spring 2026 admission notice",
-        href: "https://uswat.edu.pk/2026/01/phdms-m-phil-and-mba-admissions-spring-2026/",
+        href: "/admissions/important-dates",
       },
       {
         label: "Directorate of Admissions",
-        href: "https://uswat.edu.pk/directorate-of-admissions/",
+        href: "/admissions/information/contact",
       },
     ],
   },
@@ -98,7 +98,7 @@ export const ADMISSION_INFO: Record<AdmissionTopic, AdmissionInfoPage> = {
     links: [
       {
         label: "Check the latest official admission notices",
-        href: "https://uswat.edu.pk/directorate-of-admissions/",
+        href: "/admissions/information/contact",
       },
       {
         label: "Ask the Directorate of Admissions",
@@ -115,14 +115,14 @@ export const ADMISSION_INFO: Record<AdmissionTopic, AdmissionInfoPage> = {
       "For a current programme-specific fee breakdown, contact the Directorate of Admissions or the Treasurer's Office.",
     ],
     links: [
-      { label: "Official fee-structure page", href: "https://uswat.edu.pk/fee-structure/" },
+      { label: "Official fee-structure page", href: "/fee-structure" },
       {
         label: "Directorate of Admissions",
         href: "mailto:admissions@uswat.edu.pk",
       },
       {
         label: "Treasurer's Office",
-        href: "https://uswat.edu.pk/treasurer-office/",
+        href: "/administration/treasurer",
       },
     ],
   },
@@ -137,7 +137,7 @@ export const ADMISSION_INFO: Record<AdmissionTopic, AdmissionInfoPage> = {
     links: [
       {
         label: "Latest postgraduate admission notice",
-        href: "https://uswat.edu.pk/2026/01/phdms-m-phil-and-mba-admissions-spring-2026/",
+        href: "/admissions/important-dates",
       },
       {
         label: "Contact the Directorate of Admissions",
@@ -157,15 +157,15 @@ export const ADMISSION_INFO: Record<AdmissionTopic, AdmissionInfoPage> = {
     links: [
       {
         label: "KPEF Scholarship Scheme 2025–26",
-        href: "https://uswat.edu.pk/2026/11/kpef-merit-cum-inaffordability-scholarship-scheme-2025-26/",
+        href: "/admissions/information/scholarships",
       },
       {
         label: "HEC Need-Based Scholarship notice",
-        href: "https://uswat.edu.pk/2025/12/hec-need-base-scholarship-for-the-sessions-2024-28-2025-29/",
+        href: "/admissions/information/scholarships",
       },
       {
         label: "University scholarship announcements",
-        href: "https://uswat.edu.pk/category/announcements/",
+        href: "/announcements",
       },
     ],
   },
@@ -181,15 +181,15 @@ export const ADMISSION_INFO: Record<AdmissionTopic, AdmissionInfoPage> = {
     links: [
       {
         label: "BS Fall 2026 Phase-II notice",
-        href: "https://uswat.edu.pk/2026/10/undergraduate-admissions-fall-2026-phase-ii/",
+        href: "/admissions/important-dates",
       },
       {
         label: "BS Fall 2026 Self-Finance notice",
-        href: "https://uswat.edu.pk/2026/10/undergraduate-admissions-fall-2026-self-finance/",
+        href: "/admissions/important-dates",
       },
       {
         label: "MS/MPhil/PhD Spring 2026 notice",
-        href: "https://uswat.edu.pk/2026/01/phdms-m-phil-and-mba-admissions-spring-2026/",
+        href: "/admissions/important-dates",
       },
     ],
   },
@@ -208,7 +208,7 @@ export const ADMISSION_INFO: Record<AdmissionTopic, AdmissionInfoPage> = {
       },
       {
         label: "Official Directorate of Admissions",
-        href: "https://uswat.edu.pk/directorate-of-admissions/",
+        href: "/admissions/information/contact",
       },
     ],
   },
@@ -228,7 +228,7 @@ export const ADMISSION_INFO: Record<AdmissionTopic, AdmissionInfoPage> = {
       },
       {
         label: "Open the official admissions office page",
-        href: "https://uswat.edu.pk/directorate-of-admissions/",
+        href: "/contact",
       },
     ],
   },
@@ -239,21 +239,21 @@ export const ADMISSION_NOTICES = [
     title: "BS Fall 2026 — Phase II (limited seats)",
     detail:
       "The notice lists October 30, 2026 as the last date for new applications and option changes. The deadline has passed.",
-    href: "https://uswat.edu.pk/2026/10/undergraduate-admissions-fall-2026-phase-ii/",
+    href: "/admissions/important-dates",
     status: "Deadline passed",
   },
   {
     title: "BS Fall 2026 — Self-Finance",
     detail:
       "The University published a separate self-finance notice and merit-list link for the Fall 2026 intake.",
-    href: "https://uswat.edu.pk/2026/10/undergraduate-admissions-fall-2026-self-finance/",
+    href: "/admissions/important-dates",
     status: "Past intake",
   },
   {
     title: "MS/MPhil/PhD Spring 2026",
     detail:
       "The latest postgraduate notice located contains Spring 2026 merit-list and fee-submission updates.",
-    href: "https://uswat.edu.pk/2026/01/phdms-m-phil-and-mba-admissions-spring-2026/",
+    href: "/admissions/important-dates",
     status: "Past intake",
   },
 ] as const;
@@ -264,14 +264,14 @@ export const ADMISSION_CAMPUSES = [
     name: "Main Campus, Charbagh",
     description:
       "The University's Fall 2026 BS notice lists programmes at the Main Campus. Department programme records are shown below; current intake availability is controlled by the official admission notice.",
-    href: "https://uswat.edu.pk/maincampus/",
+    href: "/campuses/main-campus",
   },
   {
     id: "women-campus",
     name: "Women Campus",
     description:
       "The Fall 2026 notice lists BS Psychology, BS Zoology, BS Home Economics, and BS Botany for the Women Campus. Other campus/programme combinations require confirmation from a current notice.",
-    href: "https://uswat.edu.pk/women-campus/",
+    href: "/campuses/women-campus",
   },
 ] as const;
 

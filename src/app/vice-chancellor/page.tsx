@@ -48,14 +48,12 @@ export default function ViceChancellorPage() {
                 through the official website.
               </p>
               <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
-                <a
-                  href="https://uswat.edu.pk/vice-chancellors-message-2/"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/contact"
                   className="inline-flex w-fit items-center gap-2 text-sm font-medium text-brand transition-colors hover:text-brand-hover"
                 >
-                  Read the official message <ArrowUpRight aria-hidden="true" size={16} />
-                </a>
+                  Contact the University <ArrowUpRight aria-hidden="true" size={16} />
+                </Link>
                 <Link
                   href="/history"
                   className="inline-flex w-fit items-center gap-2 text-sm font-medium text-brand transition-colors hover:text-brand-hover"

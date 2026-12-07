@@ -86,14 +86,12 @@ export default function ContactPage() {
                 <MapPin aria-hidden="true" size={18} className="mt-0.5 shrink-0" />
                 Khyber Pakhtunkhwa, Pakistan
               </p>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=University+of+Swat+Charbagh"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/campus-map"
                 className="mt-7 inline-flex items-center gap-2 text-sm font-medium text-white transition-colors hover:text-white/70"
               >
-                View campus location <ArrowUpRight aria-hidden="true" size={16} />
-              </a>
+                View campus map <ArrowUpRight aria-hidden="true" size={16} />
+              </Link>
             </div>
             <Link
               href="/departments"

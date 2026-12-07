@@ -4,7 +4,7 @@ import * as React from "react";
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Menu,
@@ -51,36 +51,6 @@ interface MegaContent {
 }
 
 type NavItem = { label: string; href: string; mega?: MegaContent };
-
-type SearchSuggestion = {
-  title: string;
-  href: string;
-  category: string;
-  description: string;
-};
-
-function isSearchSuggestionResponse(
-  value: unknown
-): value is { results: SearchSuggestion[] } {
-  if (!value || typeof value !== "object" || !("results" in value)) return false;
-  const { results } = value;
-  return (
-    Array.isArray(results) &&
-    results.every(
-      (item) =>
-        item &&
-        typeof item === "object" &&
-        "title" in item &&
-        typeof item.title === "string" &&
-        "href" in item &&
-        typeof item.href === "string" &&
-        "category" in item &&
-        typeof item.category === "string" &&
-        "description" in item &&
-        typeof item.description === "string"
-    )
-  );
-}
 
 function UniversityWordmark({
   drawer = false,
@@ -143,29 +113,19 @@ function isNavActive(item: NavItem, pathname?: string | null): boolean {
   return false;
 }
 
-function useSafeRouter() {
-  try {
-    return useRouter();
-  } catch {
-    return null;
-  }
+function openCommandPalette() {
+  window.dispatchEvent(new CustomEvent("uos:open-command-palette"));
 }
 
 export const Header = () => {
   const rawPathname = usePathname();
   const pathname = rawPathname ?? "";
-  const router = useSafeRouter();
   const { language, setLanguage } = useLanguage();
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [searchSuggestions, setSearchSuggestions] = useState<SearchSuggestion[]>([]);
-  const [searchSuggestionError, setSearchSuggestionError] = useState("");
-  const searchTriggerRef = useRef<HTMLButtonElement | null>(null);
   const [langOpen, setLangOpen] = useState(false);
   const [userOpen, setUserOpen] = useState(false);
   const highContrast = React.useSyncExternalStore<boolean>(
@@ -200,79 +160,6 @@ export const Header = () => {
   useEffect(() => () => cancelMegaMenuClose(), [cancelMegaMenuClose]);
 
   useEffect(() => {
-    const query = searchQuery.trim();
-    if (!searchOpen || !query) {
-      return;
-    }
-
-    const controller = new AbortController();
-
-    const timer = setTimeout(() => {
-      fetch(`/api/search?q=${encodeURIComponent(query)}`, { signal: controller.signal })
-        .then(async (response) => {
-          if (!response.ok) {
-            throw new Error(`Search suggestions request failed (${response.status}).`);
-          }
-          const payload: unknown = await response.json();
-          if (!isSearchSuggestionResponse(payload)) {
-            throw new Error("Search suggestions response had an invalid format.");
-          }
-          if (controller.signal.aborted) return;
-          setSearchSuggestions(payload.results);
-        })
-        .catch((error: unknown) => {
-          if (controller.signal.aborted) return;
-          console.error("Search suggestions request failed:", error);
-          setSearchSuggestionError(
-            "Suggestions are unavailable. Press Enter to search all site content."
-          );
-        });
-    }, 160);
-
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, [searchOpen, searchQuery]);
-
-  const restoreSearchFocus = React.useCallback(() => {
-    const stored = searchTriggerRef.current;
-    const trigger =
-      stored && document.contains(stored)
-        ? stored
-        : document.querySelector<HTMLButtonElement>('button[aria-label="Open search"]');
-    trigger?.focus();
-  }, []);
-
-  const closeSearch = React.useCallback(() => {
-    setSearchOpen(false);
-    setSearchSuggestions([]);
-    setSearchSuggestionError("");
-    restoreSearchFocus();
-  }, [restoreSearchFocus]);
-
-  const openSearch = (trigger?: HTMLButtonElement) => {
-    if (trigger) searchTriggerRef.current = trigger;
-    setSearchQuery("");
-    setSearchSuggestions([]);
-    setSearchSuggestionError("");
-    setSearchOpen(true);
-  };
-
-  const handleSearchSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const query = searchQuery.trim();
-    setSearchOpen(false);
-    const target = query ? `/search?q=${encodeURIComponent(query)}` : "/search";
-    if (router) {
-      router.push(target);
-    } else if (typeof window !== "undefined") {
-      window.location.assign(target);
-    }
-    restoreSearchFocus();
-  };
-
-  useEffect(() => {
     const updateScrollState = () => setScrolled(window.scrollY > 50);
     updateScrollState();
     window.addEventListener("scroll", updateScrollState, { passive: true });
@@ -305,7 +192,6 @@ export const Header = () => {
         setOpenMenu(null);
         setLangOpen(false);
         setUserOpen(false);
-        if (searchOpen) closeSearch();
         setMobileOpen(false);
       }
     };
@@ -315,7 +201,7 @@ export const Header = () => {
       document.removeEventListener("mousedown", onOutside);
       document.removeEventListener("keydown", onKey);
     };
-  }, [closeSearch, searchOpen]);
+  }, []);
 
   const [prevPathname, setPrevPathname] = useState(pathname);
   if (prevPathname !== pathname) {
@@ -571,9 +457,8 @@ export const Header = () => {
 
                 <button
                   type="button"
-                  onClick={(event) => openSearch(event.currentTarget)}
+                  onClick={() => openCommandPalette()}
                   aria-label={t(language, "Open search")}
-                  aria-expanded={searchOpen}
                   className={cn(
                     "hidden h-12 items-center justify-center border-l px-4 transition-colors duration-200 hover:text-brand xl:inline-flex",
                     atHeroTop ? "border-white/20 text-white/90" : "border-gray-200 text-charcoal"
@@ -620,17 +505,16 @@ export const Header = () => {
                         className="absolute right-0 top-full mt-3 w-48 rounded-lg border border-gray-100 bg-white p-2 text-charcoal shadow-xl"
                       >
                         {NAVIGATION.topBar.actions.slice(1).map((item) => (
-                          <a
+                          <Link
                             key={item.label}
                             href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            onClick={() => setUserOpen(false)}
                             className="block rounded-md px-3 py-2 text-[13px] text-gray-700 transition-colors hover:bg-gray-50"
                             onMouseEnter={(e) => { e.currentTarget.style.color = "var(--brand)"; }}
                             onMouseLeave={(e) => { e.currentTarget.style.color = ""; }}
                           >
                             {t(language, item.label)}
-                          </a>
+                          </Link>
                         ))}
                       </motion.div>
                     )}
@@ -639,9 +523,8 @@ export const Header = () => {
 
                 <button
                   type="button"
-                  onClick={(event) => openSearch(event.currentTarget)}
+                  onClick={() => openCommandPalette()}
                   aria-label={t(language, "Open search")}
-                  aria-expanded={searchOpen}
                   className={cn(
                     "inline-flex items-center justify-center rounded-md p-2 transition-colors hover:text-brand xl:hidden",
                     atHeroTop ? "text-white" : "text-charcoal"
@@ -678,110 +561,6 @@ export const Header = () => {
             onMouseEnter={cancelMegaMenuClose}
             onMouseLeave={scheduleMegaMenuClose}
           />
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence>
-        {searchOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] bg-green/95 backdrop-blur-sm flex flex-col"
-          >
-            <div className="flex items-center justify-between px-6 lg:px-10 py-5 border-b border-white/15">
-              <span className="text-xs uppercase tracking-widest text-white/60">{t(language, "Search")}</span>
-              <button
-                type="button"
-                onClick={closeSearch}
-                aria-label={t(language, "Close search")}
-                className="inline-flex items-center justify-center rounded-md text-white transition-colors hover:text-white/80"
-              >
-                <X size={24} strokeWidth={ICON_STROKE} />
-              </button>
-            </div>
-            <form
-              onSubmit={handleSearchSubmit}
-              action="/search"
-              method="GET"
-              role="search"
-              className="flex-1 px-6 lg:px-10 pt-10"
-            >
-              <label htmlFor="header-search-input" className="sr-only">
-                {t(language, "Search keywords")}
-              </label>
-              <div className="flex max-w-3xl items-center gap-4 border-b border-white/30 pb-4 focus-within:border-white">
-                <Search aria-hidden="true" size={28} strokeWidth={ICON_STROKE} className="shrink-0 text-white/60" />
-                <input
-                  id="header-search-input"
-                  name="q"
-                  type="search"
-                  value={searchQuery}
-                  onChange={(event) => {
-                    setSearchSuggestions([]);
-                    setSearchSuggestionError("");
-                    setSearchQuery(event.target.value);
-                  }}
-                  placeholder={t(language, "What are you looking for?")}
-                  autoComplete="off"
-                  autoFocus
-                  aria-autocomplete="list"
-                  aria-controls={searchSuggestions.length > 0 ? "header-search-suggestions" : undefined}
-                  className="min-w-0 flex-1 bg-transparent text-2xl font-light text-white placeholder-white/40 outline-none lg:text-4xl"
-                />
-                <button
-                  type="submit"
-                  aria-label={t(language, "Submit search")}
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  <ArrowRight size={26} strokeWidth={ICON_STROKE} />
-                </button>
-              </div>
-              <p className="mt-4 max-w-3xl text-sm text-white/50">
-                {t(language, "Search all University of Swat content, or press Enter to view all results.")}
-              </p>
-              {searchSuggestionError && (
-                <p role="status" className="mt-4 max-w-3xl text-sm text-amber-200">
-                  {searchSuggestionError}
-                </p>
-              )}
-              {searchSuggestions.length > 0 && (
-                <div
-                  id="header-search-suggestions"
-                  role="listbox"
-                  aria-label={t(language, "Search suggestions")}
-                  className="mt-6 max-w-3xl border-t border-white/15"
-                >
-                  {searchSuggestions.map((suggestion) => (
-                    <Link
-                      key={`${suggestion.category}-${suggestion.href}-${suggestion.title}`}
-                      href={suggestion.href}
-                      role="option"
-                      onClick={() => setSearchOpen(false)}
-                      className="group flex items-center justify-between gap-5 border-b border-white/15 py-3.5 text-white"
-                    >
-                      <span className="min-w-0">
-                        <span className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-white/50">
-                          {t(language, suggestion.category)}
-                        </span>
-                        <span className="block truncate text-base font-light group-hover:text-white/80 lg:text-lg">
-                          {suggestion.title}
-                        </span>
-                        <span className="mt-1 block truncate text-xs text-white/55">
-                          {suggestion.description}
-                        </span>
-                      </span>
-                      <ArrowRight
-                        aria-hidden="true"
-                        size={18}
-                        className="shrink-0 text-white/50 transition-transform group-hover:translate-x-1 group-hover:text-white"
-                      />
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </form>
-          </motion.div>
         )}
       </AnimatePresence>
 
@@ -895,15 +674,14 @@ export const Header = () => {
                 <div className="mt-6 border-t border-gray-100 pt-4">
                   <p className="mb-2 text-xs font-medium uppercase tracking-wider text-gray-400">{t(language, "Account")}</p>
                   {NAVIGATION.topBar.actions.slice(1).map((item) => (
-                    <a
+                    <Link
                       key={item.label}
                       href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      onClick={() => setMobileOpen(false)}
                       className="block py-2 text-sm text-gray-600 transition-colors hover:text-brand"
                     >
                       {t(language, item.label)}
-                    </a>
+                    </Link>
                   ))}
                 </div>
 
@@ -942,7 +720,7 @@ export const Header = () => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => { setMobileOpen(false); openSearch(); }}
+                    onClick={() => { setMobileOpen(false); openCommandPalette(); }}
                     className="inline-flex items-center gap-2 rounded-md border border-gray-200 px-3 py-2 text-sm text-charcoal"
                   >
                     <Search size={ICON_SIZE} strokeWidth={ICON_STROKE} />
@@ -960,8 +738,7 @@ export const Header = () => {
                   </button>
                   <Link
                     href={NAVIGATION.topBar.actions[0].href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    onClick={() => setMobileOpen(false)}
                     className="inline-flex items-center gap-2 rounded-md bg-brand px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
                   >
                     <GraduationCap size={ICON_SIZE} strokeWidth={ICON_STROKE} />

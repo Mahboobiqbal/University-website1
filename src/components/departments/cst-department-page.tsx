@@ -557,15 +557,13 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             ))}
-            <a
-              href={dept.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href={`/department/${dept.id ?? "computer-software-technology"}`}
               className="inline-flex items-center gap-2 rounded-full border border-pine/15 bg-white px-4 py-2 text-sm text-pine transition-colors hover:border-antique-gold"
             >
               Official department page
               <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -922,15 +920,13 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
                       </tbody>
                     </table>
                   </div>
-                  <a
-                    href="https://uswat.edu.pk/fee-structure/"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href="/fee-structure"
                     className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-oxblood hover:underline"
                   >
                     Official fee page
                     <ArrowUpRight className="h-3 w-3" />
-                  </a>
+                  </Link>
                 </details>
               )}
             </article>
@@ -1008,15 +1004,13 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
             <div className="rounded-[1.2rem] bg-cst-mist p-6">
               <p className="eyebrow text-oxblood">Office hours</p>
               <p className="mt-3 text-lg text-pine">{CST_CONTACT.hours}</p>
-              <a
-                href={CST_CONTACT.officialUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/department/computer-software-technology"
                 className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-pine transition-colors hover:text-oxblood"
               >
                 Official university page
                 <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
+              </Link>
             </div>
           </div>
         </Reveal>

@@ -35,8 +35,6 @@ export const QuickAccessSection = () => {
             <Link
               key={tile.label}
               href={tile.href}
-              target={tile.external ? "_blank" : undefined}
-              rel={tile.external ? "noopener noreferrer" : undefined}
               className="surface-card card-hover group flex items-center gap-4 p-4"
             >
               <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[14px] border border-line bg-paper">

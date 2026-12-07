@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, BookOpen, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, BookOpen } from "lucide-react";
 import { InnerPageLayout } from "@/components/layout/inner-page-layout";
 import {
   ADMISSION_NOTICES,
@@ -118,17 +118,14 @@ export default async function AdmissionProgramPage({ params, searchParams }: Pro
                 <ul className="mt-4 space-y-3">
                   {ADMISSION_NOTICES.map((notice) => (
                     <li key={notice.href}>
-                      <a
+                      <Link
                         href={notice.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className="inline-flex items-start gap-2 text-sm font-medium text-brand hover:underline"
                       >
-                        <ExternalLink aria-hidden="true" size={15} className="mt-0.5 shrink-0" />
                         <span>
                           {notice.title} <span className="text-gray-500">({notice.status})</span>
                         </span>
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -228,14 +225,12 @@ export default async function AdmissionProgramPage({ params, searchParams }: Pro
               Application dates in the notices may have passed. Check for a newer intake before
               starting an application.
             </p>
-            <a
-              href="https://cms1.uswat.edu.pk/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/apply"
               className="mt-5 inline-flex w-full items-center justify-center gap-2 bg-brand px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
             >
               Open admission portal <ArrowUpRight aria-hidden="true" size={16} />
-            </a>
+            </Link>
             <Link
               href="/admissions/information/fee-structure"
               className="mt-3 inline-flex w-full items-center justify-center border border-gray-300 bg-white px-4 py-3 text-sm font-medium text-charcoal transition-colors hover:border-brand hover:text-brand"

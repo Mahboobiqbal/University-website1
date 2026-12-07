@@ -445,7 +445,7 @@ export function Chatbot() {
       const data = await res.json();
       const assistantMessage: ChatMessage = {
         role: "assistant",
-        content: data.reply || "I am unable to answer this question right now. Please check uswat.edu.pk.",
+        content: data.reply || "I am unable to answer this question right now. Please check [Admissions](/admissions) or [Contact](/contact).",
       };
 
       setMessages((prev) => [...prev, assistantMessage]);
@@ -459,7 +459,7 @@ export function Chatbot() {
         {
           role: "assistant",
           content:
-            "We are experiencing a temporary connectivity issue. Please visit the **[University of Swat Admissions Portal](/admissions)** directly or verify on [uswat.edu.pk](https://uswat.edu.pk).",
+            "We are experiencing a temporary connectivity issue. Please visit the **[University of Swat Admissions Portal](/admissions)** or the [Contact directory](/contact).",
         },
       ]);
     } finally {

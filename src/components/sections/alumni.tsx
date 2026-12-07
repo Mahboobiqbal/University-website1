@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ALUMNI } from "@/data/home";
@@ -92,15 +93,13 @@ export const AlumniSection = () => {
                   {story.links && story.links.length > 0 && (
                     <div className="mt-3 flex flex-wrap gap-2">
                       {story.links.map((link) => (
-                        <a
+                        <Link
                           key={link.href}
                           href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
                           className="rounded-full border border-white/40 px-2.5 py-1 text-[11px] font-medium text-white transition-colors hover:bg-white hover:text-green"
                         >
-                          {link.label} ↗
-                        </a>
+                          {link.label}
+                        </Link>
                       ))}
                     </div>
                   )}

@@ -110,8 +110,6 @@ export const Footer = () => {
                       <li key={link.label}>
                         <Link
                           href={link.href}
-                          target={link.external ? "_blank" : undefined}
-                          rel={link.external ? "noopener noreferrer" : undefined}
                           className="text-[11px] leading-snug text-white/70 transition-colors hover:text-white"
                         >
                           {t(language, link.label)}
@@ -127,16 +125,14 @@ export const Footer = () => {
                   {FOOTER.social.map((social) => {
                     const Icon = SOCIAL_ICONS[social.icon] ?? FacebookIcon;
                     return (
-                      <a
+                      <Link
                         key={social.label}
                         href={social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         aria-label={social.label}
                         className="flex h-7 w-7 items-center justify-center rounded-md border border-white/20 text-white/75 transition-colors duration-300 hover:border-white/60 hover:bg-white/10 hover:text-white"
                       >
                         <Icon className="h-3.5 w-3.5" />
-                      </a>
+                      </Link>
                     );
                   })}
                 </div>

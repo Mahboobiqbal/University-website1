@@ -14,10 +14,8 @@ export const metadata = {
     "Public and private sector colleges affiliated with the University of Swat for undergraduate degree programmes across Swat, Shangla and Buner.",
 };
 
-const OFFICIAL_PUBLIC_LIST =
-  "https://uswat.edu.pk/public-sector-affiliated-colleges/";
-const OFFICIAL_PRIVATE_LIST =
-  "https://uswat.edu.pk/private-sector-affiliated-colleges/";
+const OFFICIAL_PUBLIC_LIST = "/affiliated-colleges#public";
+const OFFICIAL_PRIVATE_LIST = "/affiliated-colleges#private";
 
 const stats = [
   { label: "Public sector colleges", value: AFFILIATION_STATS.publicColleges },
@@ -91,15 +89,13 @@ function CollegeSection({
           <h2 className="text-2xl font-light text-charcoal sm:text-3xl">{title}</h2>
           <p className="mt-2 text-sm leading-relaxed text-gray-600">{description}</p>
         </div>
-        <a
+        <Link
           href={officialList}
-          target="_blank"
-          rel="noopener noreferrer"
           className="inline-flex items-center gap-2 text-sm font-medium text-brand transition-colors hover:text-brand-hover"
         >
           Official affiliation list
           <ArrowUpRight aria-hidden="true" size={15} />
-        </a>
+        </Link>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">

@@ -28,14 +28,12 @@ export default function NewsPage() {
               the full official update.
             </p>
           </div>
-          <a
-            href="https://uswat.edu.pk/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/announcements"
             className="inline-flex items-center gap-2 text-sm font-medium text-brand transition-colors hover:text-brand-hover"
           >
-            Official university website <ExternalLink aria-hidden="true" size={15} />
-          </a>
+            Official announcements <ArrowRight aria-hidden="true" size={15} />
+          </Link>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -70,15 +68,6 @@ export default function NewsPage() {
                   >
                     Read story <ArrowRight aria-hidden="true" size={15} />
                   </Link>
-                  <a
-                    href={article.officialHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Read official source for ${article.title}`}
-                    className="text-gray-500 transition-colors hover:text-brand"
-                  >
-                    <ExternalLink aria-hidden="true" size={16} />
-                  </a>
                 </div>
               </div>
             </article>

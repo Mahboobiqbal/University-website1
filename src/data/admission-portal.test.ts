@@ -27,7 +27,10 @@ describe("University of Swat admissions data", () => {
         expect(campus.id).not.toBe("shangla-campus");
         for (const group of campus.groups) {
           for (const programme of group.programmes) {
-            expect(programme.sourceUrl).toMatch(/^https:\/\/uswat\.edu\.pk\//);
+            expect(
+              programme.sourceUrl.startsWith("/") ||
+                programme.sourceUrl.startsWith("https://uswat.edu.pk/")
+            ).toBe(true);
             expect(programme.name).not.toMatch(/bahria|buet/i);
             expect(getProgramme(level, campus.id, programme.slug)?.programme.name).toBe(
               programme.name
