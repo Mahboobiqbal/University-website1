@@ -53,7 +53,7 @@ const viewport = { once: true, margin: "-80px" } as const;
 
 const CONTAINER = "mx-auto w-full max-w-[var(--site-max)] px-5 md:px-8";
 const SECTION_SCROLL =
-  "scroll-mt-[160px] sm:scroll-mt-[176px] xl:scroll-mt-[224px]";
+  "scroll-mt-[136px] sm:scroll-mt-[138px] xl:scroll-mt-[207px]";
 
 const formatFee = (amount: number) => `PKR ${amount.toLocaleString("en-PK")}`;
 
@@ -130,16 +130,33 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
   const [activeTab, setActiveTab] = React.useState<string>(CST_TABS[0].id);
 
   React.useEffect(() => {
+    const html = document.documentElement;
+    const body = document.body;
+    const previousHtmlOverflowX = html.style.overflowX;
+    const previousBodyOverflowX = body.style.overflowX;
+
+    html.style.overflowX = "clip";
+    body.style.overflowX = "clip";
+
+    return () => {
+      html.style.overflowX = previousHtmlOverflowX;
+      body.style.overflowX = previousBodyOverflowX;
+    };
+  }, []);
+
+  React.useEffect(() => {
     const updateActiveTab = () => {
       const marker = window.innerHeight * 0.35;
-      let current: string = CST_TABS[0].id;
-      for (const tab of CST_TABS) {
-        const element = document.getElementById(tab.id);
-        if (element && element.getBoundingClientRect().top <= marker) {
-          current = tab.id;
-        }
-      }
-      setActiveTab(current);
+      const current = CST_TABS.reduce<{ id: string; top: number }>(
+        (best, tab) => {
+          const element = document.getElementById(tab.id);
+          if (!element) return best;
+          const top = element.getBoundingClientRect().top;
+          return top <= marker && top > best.top ? { id: tab.id, top } : best;
+        },
+        { id: CST_TABS[0].id, top: Number.NEGATIVE_INFINITY }
+      );
+      setActiveTab(current.id);
     };
 
     updateActiveTab();
@@ -174,7 +191,7 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
   ];
 
   return (
-    <div className="cst-page page-header-space overflow-x-clip bg-cst-mist text-pine">
+    <div className="cst-page page-header-space bg-cst-mist text-pine">
       <div className="border-b border-pine/10 bg-white/70">
         <div className={cn(CONTAINER, "flex items-center gap-3 py-2.5")}>
           <Link
@@ -358,7 +375,7 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
       <nav
         aria-label="Department sections"
         data-no-btn-motion
-        className="sticky top-[96px] z-40 border-y border-pine/10 bg-cst-mist/95 backdrop-blur sm:top-[112px] xl:top-[160px]"
+        className="sticky top-[72px] z-40 border-y border-pine/10 bg-cst-mist/95 backdrop-blur sm:top-[74px] xl:top-[143px]"
       >
         <div
           className={cn(
@@ -594,36 +611,39 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
         id="faculty"
         className={cn(
           SECTION_SCROLL,
-          "relative overflow-hidden bg-[radial-gradient(ellipse_at_top,#134536_0%,#0a241c_42%,#06140f_100%)] py-16 text-white md:py-20"
+          "relative overflow-hidden bg-[linear-gradient(180deg,#fbf7ef_0%,#f0e5d4_100%)] py-16 text-pine md:py-20"
         )}
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-antique-gold/10 blur-3xl"
+          className="pointer-events-none absolute -left-24 top-12 h-72 w-72 rounded-full bg-oxblood/[0.07] blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-16 bottom-0 h-72 w-72 rounded-full bg-pine-soft/40 blur-3xl"
+          className="pointer-events-none absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-antique-gold/20 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-antique-gold/45 to-transparent"
+          className="pointer-events-none absolute inset-0 opacity-[0.18] [background-image:radial-gradient(rgba(110,26,36,0.18)_1px,transparent_1px)] [background-size:18px_18px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-oxblood/35 to-transparent"
         />
 
         <div className={cn(CONTAINER, "relative")}>
           <SectionHeading
-            dark
             large
             rule
             eyebrow="Faculty"
             title="Meet the faculty"
             action={
-              <span className="rounded-full border border-antique-gold/30 bg-white/5 px-4 py-2 text-sm text-gold-soft backdrop-blur-sm md:mb-1">
+              <span className="rounded-full border border-oxblood/20 bg-white/70 px-4 py-2 text-sm font-medium text-oxblood backdrop-blur-sm md:mb-1">
                 {orderedFaculty.length} profiles
               </span>
             }
           />
-          <p className="mt-4 max-w-2xl text-white/[0.72]">
+          <p className="mt-4 max-w-2xl text-cst-muted">
             Mentors and researchers shaping the department — open a portrait for
             interests, publications and contact details.
           </p>
@@ -643,101 +663,93 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
                   <Link
                     href={profileHref}
                     className={cn(
-                      "group relative flex h-full flex-col rounded-[1.6rem] border bg-[radial-gradient(ellipse_at_20%_0%,rgba(212,181,106,0.14),transparent_42%),linear-gradient(165deg,#143a2e,#0a241c_52%,#06140f)] p-[1.35rem] text-inherit shadow-[inset_0_1px_rgba(212,181,106,0.2),0_18px_40px_rgba(0,0,0,0.3)] transition duration-500 hover:-translate-y-1 hover:border-antique-gold/70 hover:shadow-[inset_0_1px_rgba(212,181,106,0.3),0_26px_52px_rgba(0,0,0,0.4),0_0_28px_rgba(212,181,106,0.14)]",
+                      "group relative flex h-full flex-col overflow-hidden rounded-[1.35rem] border bg-[#fffdf8] shadow-[0_18px_40px_-30px_rgba(62,20,24,0.45)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_26px_48px_-24px_rgba(62,20,24,0.4)]",
                       featured
-                        ? "border-antique-gold/[0.52] lg:grid lg:grid-cols-[auto_1fr] lg:items-center lg:gap-6 lg:px-[1.7rem] lg:py-[1.6rem]"
-                        : "border-antique-gold/[0.34]"
+                        ? "border-oxblood/30 hover:border-oxblood/55 lg:grid lg:grid-cols-[15.5rem_1fr] lg:items-stretch"
+                        : "border-pine/10 hover:border-oxblood/35"
                     )}
                   >
                     <span
                       aria-hidden="true"
-                      className="absolute right-[1.05rem] top-[0.95rem] font-display text-[0.9rem] font-semibold tracking-[-0.02em] text-gold-soft/70"
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
+                      className="absolute inset-x-0 top-0 z-10 h-[3px] bg-[linear-gradient(90deg,#6e1a24_0%,#d4b56a_100%)]"
+                    />
 
                     <div
                       className={cn(
-                        "flex flex-col items-center gap-4 text-center",
-                        featured && "lg:min-w-[13.5rem]"
+                        "relative w-full overflow-hidden bg-[linear-gradient(145deg,#e8ddcd,#d9c9b4)]",
+                        featured
+                          ? "aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[19rem]"
+                          : "aspect-[5/4]"
                       )}
                     >
-                      <div
-                        className={cn(
-                          "relative h-[8.75rem] w-[8.75rem] shrink-0",
-                          featured && "lg:h-[10.5rem] lg:w-[10.5rem]"
-                        )}
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-0 rounded-full border-[1.5px] border-antique-gold/70 shadow-[0_0_0_6px_rgba(6,26,20,0.35)] transition duration-500 group-hover:border-antique-gold group-hover:shadow-[0_0_0_7px_rgba(212,181,106,0.12),0_0_24px_rgba(212,181,106,0.22)]"
+                      {member.image ? (
+                        <Image
+                          src={member.image}
+                          alt={member.name}
+                          fill
+                          sizes={
+                            featured
+                              ? "(max-width: 1024px) 100vw, 248px"
+                              : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                          }
+                          className="object-cover object-[center_16%] transition duration-700 group-hover:scale-[1.04]"
                         />
-                        <span
-                          aria-hidden="true"
-                          className="absolute inset-[0.42rem] rounded-full border border-gold-soft/45 opacity-85"
-                        />
-                        <div className="absolute inset-[0.7rem] overflow-hidden rounded-full bg-[radial-gradient(circle_at_50%_30%,#e8efea,#c5d4cb_70%)] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.2)]">
-                          {member.image ? (
-                            <Image
-                              src={member.image}
-                              alt={member.name}
-                              fill
-                              sizes="168px"
-                              className="object-cover object-[center_18%] transition-transform duration-700 group-hover:scale-105"
-                            />
-                          ) : (
-                            <div className="flex h-full items-center justify-center bg-[linear-gradient(145deg,#061a14,#0f3328)] font-display text-2xl text-gold-soft">
-                              {member.name.charAt(0)}
-                            </div>
-                          )}
+                      ) : (
+                        <div className="flex h-full items-center justify-center bg-[linear-gradient(145deg,#f2e7d7,#dccab4)] font-display text-4xl text-oxblood/70">
+                          {member.name.charAt(0)}
                         </div>
-                      </div>
-
-                      <div className="flex w-full flex-col items-center gap-[0.35rem]">
-                        <p className="max-w-full truncate rounded-full border border-antique-gold/40 bg-antique-gold/[0.12] px-[0.72rem] py-[0.28rem] text-[0.64rem] font-semibold uppercase tracking-[0.08em] text-gold-soft">
-                          {focus}
-                        </p>
-                        <h3
-                          className={cn(
-                            "font-display text-[1.22rem] font-semibold leading-[1.2] text-white",
-                            featured && "lg:text-[1.55rem]"
-                          )}
-                        >
-                          {member.name}
-                        </h3>
-                        <p className="max-w-[28ch] text-[0.82rem] leading-[1.4] text-white/[0.72]">
-                          {member.title} · Computer &amp; Software Technology
-                        </p>
-                      </div>
+                      )}
+                      <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(6,26,20,0.2)_100%)]" />
+                      {featured && (
+                        <span className="absolute left-4 top-4 rounded-full bg-oxblood px-3 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-white shadow-sm">
+                          Head of Department
+                        </span>
+                      )}
                     </div>
 
-                    <div
-                      className={cn(
-                        "mt-4 flex flex-1 flex-col gap-[0.85rem] border-t border-antique-gold/[0.18] pt-4",
-                        featured &&
-                          "lg:mt-0 lg:min-h-[12rem] lg:border-l lg:border-t-0 lg:py-[0.2rem] lg:pl-6 lg:pt-[0.2rem]"
-                      )}
-                    >
+                    <div className={cn("flex flex-1 flex-col p-5", featured && "lg:p-7")}>
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="rounded-full border border-oxblood/15 bg-oxblood/[0.06] px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.1em] text-oxblood">
+                          {focus}
+                        </span>
+                        <span className="font-display text-[0.78rem] font-semibold text-oxblood/35">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+                      <h3
+                        className={cn(
+                          "mt-3 font-display text-[1.3rem] font-semibold leading-[1.15] text-pine",
+                          featured && "lg:text-[1.7rem]"
+                        )}
+                      >
+                        {member.name}
+                      </h3>
+                      <p className="mt-1.5 text-[0.8rem] leading-[1.5] text-cst-muted">
+                        {member.title}
+                      </p>
+
                       {featured && member.biography?.[0] && (
-                        <p className="line-clamp-4 text-[0.92rem] leading-[1.55] text-white/[0.72]">
+                        <p className="mt-3 line-clamp-3 text-[0.9rem] leading-[1.6] text-cst-muted">
                           {member.biography.join(" ")}
                         </p>
                       )}
+
                       {featured &&
                         member.researchInterests &&
                         member.researchInterests.length > 0 && (
-                          <div className="flex flex-wrap gap-[0.4rem]">
-                            {member.researchInterests.slice(0, 4).map((interest) => (
+                          <div className="mt-4 flex flex-wrap gap-1.5">
+                            {member.researchInterests.slice(0, 3).map((interest) => (
                               <span
                                 key={interest}
-                                className="rounded-full border border-antique-gold/[0.28] bg-antique-gold/[0.09] px-[0.65rem] py-[0.26rem] text-[0.7rem] leading-[1.2] text-gold-soft"
+                                className="rounded-full border border-pine/10 bg-pine/[0.04] px-2.5 py-1 text-[0.66rem] leading-[1.2] text-pine/70"
                               >
                                 {interest}
                               </span>
                             ))}
                           </div>
                         )}
-                      <span className="mt-auto inline-flex w-fit items-center gap-[0.4rem] rounded-full border border-antique-gold/[0.42] bg-antique-gold/[0.14] px-[0.9rem] py-[0.48rem] text-[0.78rem] font-semibold tracking-[0.04em] text-gold-soft transition duration-300 group-hover:gap-[0.55rem] group-hover:border-antique-gold/75 group-hover:bg-antique-gold/25 group-hover:text-white">
+
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[0.78rem] font-semibold tracking-[0.03em] text-oxblood transition-all duration-300 group-hover:gap-2.5">
                         View profile
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </span>

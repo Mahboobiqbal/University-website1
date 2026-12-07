@@ -511,6 +511,15 @@
   .home-page {
     background-color: var(--surface);
     overflow-x: clip;
+    --green: #0a2f24;
+    --green-2: #134536;
+    --green-light: #1b5a45;
+  }
+
+  body:has(.home-page) {
+    --green: #0a2f24;
+    --green-2: #134536;
+    --green-light: #1b5a45;
   }
 
   .home-page .section-pad {

@@ -8,6 +8,7 @@ import {
   Mail,
   Microscope,
 } from "lucide-react";
+import { FacultySectionTabs } from "@/components/faculty/faculty-section-tabs";
 import { InnerPageLayout } from "@/components/layout/inner-page-layout";
 import {
   DEPARTMENTS,
@@ -48,16 +49,32 @@ export default async function FacultyProfilePage({ params }: Props) {
 
   const { department: dept, member: faculty } = profile;
   const initial = faculty.name.replace(/^(Dr\.|Prof\.|Mr\.|Ms\.|Mrs\.)\s*/i, "").charAt(0);
+  const sectionTabs = [
+    { id: "education", label: "Education" },
+    { id: "experience", label: "Experience" },
+    { id: "research-publications", label: "Research & Publications" },
+    { id: "academic-position", label: "Academic Position" },
+    ...(dept.vision
+      ? [{ id: "department-vision", label: "Department Vision" }]
+      : []),
+    ...(dept.mission
+      ? [{ id: "department-mission", label: "Department Mission" }]
+      : []),
+    ...(dept.programs.length > 0
+      ? [{ id: "academic-programs", label: "Academic Programs" }]
+      : []),
+  ];
 
   return (
     <InnerPageLayout
+      contentClassName="overflow-clip"
       breadcrumbs={[
         { label: "Home", href: "/" },
         { label: "Faculty", href: "/faculties" },
         { label: faculty.name },
       ]}
     >
-      <article className="overflow-hidden bg-white">
+      <article className="overflow-clip bg-white">
         <div className="px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
           <div className="grid gap-8 lg:grid-cols-[300px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)]">
             <aside>
@@ -157,170 +174,135 @@ export default async function FacultyProfilePage({ params }: Props) {
           </div>
         </div>
 
-        <div className="border-t border-gray-200">
-          <details className="group border-b border-gray-200">
-            <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-5 text-lg font-medium text-charcoal sm:px-8">
-              Education
-              <span className="text-brand transition-transform group-open:rotate-45">+</span>
-            </summary>
-            <div className="grid gap-5 px-5 pb-6 sm:grid-cols-2 sm:px-8">
-              {faculty.education?.length ? faculty.education.map((item) => (
-                <div key={`${item.degree}-${item.institution}`}>
-                  <h3 className="font-medium text-charcoal">{item.degree}</h3>
-                  <p className="mt-1 text-sm text-gray-600">{item.institution}</p>
-                  {item.year && <p className="mt-1 text-xs text-gray-500">{item.year}</p>}
+        <div>
+          <FacultySectionTabs
+            tabs={sectionTabs}
+            panels={{
+              education: (
+                <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                  {faculty.education?.length ? faculty.education.map((item) => (
+                    <div key={`${item.degree}-${item.institution}`}>
+                      <h3 className="font-medium text-charcoal">{item.degree}</h3>
+                      <p className="mt-1 text-sm text-gray-600">{item.institution}</p>
+                      {item.year && <p className="mt-1 text-xs text-gray-500">{item.year}</p>}
+                    </div>
+                  )) : (
+                    <p className="text-sm leading-relaxed text-gray-600">Educational qualifications have not been published in the available official profile data.</p>
+                  )}
                 </div>
-              )) : (
-                <p className="text-sm leading-relaxed text-gray-600">Educational qualifications have not been published in the available official profile data.</p>
-              )}
-            </div>
-          </details>
-
-          <details className="group border-b border-gray-200">
-            <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-5 text-lg font-medium text-charcoal sm:px-8">
-              Experience
-              <span className="text-brand transition-transform group-open:rotate-45">+</span>
-            </summary>
-            <div className="grid gap-5 px-5 pb-6 sm:grid-cols-2 sm:px-8">
-              {faculty.experience?.length ? faculty.experience.map((item) => (
-                <div key={`${item.role}-${item.organization}`}>
-                  <h3 className="font-medium text-charcoal">{item.role}</h3>
-                  <p className="mt-1 text-sm text-gray-600">{item.organization}</p>
-                  {item.period && <p className="mt-1 text-xs text-gray-500">{item.period}</p>}
+              ),
+              experience: (
+                <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                  {faculty.experience?.length ? faculty.experience.map((item) => (
+                    <div key={`${item.role}-${item.organization}`}>
+                      <h3 className="font-medium text-charcoal">{item.role}</h3>
+                      <p className="mt-1 text-sm text-gray-600">{item.organization}</p>
+                      {item.period && <p className="mt-1 text-xs text-gray-500">{item.period}</p>}
+                    </div>
+                  )) : (
+                    <p className="text-sm leading-relaxed text-gray-600">Professional experience has not been published in the available official profile data.</p>
+                  )}
                 </div>
-              )) : (
-                <p className="text-sm leading-relaxed text-gray-600">Professional experience has not been published in the available official profile data.</p>
-              )}
-            </div>
-          </details>
-
-          <details open className="group border-b border-gray-200">
-            <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-5 text-lg font-medium text-charcoal sm:px-8">
-              Research &amp; Publications
-              <span className="text-brand transition-transform group-open:rotate-45">+</span>
-            </summary>
-            <div className="grid gap-8 px-5 pb-6 sm:grid-cols-2 sm:px-8">
-              <section>
-                <h3 className="flex items-center gap-2 font-medium text-charcoal">
-                  <Microscope aria-hidden="true" size={17} className="text-brand" />
-                  Research interests
-                </h3>
-                {faculty.researchInterests?.length ? (
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {faculty.researchInterests.map((interest) => (
-                      <li
-                        key={interest}
-                        className="border border-gray-200 bg-[#f7f8f6] px-3 py-2 text-sm text-gray-700"
-                      >
-                        {interest}
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="mt-3 text-sm leading-relaxed text-gray-600">
-                    Research interests have not been published in the available official profile data.
-                  </p>
-                )}
-              </section>
-
-              <section>
-                <h3 className="font-medium text-charcoal">Selected publications</h3>
-                {faculty.publications?.length ? (
-                  <ul className="mt-3 space-y-3">
-                    {faculty.publications.map((publication) => (
-                      <li
-                        key={`${publication.title}-${publication.year ?? ""}`}
-                        className="border-l-2 border-brand pl-4 text-sm leading-relaxed text-gray-700"
-                      >
-                        {publication.url ? (
-                          <a
-                            href={publication.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-start gap-1 font-medium text-brand hover:underline"
+              ),
+              "research-publications": (
+                <div className="mt-5 grid gap-8 sm:grid-cols-2">
+                  <section>
+                    <h3 className="flex items-center gap-2 font-medium text-charcoal">
+                      <Microscope aria-hidden="true" size={17} className="text-brand" />
+                      Research interests
+                    </h3>
+                    {faculty.researchInterests?.length ? (
+                      <ul className="mt-3 flex flex-wrap gap-2">
+                        {faculty.researchInterests.map((interest) => (
+                          <li
+                            key={interest}
+                            className="border border-gray-200 bg-[#f7f8f6] px-3 py-2 text-sm text-gray-700"
                           >
-                            {publication.title}
-                            <ExternalLink aria-hidden="true" size={13} className="mt-1 shrink-0" />
-                          </a>
-                        ) : (
-                          <span className="font-medium text-charcoal">{publication.title}</span>
-                        )}
-                        {publication.journal && (
-                          <span className="block text-gray-600">{publication.journal}</span>
-                        )}
-                        {publication.year && (
-                          <span className="block text-xs text-gray-500">{publication.year}</span>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="mt-3 text-sm leading-relaxed text-gray-600">
-                    Publication records have not been published in the available official profile data.
-                  </p>
-                )}
-              </section>
-            </div>
-          </details>
+                            {interest}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="mt-3 text-sm leading-relaxed text-gray-600">
+                        Research interests have not been published in the available official profile data.
+                      </p>
+                    )}
+                  </section>
 
-          <details open className="group border-b border-gray-200">
-            <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-5 text-lg font-medium text-charcoal sm:px-8">
-              Academic Position
-              <span className="text-brand transition-transform group-open:rotate-45">+</span>
-            </summary>
-            <div className="grid gap-4 px-5 pb-6 sm:grid-cols-2 sm:px-8">
-              <div>
-                <p className="text-sm font-medium text-charcoal">{faculty.title}</p>
-                <p className="mt-1 text-sm text-gray-500">{dept.name}</p>
-              </div>
-              {faculty.email && (
-                <a href={`mailto:${faculty.email}`} className="text-sm text-brand hover:underline">
-                  {faculty.email}
-                </a>
-              )}
-            </div>
-          </details>
-
-          {dept.vision && (
-            <details className="group border-b border-gray-200">
-              <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-5 text-lg font-medium text-charcoal sm:px-8">
-                Department Vision
-                <span className="text-brand transition-transform group-open:rotate-45">+</span>
-              </summary>
-              <p className="px-5 pb-6 leading-relaxed text-gray-600 sm:px-8">{dept.vision}</p>
-            </details>
-          )}
-
-          {dept.mission && (
-            <details className="group border-b border-gray-200">
-              <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-5 text-lg font-medium text-charcoal sm:px-8">
-                Department Mission
-                <span className="text-brand transition-transform group-open:rotate-45">+</span>
-              </summary>
-              <p className="px-5 pb-6 leading-relaxed text-gray-600 sm:px-8">{dept.mission}</p>
-            </details>
-          )}
-
-          {dept.programs.length > 0 && (
-            <details className="group border-b border-gray-200">
-              <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-5 text-lg font-medium text-charcoal sm:px-8">
-                Academic Programs
-                <span className="text-brand transition-transform group-open:rotate-45">+</span>
-              </summary>
-              <div className="grid gap-2 px-5 pb-6 sm:grid-cols-2 sm:px-8">
-                {dept.programs.map((program) => (
-                  <Link
-                    key={program.name}
-                    href={`/programs?level=${program.level === "Undergraduate" ? "undergraduate" : program.level === "MS/MPhil" ? "ms-mphil" : "phd"}`}
-                    className="flex items-center justify-between gap-3 border border-gray-200 px-4 py-3 text-sm text-gray-700 hover:border-brand hover:text-brand"
-                  >
-                    <span>{program.name}</span>
-                    <span className="text-xs text-gray-400">{program.level}</span>
-                  </Link>
-                ))}
-              </div>
-            </details>
-          )}
+                  <section>
+                    <h3 className="font-medium text-charcoal">Selected publications</h3>
+                    {faculty.publications?.length ? (
+                      <ul className="mt-3 space-y-3">
+                        {faculty.publications.map((publication) => (
+                          <li
+                            key={`${publication.title}-${publication.year ?? ""}`}
+                            className="border-l-2 border-brand pl-4 text-sm leading-relaxed text-gray-700"
+                          >
+                            {publication.url ? (
+                              <a
+                                href={publication.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-start gap-1 font-medium text-brand hover:underline"
+                              >
+                                {publication.title}
+                                <ExternalLink aria-hidden="true" size={13} className="mt-1 shrink-0" />
+                              </a>
+                            ) : (
+                              <span className="font-medium text-charcoal">{publication.title}</span>
+                            )}
+                            {publication.journal && (
+                              <span className="block text-gray-600">{publication.journal}</span>
+                            )}
+                            {publication.year && (
+                              <span className="block text-xs text-gray-500">{publication.year}</span>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="mt-3 text-sm leading-relaxed text-gray-600">
+                        Publication records have not been published in the available official profile data.
+                      </p>
+                    )}
+                  </section>
+                </div>
+              ),
+              "academic-position": (
+                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <p className="text-sm font-medium text-charcoal">{faculty.title}</p>
+                    <p className="mt-1 text-sm text-gray-500">{dept.name}</p>
+                  </div>
+                  {faculty.email && (
+                    <a href={`mailto:${faculty.email}`} className="text-sm text-brand hover:underline">
+                      {faculty.email}
+                    </a>
+                  )}
+                </div>
+              ),
+              "department-vision": (
+                <p className="mt-4 leading-relaxed text-gray-600">{dept.vision}</p>
+              ),
+              "department-mission": (
+                <p className="mt-4 leading-relaxed text-gray-600">{dept.mission}</p>
+              ),
+              "academic-programs": (
+                <div className="mt-5 grid gap-2 sm:grid-cols-2">
+                  {dept.programs.map((program) => (
+                    <Link
+                      key={program.name}
+                      href={`/programs?level=${program.level === "Undergraduate" ? "undergraduate" : program.level === "MS/MPhil" ? "ms-mphil" : "phd"}`}
+                      className="flex items-center justify-between gap-3 border border-gray-200 px-4 py-3 text-sm text-gray-700 hover:border-brand hover:text-brand"
+                    >
+                      <span>{program.name}</span>
+                      <span className="text-xs text-gray-400">{program.level}</span>
+                    </Link>
+                  ))}
+                </div>
+              ),
+            }}
+          />
         </div>
       </article>
     </InnerPageLayout>
