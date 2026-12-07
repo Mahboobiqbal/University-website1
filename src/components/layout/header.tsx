@@ -363,7 +363,7 @@ export const Header = () => {
             atHeroTop ? "opacity-0" : "opacity-100"
           )}
         />
-        <div className="relative z-10 mx-auto flex w-full max-w-[var(--site-max)] items-stretch xl:h-[143px]">
+        <div className="relative z-10 flex w-full items-stretch xl:h-[143px]">
           <div
             className={cn(
               "flex shrink-0 items-center border-r pl-4 pr-4 transition-colors duration-500 sm:pl-6 sm:pr-6 xl:w-[285px] xl:justify-center xl:px-6",
@@ -459,7 +459,7 @@ export const Header = () => {
             </div>
 
             <div data-no-btn-motion className="header-bottom flex min-h-[72px] items-center justify-end gap-3 px-4 py-3 sm:px-6 xl:h-[85px] xl:min-h-0 xl:justify-between xl:px-6 2xl:px-6">
-              <nav className="hidden items-center gap-0 xl:flex 2xl:gap-0">
+              <nav className="hidden items-center gap-3 xl:flex 2xl:gap-5">
                 {navItems.map((item) => {
                   const active = isNavActive(item, pathname);
                   const isOpen = openMenu === item.label;
