@@ -29,15 +29,15 @@ Your primary role is to assist students, applicants, parents, researchers, and v
    - Main Campus: Charbagh, Swat (houses the principal faculties, Central Library and administration)
    - Women Campus: University of Swat Women Campus
 5. Fees & Financial Aid:
-   - Fee structures are published by the Directorate of Admissions; always verify the current schedule on uswat.edu.pk.
+   - Fee structures are published by the Directorate of Admissions; always verify the current schedule on /fee-structure.
    - Financial support is coordinated by the University Advancement & Financial Aid Office, including HEC need-based support and university loan schemes.
 6. Central Library:
    - The Central Library supports teaching and research with print and digital resources, including HEC National Digital Library access.
-   - See https://uswat.edu.pk/central-library-office/
-7. Contact Information (official contact list: https://uswat.edu.pk/contact-list/):
+   - See /library
+7. Contact Information (official contact list: /contact):
    - Main Office: University of Swat, Main Campus, Charbagh, Swat, KP, Pakistan
    - VC Office: +92-946-730510 | Admissions Office: +92-946-920809
-   - Official portal: uswat.edu.pk
+   - Official portal: this website
 
 Guidelines:
 - Maintain a warm, dignified, and professional tone suited for a university.
@@ -49,7 +49,7 @@ Guidelines:
   - [Campus Locations](/campuses)
   - [Contact Office](/contact)
   - [Vice Chancellor's Message](/vice-chancellor)
-- Remind users to verify critical dates, fee challans, and merit lists on the official University notice board (uswat.edu.pk).
+- Remind users to verify critical dates, fee challans, and merit lists on the official University notice board (/announcements).
 `.trim();
 
 // Local Knowledge Base Matcher for high-speed offline/fallback responses
@@ -104,7 +104,7 @@ Admissions at the University of Swat open biannually for **Fall** (major intake)
 - **PhD Programs**: 18 years of education (MS/MPhil with thesis) with minimum 3.0/4.0 CGPA plus GAT (Subject) or departmental test.
 
 #### 2. Application Procedure
-1. Visit the online admissions portal at **uswat.edu.pk**.
+1. Visit the online admissions portal at **/apply**.
 2. Select your desired campus (**Main Campus Charbagh** or **Women Sub-Campus**).
 3. Upload required academic certificates, CNIC/B-Form, and passport-size photographs.
 4. Deposit the application processing fee at designated bank branches using the generated challan.
@@ -210,7 +210,7 @@ The University of Swat follows an affordable public-sector fee structure. Becaus
 
 #### 1. Tuition & Semester Dues
 - Fee structures are published by the **Directorate of Admissions** for each study level (undergraduate, MS/MPhil and PhD).
-- Always confirm the current challan, due dates and payment method on uswat.edu.pk or with the Admissions Office (+92-946-920809).
+- Always confirm the current challan, due dates and payment method on /fee-structure or with the Admissions Office (+92-946-920809).
 
 #### 2. Financial Aid & Scholarships
 - The **University Advancement & Financial Aid Office** coordinates scholarships and financial support.
@@ -307,7 +307,6 @@ The **University of Swat Central Library** is located at the Main Campus, Charba
 - **Digital Library**: Access to the **HEC National Digital Library** and other online research resources.
 - **Research & Innovation (ORIC)**: Supports faculty and student research, innovation and collaboration.
 
-🔗 Official library page: https://uswat.edu.pk/central-library-office/
 🔗 [Central Library Page](/library) | [Research & ORIC](/research)`,
       suggestions: [
         "How can I access digital journals?",
@@ -367,9 +366,9 @@ The **University of Swat Central Library** is located at the Main Campus, Charba
   - Admissions Office: +92-946-920809
   - Controller of Examinations: +92-946-920831
   - Women Campus: +92-946-920867 / 920868
-  - Full directory: https://uswat.edu.pk/contact-list/
+  - Full directory: /contact
 - **Official Website**:
-  [uswat.edu.pk](https://uswat.edu.pk)
+  this website
 
 🔗 [Visit Contact & Directory Page](/contact) | [Administrative Offices](/administration)`,
       suggestions: [

@@ -17,7 +17,7 @@ const campuses = [
     description:
       "The main academic campus and administrative offices of the University of Swat are located in Charbagh, Swat.",
     image: "/class-picture.jpg",
-    href: "https://uswat.edu.pk/maincampus/",
+    href: "/campuses/main-campus",
   },
   {
     id: "women-campus",
@@ -27,7 +27,7 @@ const campuses = [
       "The Women Campus brings academic opportunities closer to women students in Swat. Check the university's official updates for current programs and facilities.",
     image:
       "/uos/campus-detail.jpg",
-    href: "https://uswat.edu.pk/women-campus/",
+    href: "/campuses/women-campus",
   },
 ];
 
@@ -81,8 +81,6 @@ export default function CampusesPage() {
                 )}
                 <Link
                   href={campus.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-brand transition-colors hover:text-brand-hover"
                 >
                   Official campus information

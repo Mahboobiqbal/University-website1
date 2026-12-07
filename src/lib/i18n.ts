@@ -608,6 +608,19 @@ export const URDU_DICTIONARY: Record<string, string> = {
   "Panel discussion at NCLCC 2026": "این سی ایل سی سی 2026 پینل مباحثہ",
   "Delegates at the conference": "کانفرنس میں وفود",
   "Address at the 3rd NCLCC 2026": "تیسری این سی ایل سی سی 2026 سے خطاب",
+
+  // Command palette search
+  "Search the University of Swat": "جامعہ سوات میں تلاش کریں",
+  "Search departments, programs, staff and services":
+    "شعبہ جات، پروگرام، عملہ اور خدمات تلاش کریں",
+  "Popular searches": "مقبول تلاشیں",
+  "Searching…": "تلاش جاری ہے…",
+  "No matching results": "کوئی مماثل نتیجہ نہیں",
+  "Try a different keyword, or press Enter to search all content.":
+    "کوئی اور لفظ آزمائیں، یا تمام مواد تلاش کرنے کے لیے Enter دبائیں۔",
+  results: "نتائج",
+  "View all results": "تمام نتائج دیکھیں",
+  Close: "بند کریں",
 };
 
 export function t(language: Language, english: string): string {

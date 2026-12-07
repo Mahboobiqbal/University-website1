@@ -1672,3 +1672,33 @@ header {
   letter-spacing: 0.14em;
   line-height: 1.4;
 }
+
+/* Keywords carried over from search results (see SearchHighlight) */
+.uos-search-highlight {
+  background: color-mix(in srgb, var(--gold) 35%, transparent);
+  color: inherit;
+  padding: 0 0.1em;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.high-contrast .uos-search-highlight {
+  background: color-mix(in srgb, var(--gold) 55%, transparent);
+  outline: 1px solid var(--gold);
+}
+
+/* Keywords carried over from search results (see SearchHighlight) */
+.uos-search-highlight {
+  background: color-mix(in srgb, var(--gold) 35%, transparent);
+  color: inherit;
+  padding: 0 0.1em;
+  border-radius: 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.high-contrast .uos-search-highlight {
+  background: color-mix(in srgb, var(--gold) 55%, transparent);
+  outline: 1px solid var(--gold);
+}

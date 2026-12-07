@@ -108,7 +108,7 @@ function womenCampusGroups(): ProgrammeGroup[] {
       makeProgramme(
         item.name,
         `women-campus-${item.departmentId}-${index + 1}`,
-        department?.sourceUrl ?? "https://uswat.edu.pk/women-campus/"
+        department?.sourceUrl ?? "/campuses/women-campus"
       )
     );
     grouped.set(groupName, group);

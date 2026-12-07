@@ -8,8 +8,7 @@ const services = [
 	{
 		title: "Campus Management System",
 		description: "Registration, student records and academic services.",
-		href: "https://cms1.uswat.edu.pk/",
-		external: true,
+		href: "/login",
 	},
 	{
 		title: "Examinations",
@@ -20,8 +19,7 @@ const services = [
 	{
 		title: "Scholarships",
 		description: "Merit and need-based scholarship opportunities.",
-		href: "https://uswat.edu.pk/category/announcements/",
-		external: true,
+		href: "/admissions/information/scholarships",
 	},
 	{
 		title: "Downloads",
@@ -47,7 +45,7 @@ export default function CurrentStudentsPage() {
 				<p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
 					Student services
 				</p>
-				<h1 className="mt-3 text-4xl font-light text-charcoal md:text-5xl">
+				<h1 className="mt-4 text-4xl font-light text-charcoal md:text-5xl">
 					Current Students
 				</h1>
 				<p className="mt-4 max-w-3xl leading-7 text-gray-600">
@@ -59,12 +57,6 @@ export default function CurrentStudentsPage() {
 						<Link
 							key={service.title}
 							href={service.href}
-							target={service.external ? "_blank" : undefined}
-							rel={
-								service.external
-									? "noopener noreferrer"
-									: undefined
-							}
 							className="group border border-[#e7e5df] bg-white p-6 transition-all hover:-translate-y-1 hover:border-brand hover:shadow-[0_14px_30px_rgba(35,54,35,.10)]"
 						>
 							<h2 className="text-lg font-medium text-charcoal group-hover:text-brand">

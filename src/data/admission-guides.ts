@@ -31,8 +31,8 @@ function makeGuide(topic: AdmissionTopic, title?: string): AdmissionGuide {
     title: title ?? info.title,
     intro: info.intro,
     officialUrl:
-      info.links.find((link) => link.href.startsWith("https://"))?.href ??
-      "https://uswat.edu.pk/directorate-of-admissions/",
+      info.links.find((link) => link.href.startsWith("/"))?.href ??
+      "/admissions/information/contact",
     sections: [{ heading: "University of Swat guidance", bullets: info.details }],
     links: info.links,
   };

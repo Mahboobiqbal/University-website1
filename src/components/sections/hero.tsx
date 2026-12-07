@@ -141,7 +141,7 @@ export const Hero = () => {
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
             aria-hidden="true"
             tabIndex={-1}
             onError={() => setVideoUnavailable(true)}
@@ -165,15 +165,13 @@ export const Hero = () => {
             const Icon = SOCIAL_ICONS[social.icon] || FacebookIcon;
             return (
               <li key={social.label}>
-                <a
+                <Link
                   href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   aria-label={social.label}
                   className="glass-icon-dark flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors hover:border-white hover:bg-white hover:text-green"
                 >
                   <Icon className="h-4 w-4" />
-                </a>
+                </Link>
               </li>
             );
           })}
@@ -241,15 +239,13 @@ export const Hero = () => {
                 const Icon = SOCIAL_ICONS[social.icon] || FacebookIcon;
                 return (
                   <li key={social.label}>
-                    <a
+                    <Link
                       href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       aria-label={social.label}
                       className="glass-icon-dark flex h-9 w-9 items-center justify-center rounded-full text-white transition-colors hover:border-white hover:bg-white hover:text-green"
                     >
                       <Icon className="h-3.5 w-3.5" />
-                    </a>
+                    </Link>
                   </li>
                 );
               })}

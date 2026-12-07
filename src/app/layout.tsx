@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import {
   Cormorant_Garamond,
   Manrope,
@@ -11,6 +12,8 @@ import { Footer } from "@/components/layout/footer";
 import { LanguageProvider } from "@/components/providers/language-provider";
 import { Chatbot } from "@/components/chat/chatbot";
 import { ColorSwitcher } from "@/components/ui/color-switcher";
+import { CommandPalette } from "@/components/search/command-palette";
+import { SearchHighlight } from "@/components/search/search-highlight";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-body",
@@ -87,6 +90,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <Chatbot />
           <ColorSwitcher />
+          <CommandPalette />
+          {/* useSearchParams needs a Suspense boundary on prerendered routes */}
+          <Suspense fallback={null}>
+            <SearchHighlight />
+          </Suspense>
         </LanguageProvider>
       </body>
     </html>
