@@ -76,8 +76,6 @@ export const LifeSection = () => {
         >
           <Link
             href={LIFE.button.href}
-            target="_blank"
-            rel="noopener noreferrer"
             className="btn-anim glass-button-light inline-flex h-11 items-center justify-center rounded-[var(--radius-control)] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-white hover:text-green"
           >
             {t(language, LIFE.button.label)}

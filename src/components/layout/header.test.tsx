@@ -59,43 +59,17 @@ describe("Header", () => {
     expect(screen.getByRole("link", { name: /VC Secretariat/ })).toBeInTheDocument();
   });
 
-  it("submits the header search to the search page with an encoded query", async () => {
+  it("opens the command palette when the search button is clicked", async () => {
     const user = userEvent.setup();
     renderHeader();
 
-    await user.click(screen.getAllByRole("button", { name: "Open search" })[0]);
-    await user.type(screen.getByRole("searchbox", { name: "Search keywords" }), "physics{Enter}");
-
-    expect(push).toHaveBeenCalledWith("/search?q=physics");
-  });
-
-  it("shows complaint suggestions while typing", async () => {
-    const user = userEvent.setup();
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => ({
-          results: [
-            {
-              title: "Submit a Complaint",
-              href: "/complaints",
-              category: "Student Support",
-              description: "Send a complaint to the relevant University office.",
-            },
-          ],
-        }),
-      })
-    );
-    renderHeader();
+    const handler = vi.fn();
+    window.addEventListener("uos:open-command-palette", handler);
 
     await user.click(screen.getAllByRole("button", { name: "Open search" })[0]);
-    await user.type(screen.getByRole("searchbox", { name: "Search keywords" }), "complaint");
 
-    expect(await screen.findByRole("option", { name: /Submit a Complaint/ })).toHaveAttribute(
-      "href",
-      "/complaints"
-    );
+    expect(handler).toHaveBeenCalledTimes(1);
+    window.removeEventListener("uos:open-command-palette", handler);
   });
 
   it("renders safely without throwing when pathname is null", () => {

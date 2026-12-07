@@ -45,14 +45,12 @@ export default function LibraryPage() {
                 Monday–Friday, 8:30 AM–4:30 PM
               </p>
             </div>
-            <a
-              href="https://uswat.edu.pk/central-library-office/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/contact"
               className="mt-10 inline-flex items-center gap-2 border-t border-white/20 pt-5 text-sm text-white/85 transition-colors hover:text-white"
             >
-              Library staff and official information <ArrowUpRight aria-hidden="true" size={16} />
-            </a>
+              Library staff and contact details <ArrowUpRight aria-hidden="true" size={16} />
+            </Link>
           </aside>
         </section>
         <section className="border-t border-gray-200 px-6 py-7 sm:px-10 lg:px-14">

@@ -33,6 +33,7 @@ import {
   VICE_CHANCELLORS,
 } from "@/data/university-history";
 import { getProgramDetails } from "@/data/program-details";
+import { stemQueryTerm } from "@/lib/search-query";
 
 export interface SiteSearchResult {
   title: string;
@@ -40,6 +41,18 @@ export interface SiteSearchResult {
   category: string;
   description: string;
   searchableText: string;
+  role?: string;
+}
+
+/** Index entry with normalized text precomputed once at load. */
+interface IndexedSearchResult extends SiteSearchResult {
+  normalizedTitle: string;
+  normalizedDescription: string;
+  normalizedContent: string;
+  compactTitle: string;
+  compactDescription: string;
+  compactContent: string;
+  compactCombined: string;
 }
 
 interface SearchOptions {
@@ -68,7 +81,7 @@ const PAGE_INDEX = [
   { title: "Programs", href: "/programs", category: "Academics", description: "Undergraduate, postgraduate, and doctoral programmes." },
   { title: "Research and Innovation", href: "/research", category: "Research", description: "Research offices, innovation, and university projects." },
   { title: "Student Life", href: "/student-life", category: "Campus life", description: "Student services, campus life, and university resources." },
-  { title: "University Guide Map", href: "/whisper-map", category: "Resources", description: "Interactive guide map for University of Swat locations." },
+  { title: "Whisper Map", href: "/whisper-map", category: "Resources", description: "Interactive University Whisper Map guide for University of Swat locations." },
   { title: "Alumni", href: "/alumni", category: "Community", description: "Alumni resources and University of Swat Alumni Association." },
   { title: "Announcements", href: "/announcements", category: "News", description: "University announcements and notices." },
   { title: "Downloads", href: "/downloads", category: "Resources", description: "Forms, policies, curricula, and downloadable documents." },
@@ -84,6 +97,8 @@ const PAGE_INDEX = [
   { title: "Experts", href: "/experts", category: "Research", description: "Find University faculty and subject experts." },
   { title: "Decision Desk", href: "/decision-desk", category: "Resources", description: "University decision-making and information resources." },
   { title: "Gallery", href: "/gallery", category: "Campus life", description: "University campus and event media gallery." },
+  { title: "Privacy Policy", href: "/privacy-policy", category: "University", description: "Privacy policy for the University of Swat website." },
+  { title: "Cookies Policy", href: "/cookies-policy", category: "University", description: "Cookies policy for the University of Swat website." },
 ];
 
 function collectSearchText(value: unknown, key = ""): string {
@@ -112,6 +127,9 @@ function normalizeSearchText(value: string): string {
     .replace(/[\u0300-\u036f]/g, "")
     .toLocaleLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, " ")
+    // Strip leading honorifics so "Mr. Mahboob Ur Rahman", "Dr. Amjad Ali" and
+    // "Prof. Dr. Muhammad Qasim" compare equal to their bare names.
+    .replace(/^(?:(?:mr|mrs|ms|miss|dr|prof)\s+)+/, "")
     .trim();
 }
 
@@ -122,7 +140,8 @@ function createSearchIndex(): SiteSearchResult[] {
     href: string,
     category: string,
     description: string,
-    content?: unknown
+    content?: unknown,
+    role?: string
   ) => {
     const key = `${href}|${title}`;
     const searchableText = collectSearchText(content);
@@ -136,6 +155,7 @@ function createSearchIndex(): SiteSearchResult[] {
       href,
       category,
       description,
+      role,
       searchableText: `${title} ${description} ${searchableText}`.trim(),
     });
   };
@@ -175,7 +195,8 @@ function createSearchIndex(): SiteSearchResult[] {
         `/faculty/${department.id}/${slugifyFacultyName(member.name)}`,
         "Faculty",
         `${member.title} in ${department.name}`,
-        member
+        member,
+        member.title
       );
     });
     const fees = getDepartmentFees(department.id, department.programs);
@@ -226,6 +247,23 @@ function createSearchIndex(): SiteSearchResult[] {
       entry.summary,
       entry
     );
+
+    // Also index the office holder by name so searching a person surfaces
+    // their current role, not just a historical leadership listing.
+    if (entry.officer) {
+      const roleDescription =
+        entry.officer.title === entry.label
+          ? entry.officer.title
+          : `${entry.officer.title} — ${entry.label}`;
+      add(
+        entry.officer.name,
+        `/administration/${entry.slug}`,
+        "Administration",
+        roleDescription,
+        entry.officer,
+        entry.officer.title
+      );
+    }
   });
 
   Object.entries(ADMISSION_INFO).forEach(([topic, details]) => {
@@ -263,14 +301,18 @@ function createSearchIndex(): SiteSearchResult[] {
   HISTORY_MILESTONES.forEach((milestone) =>
     add(milestone.title, "/history#timeline", "University History", milestone.description, milestone)
   );
+  // /leadership only features the current Vice Chancellor; the historical
+  // VC, Pro VC and Registrar records are listed on /history#vice-chancellors.
+  const leadershipHref = (period: string) =>
+    period.includes("present") ? "/leadership" : "/history#vice-chancellors";
   VICE_CHANCELLORS.forEach((leader) =>
-    add(leader.name, "/leadership", "Leadership", leader.period, leader)
+    add(leader.name, leadershipHref(leader.period), "Leadership", leader.period, leader, leader.role)
   );
   PRO_VICE_CHANCELLORS.forEach((name) =>
-    add(name, "/leadership", "Leadership", "Pro Vice Chancellor, University of Swat.")
+    add(name, "/history#vice-chancellors", "Leadership", "Pro Vice Chancellor, University of Swat.", undefined, "Pro Vice Chancellor")
   );
   REGISTRARS.forEach((registrar) =>
-    add(registrar.name, "/leadership", "Leadership", registrar.period, registrar)
+    add(registrar.name, "/history#vice-chancellors", "Leadership", registrar.period, registrar, "Registrar")
   );
 
   [NEWS.featured, ...NEWS.list].forEach((item) =>
@@ -302,34 +344,74 @@ function createSearchIndex(): SiteSearchResult[] {
   return Array.from(entries.values());
 }
 
-const SEARCH_INDEX = createSearchIndex();
+function toIndexedResult(entry: SiteSearchResult): IndexedSearchResult {
+  const normalizedTitle = normalizeSearchText(entry.title);
+  const normalizedDescription = normalizeSearchText(entry.description);
+  const normalizedContent = normalizeSearchText(entry.searchableText);
+  const compactTitle = normalizedTitle.replace(/\s+/g, "");
+  const compactDescription = normalizedDescription.replace(/\s+/g, "");
+  const compactContent = normalizedContent.replace(/\s+/g, "");
+  return {
+    ...entry,
+    normalizedTitle,
+    normalizedDescription,
+    normalizedContent,
+    compactTitle,
+    compactDescription,
+    compactContent,
+    compactCombined: `${compactTitle} ${compactDescription} ${compactContent}`.replace(/\s+/g, ""),
+  };
+}
+
+const SEARCH_INDEX = createSearchIndex().map(toIndexedResult);
+
+/** Bounded cache of recent query → results so repeat searches skip the scan. */
+const searchResultCache = new Map<string, SiteSearchResult[]>();
+const SEARCH_CACHE_LIMIT = 128;
+
+/** Exposed for audit tests that verify every indexed link resolves correctly. */
+export function getSearchIndex(): readonly SiteSearchResult[] {
+  return SEARCH_INDEX;
+}
 
 export function searchSiteContent(query: string, options: SearchOptions = {}): SiteSearchResult[] {
   const normalizedQuery = normalizeSearchText(query);
   if (!normalizedQuery) return [];
 
-  const terms = normalizedQuery.split(/\s+/).filter(Boolean);
+  const cacheKey = `${normalizedQuery} ${options.limit ?? ""}`;
+  const cached = searchResultCache.get(cacheKey);
+  if (cached) return cached;
+
+  // Strip whitespace for matching so "sanaullah" and "sana ullah" are treated
+  // as the same name, while a partial word like "sana" still matches both.
+  const terms = normalizedQuery.split(/\s+/).filter(Boolean).map(stemQueryTerm);
+  const compactQuery = terms.join("");
+
   const matches = SEARCH_INDEX.flatMap((entry) => {
-    const title = normalizeSearchText(entry.title);
-    const description = normalizeSearchText(entry.description);
-    const content = normalizeSearchText(entry.searchableText);
-    const combined = `${title} ${description} ${content}`;
-    if (!terms.every((term) => combined.includes(term))) return [];
+    if (!terms.every((term) => entry.compactCombined.includes(term))) return [];
 
     const score =
-      (title.includes(normalizedQuery) ? 1000 : 0) +
+      (entry.compactTitle.includes(compactQuery) ? 1000 : 0) +
       terms.reduce(
         (total, term) =>
           total +
-          (title.includes(term) ? 100 : 0) +
-          (description.includes(term) ? 30 : 0) +
-          (content.includes(term) ? 10 : 0),
+          (entry.compactTitle.includes(term) ? 100 : 0) +
+          (entry.compactDescription.includes(term) ? 30 : 0) +
+          (entry.compactContent.includes(term) ? 10 : 0),
         0
       );
-    return [{ entry, score }];
+    return [{ entry, score, title: entry.title }];
   })
-    .sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title))
+    .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title))
     .map(({ entry }) => entry);
 
-  return options.limit ? matches.slice(0, options.limit) : matches;
+  const limited = options.limit ? matches.slice(0, options.limit) : matches;
+
+  if (searchResultCache.size >= SEARCH_CACHE_LIMIT) {
+    const oldest = searchResultCache.keys().next().value;
+    if (oldest !== undefined) searchResultCache.delete(oldest);
+  }
+  searchResultCache.set(cacheKey, limited);
+
+  return limited;
 }

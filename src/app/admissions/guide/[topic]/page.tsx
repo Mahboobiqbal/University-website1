@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { InnerPageLayout } from "@/components/layout/inner-page-layout";
 import { ADMISSION_GUIDES } from "@/data/admission-guides";
 import { LEVEL_SHORT_LABELS, ROADMAPS, type AdmissionLevel } from "@/data/admission-portal";
@@ -115,14 +115,12 @@ export default async function AdmissionGuidePage({ params, searchParams }: Props
               <p className="mt-2 text-sm leading-relaxed text-gray-700">
                 Guidance on this page is based on the linked official University of Swat admissions sources.
               </p>
-              <a
+              <Link
                 href={guide.officialUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-green-2 hover:underline"
               >
-                View official source <ExternalLink aria-hidden="true" size={15} />
-              </a>
+                View related admissions page
+              </Link>
             </div>
           </div>
 
@@ -131,15 +129,13 @@ export default async function AdmissionGuidePage({ params, searchParams }: Props
             <ul className="mt-3 divide-y divide-gray-200">
               {guide.links.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="flex items-start justify-between gap-3 py-3 text-sm font-medium leading-relaxed text-green-2 transition-colors hover:text-[#1a2a1a]"
                   >
                     {link.label}
                     <ArrowUpRight aria-hidden="true" size={15} className="mt-0.5 shrink-0" />
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

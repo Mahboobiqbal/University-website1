@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Search } from "lucide-react";
 import { InnerPageLayout } from "@/components/layout/inner-page-layout";
 import { searchSiteContent } from "@/lib/site-search";
+import { withHighlightQuery } from "@/lib/search-query";
 
 export const metadata = {
   title: "Search | University of Swat",
@@ -66,7 +67,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
                 {results.map((result) => (
                   <li key={`${result.category}-${result.href}-${result.title}`}>
                     <Link
-                      href={result.href}
+                      href={withHighlightQuery(result.href, query)}
                       className="group flex items-start justify-between gap-5 py-5"
                     >
                       <span>

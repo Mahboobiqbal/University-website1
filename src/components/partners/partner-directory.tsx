@@ -81,11 +81,8 @@ export function PartnerDirectory() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((partner) => (
-          <a
+          <div
             key={partner.name}
-            href={partner.source}
-            target="_blank"
-            rel="noopener noreferrer"
             className="group flex flex-col rounded-lg border border-line bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand hover:shadow-[0_12px_30px_rgba(35,54,35,0.08)]"
           >
             <div className="flex items-start justify-between gap-3">
@@ -108,7 +105,7 @@ export function PartnerDirectory() {
             <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-brand">
               <Handshake aria-hidden="true" size={14} /> MoU since {partner.since}
             </span>
-          </a>
+          </div>
         ))}
       </div>
 

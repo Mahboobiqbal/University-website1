@@ -61,14 +61,6 @@ export default async function NewsDetailPage({ params }: NewsDetailProps) {
             This summary is provided for University of Swat website visitors. Please refer to the
             official source for the full announcement and any additional information.
           </p>
-          <a
-            href={article.officialHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
-          >
-            View the official article <ExternalLink aria-hidden="true" size={16} />
-          </a>
           <div className="mt-10 border-t border-gray-200 pt-6">
             <Link
               href="/news"

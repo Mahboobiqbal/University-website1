@@ -30,14 +30,12 @@ describe("University of Swat programme details", () => {
 
     expect(screen.getByRole("heading", { name: programme.name })).toBeInTheDocument();
     expect(screen.getByText("Detailed curriculum")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Official programme details/i })).toHaveAttribute(
-      "href",
-      programme.sourceUrl
-    );
+    expect(screen.getByRole("link", { name: /Apply now/i })).toHaveAttribute("href", "/apply");
     expect(screen.getByRole("link", { name: /Back to Undergraduate admissions/i })).toHaveAttribute(
       "href",
       "/admissions/undergraduate?campus=main-campus"
     );
     expect(screen.queryByText(/Bahria|BUET/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Official programme details/i })).not.toBeInTheDocument();
   });
 });

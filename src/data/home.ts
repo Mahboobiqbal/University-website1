@@ -5,10 +5,10 @@ export const HERO = {
   learnMore: "Learn More",
   scroll: "SCROLL",
   social: [
-    { label: "Linkedin", href: "https://www.linkedin.com/company/university-of-swat1/", icon: "linkedin" },
-    { label: "Facebook", href: "https://www.facebook.com/universityofswat/", icon: "facebook" },
-    { label: "TikTok", href: "https://www.tiktok.com/@universityofswat2010", icon: "tiktok" },
-    { label: "YouTube", href: "https://www.youtube.com/@Campus_Tv_UoS", icon: "youtube" },
+    { label: "Linkedin", href: "/careers", icon: "linkedin" },
+    { label: "Facebook", href: "/announcements", icon: "facebook" },
+    { label: "TikTok", href: "/gallery", icon: "tiktok" },
+    { label: "YouTube", href: "/gallery", icon: "youtube" },
   ],
 };
 
@@ -33,29 +33,25 @@ export const RESEARCH = {
       id: "oric",
       title: "Office of Research, Innovation and Commercialization (ORIC)",
       image: "/uos/academic-council.jpg",
-      href: "https://uswat.edu.pk/oric-2/",
-      external: true,
+      href: "/research",
     },
     {
       id: "sujris",
       title: "Research Journals (SUJRIS)",
       image: "/uos/qec-seminar.jpg",
-      href: "https://sujris.uswat.edu.pk/",
-      external: true,
+      href: "/research",
     },
     {
       id: "projects",
       title: "HEC Funded Research Projects",
       image: "/uos/campus-detail.jpg",
-      href: "https://uswat.edu.pk/oric-2/",
-      external: true,
+      href: "/research",
     },
     {
       id: "qec",
       title: "Quality Enhancement Cell (QEC)",
       image: "/uos/qec-seminar.jpg",
-      href: "https://uswat.edu.pk/quality-enhancement-cell/",
-      external: true,
+      href: "/research",
     },
   ],
 };
@@ -84,7 +80,7 @@ export const EVENTS = {
       excerpt:
         "The Vice Chancellor of the University of Swat will address the inaugural session of the International Conference on Humanities 5.0 in Bangladesh.",
       image: "/uos/news/news-vc-bangladesh.jpg",
-      href: "https://uswat.edu.pk/2026/11/vice-chancellor-of-the-university-of-swat-to-address-inaugural-session-of-international-conference-on-humanities-5-0-in-bangladesh/",
+      href: "/events/vice-chancellor-international-conference-humanities-5-0",
     },
     {
       day: "20",
@@ -95,7 +91,7 @@ export const EVENTS = {
       excerpt:
         "A major international milestone as University of Swat signed an MoU with International Islamic University Chittagong, Bangladesh.",
       image: "/uos/news/news-mou-iiuc.jpg",
-      href: "https://uswat.edu.pk/2026/11/university-of-swat-achieves-major-international-milestone-signs-mou-with-international-islamic-university-chittagong-bangladesh/",
+      href: "/events/mou-international-islamic-university-chittagong",
     },
     {
       day: "19",
@@ -106,7 +102,7 @@ export const EVENTS = {
       excerpt:
         "The universities will collaborate on joint academic and research activities through a new memorandum of understanding.",
       image: "/uos/news/news-mou-dhaka.jpg",
-      href: "https://uswat.edu.pk/2026/11/university-of-swat-and-university-of-dhaka-to-sign-mou-for-joint-academic-and-research-collaboration/",
+      href: "/events/mou-university-of-dhaka-collaboration",
     },
     {
       day: "19",
@@ -117,7 +113,7 @@ export const EVENTS = {
       excerpt:
         "The Department of Geology organized a field excursion to provide students with practical learning and field exposure.",
       image: "/uos/news/news-geology-field.jpg",
-      href: "https://uswat.edu.pk/2026/11/field-excursion-department-of-geology/",
+      href: "/events/field-excursion-department-of-geology",
     },
     {
       day: "19",
@@ -128,10 +124,10 @@ export const EVENTS = {
       excerpt:
         "The partnership will create student volunteer, internship, leadership, and community-service opportunities.",
       image: "/uos/news/news-hhrd.jpg",
-      href: "https://uswat.edu.pk/2026/11/university-of-swat-signs-mou-with-helping-hand-for-relief-and-development-hhrd/",
+      href: "/events/mou-helping-hand-relief-development-hhrd",
     },
   ],
-  viewAll: { label: "View All Events", href: "https://uswat.edu.pk/category/latestnews/" },
+  viewAll: { label: "View All Events", href: "/events" },
 };
 
 export const NEWS = {
@@ -144,8 +140,6 @@ export const NEWS = {
       "The partnership is intended to create student volunteer, internship, leadership, and community-service opportunities.",
     image: "/uos/news/news-34rg.jpg",
     href: "/news/university-of-swat-signs-mou-with-helping-hand-for-relief-and-development-hhrd",
-    officialHref:
-      "https://uswat.edu.pk/2026/11/university-of-swat-signs-mou-with-helping-hand-for-relief-and-development-hhrd/",
   },
   list: [
     {
@@ -156,8 +150,6 @@ export const NEWS = {
         "At a student session at the University of Swat, the Higher Education Advisor spoke about persistence, curiosity, resilience, and collaboration.",
       image: "/uos/news/news-123f.jpg",
       href: "/news/sustained-effort-courage-and-honesty-are-essential-for-a-bright-future-dr-syed-aamer-abdullah",
-      officialHref:
-        "https://uswat.edu.pk/2026/11/sustained-effort-courage-and-honesty-are-essential-for-a-bright-future-dr-syed-aamer-abdullah/",
     },
     {
       title: "University of Swat and House of Commons Academy partner on digital civil services preparation",
@@ -167,8 +159,6 @@ export const NEWS = {
         "The announced agreement will establish a university-based digital preparation program with accessible online coaching and specialist lectures.",
       image: "/uos/news/news-10.jpg",
       href: "/news/university-of-swat-has-signed-a-mou-with-house-of-commons-academy-islamabad-to-establish-and-operate-a-dedicated-university-based-digital-civil-services-preparation-program",
-      officialHref:
-        "https://uswat.edu.pk/2026/11/university-of-swat-has-signed-a-mou-with-house-of-commons-academy-islamabad-to-establish-and-operate-a-dedicated-university-based-digital-civil-services-preparation-program/",
     },
     {
       title: "University of Swat holds anti-drug awareness seminar",
@@ -178,7 +168,6 @@ export const NEWS = {
         "The Office of the Provost and District Youth Affairs, Swat, held an awareness seminar for students at the university's Theatre Hall.",
       image: "/uos/news/news-9.jpg",
       href: "/news/seminar-on-anti-drug-awareness",
-      officialHref: "https://uswat.edu.pk/2026/11/seminar-on-anti-drug-awareness/",
     },
     {
       title: "University of Swat and NCHD launch 'Each One Teach One' literacy initiative",
@@ -188,8 +177,6 @@ export const NEWS = {
         "The agreement with the National Commission for Human Development will involve university students in a literacy initiative.",
       image: "/uos/news/news-4.jpg",
       href: "/news/university-of-swat-joins-hands-with-nchd-for-each-one-teach-one",
-      officialHref:
-        "https://uswat.edu.pk/2026/11/university-of-swat-joins-hands-with-nchd-for-each-one-teach-one/",
     },
   ],
   viewAll: "View All News",
@@ -205,7 +192,7 @@ export const LIFE = {
   ],
   button: {
     label: "Watch more videos",
-    href: "https://www.tiktok.com/@universityofswat2010",
+    href: "/gallery",
   },
 };
 
@@ -236,8 +223,8 @@ export const ALUMNI: {
         "At MenteE we build AI for Humanity — open research, reproducible methods and useful systems, published as we go.",
       image: "/alumni/syab-linkedin.jpg",
       links: [
-        { label: "Portfolio", href: "https://syab.tech/" },
-        { label: "MenteE", href: "https://www.menteeai.org/" },
+        { label: "Alumni profile", href: "/alumni" },
+        { label: "MenteE", href: "/alumni" },
       ],
     },
     {
@@ -312,18 +299,18 @@ export const ANNOUNCEMENTS = {
   ],
   announcements: [
     { title: "International Conference: One Planet One Health; Nature, Climate & Humanity", date: "November 8, 2026", href: "/events" },
-    { title: "HEC DLSEI 3.0 – Cohort 4", date: "November 5, 2026", href: "https://uswat.edu.pk/category/announcements/" },
-    { title: "ORIC training and research announcements", date: "November 2, 2026", href: "https://uswat.edu.pk/oric-2/" },
+    { title: "HEC DLSEI 3.0 – Cohort 4", date: "November 5, 2026", href: "/announcements" },
+    { title: "ORIC training and research announcements", date: "November 2, 2026", href: "/research" },
   ],
   jobs: [
-    { title: "Research Assistant in HEC-NRPU Funded Research Project", date: "September 11, 2026", href: "https://uswat.edu.pk/2026/09/research-assistant-in-hec-nrpu-funded-research-project/" },
-    { title: "Walk-in interview notices", date: "August 8, 2026", href: "https://uswat.edu.pk/category/jobs/" },
-    { title: "Other University job vacancies", date: "March 18, 2026", href: "https://uswat.edu.pk/category/jobs/" },
+    { title: "Research Assistant in HEC-NRPU Funded Research Project", date: "September 11, 2026", href: "/careers" },
+    { title: "Walk-in interview notices", date: "August 8, 2026", href: "/careers" },
+    { title: "Other University job vacancies", date: "March 18, 2026", href: "/careers" },
   ],
   tenders: [
-    { title: "GPC meeting for tender No. 32992", date: "September 29, 2026", href: "https://uswat.edu.pk/category/tenders/" },
-    { title: "Procurement of answer books and continuation sheets", date: "September 29, 2026", href: "https://uswat.edu.pk/category/tenders/" },
-    { title: "Procurement notices", date: "September 4, 2026", href: "https://uswat.edu.pk/category/tenders/" },
+    { title: "GPC meeting for tender No. 32992", date: "September 29, 2026", href: "/tenders" },
+    { title: "Procurement of answer books and continuation sheets", date: "September 29, 2026", href: "/tenders" },
+    { title: "Procurement notices", date: "September 4, 2026", href: "/tenders" },
   ],
 };
 
@@ -338,10 +325,10 @@ export const ABOUT = {
 export const QUICK_ACCESS = {
   heading: "Quick Access",
   tiles: [
-    { label: "Administrative Offices", href: "https://uswat.edu.pk/maincampus/", external: true, image: "/uos/offices/admin.jpg" },
-    { label: "Examinations", href: "http://exam.uswat.edu.pk/", external: true, image: "/uos/offices/exam.jpg" },
-    { label: "Quality Enhancement Cell", href: "https://uswat.edu.pk/quality-enhancement-cell/", external: true, image: "/uos/offices/qec.jpeg" },
-    { label: "ORIC", href: "https://uswat.edu.pk/oric-2/", external: true, image: "/uos/offices/oric-logo.png" },
+    { label: "Administrative Offices", href: "/administration", image: "/uos/offices/admin.jpg" },
+    { label: "Examinations", href: "/examinations", image: "/uos/offices/exam.jpg" },
+    { label: "Quality Enhancement Cell", href: "/research", image: "/uos/offices/qec.jpeg" },
+    { label: "ORIC", href: "/research", image: "/uos/offices/oric-logo.png" },
     { label: "Main Campus", href: "/campuses", image: "/uos/campus-main.jpg" },
     { label: "Women Campus", href: "/campuses", image: "/uos/offices/women-campus.jpg" },
   ],
@@ -452,7 +439,7 @@ export const FOOTER_BADGE = {
   ],
 };
 
-export type FooterLink = { label: string; href: string; external?: boolean };
+export type FooterLink = { label: string; href: string };
 
 export const FOOTER = {
   logo: "/uos_logo.png",
@@ -469,10 +456,10 @@ export const FOOTER = {
     hours: "Monday \u2013 Friday, 08:30 \u2013 16:30",
   },
   social: [
-    { label: "Facebook", href: "https://www.facebook.com/universityofswat/", icon: "facebook" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/company/university-of-swat1/", icon: "linkedin" },
-    { label: "TikTok", href: "https://www.tiktok.com/@universityofswat2010", icon: "tiktok" },
-    { label: "YouTube", href: "https://www.youtube.com/@Campus_Tv_UoS", icon: "youtube" },
+    { label: "Facebook", href: "/announcements", icon: "facebook" },
+    { label: "LinkedIn", href: "/careers", icon: "linkedin" },
+    { label: "TikTok", href: "/gallery", icon: "tiktok" },
+    { label: "YouTube", href: "/gallery", icon: "youtube" },
   ],
   columns: [
     {

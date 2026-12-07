@@ -61,14 +61,12 @@ export default async function EventDetailPage({ params }: EventDetailProps) {
             official event notices for the latest schedule, venue, registration details, or
             updates.
           </p>
-          <a
-            href="https://uswat.edu.pk/category/events/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/events"
             className="mt-8 inline-flex items-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
           >
-            View official event notices <ExternalLink aria-hidden="true" size={16} />
-          </a>
+            View all events
+          </Link>
           <div className="mt-10 border-t border-gray-200 pt-6">
             <Link
               href="/events"

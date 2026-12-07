@@ -112,15 +112,13 @@ export function AdmissionsLanding() {
             <ul className="mt-6 divide-y divide-gray-200 border-y border-gray-200">
               {ADMISSION_ANNOUNCEMENTS.map((item) => (
                 <li key={item.href}>
-                  <a
+                  <Link
                     href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="group flex items-start justify-between gap-4 py-4 text-sm font-medium leading-relaxed text-charcoal transition-colors hover:text-green-2"
                   >
                     {item.title}
                     <ArrowUpRight aria-hidden="true" size={17} className="mt-0.5 shrink-0 text-green-2" />
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

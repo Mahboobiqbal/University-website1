@@ -27,14 +27,12 @@ export default function AlumniPage() {
               the university, follow its official news, and explore opportunities to reconnect with
               fellow graduates.
             </p>
-            <a
-              href="https://www.facebook.com/universityofswat/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/announcements"
               className="mt-8 inline-flex w-fit items-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
             >
-              Follow official university updates <ExternalLink aria-hidden="true" size={16} />
-            </a>
+              Follow official university updates
+            </Link>
           </div>
           <div className="flex min-h-[300px] flex-col justify-between bg-[#233623] p-8 text-white sm:p-10 lg:col-span-5 lg:p-12">
             <UsersRound aria-hidden="true" size={32} className="text-white/75" />
@@ -85,14 +83,12 @@ export default function AlumniPage() {
                 <div className="min-w-0">
                   <h3 className="font-semibold text-charcoal">
                     {alumnus.links?.length ? (
-                      <a
+                      <Link
                         href={alumnus.links[0].href}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 hover:text-brand"
                       >
                         {alumnus.name} <ArrowUpRight aria-hidden="true" size={14} />
-                      </a>
+                      </Link>
                     ) : (
                       alumnus.name
                     )}
@@ -102,15 +98,13 @@ export default function AlumniPage() {
                   {alumnus.links && alumnus.links.length > 0 && (
                     <div className="mt-3 flex flex-wrap gap-2">
                       {alumnus.links.map((link) => (
-                        <a
+                        <Link
                           key={link.href}
                           href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 rounded-full border border-brand px-2.5 py-1 text-[11px] font-medium text-brand hover:bg-brand hover:text-white"
                         >
                           {link.label} <ArrowUpRight aria-hidden="true" size={11} />
-                        </a>
+                        </Link>
                       ))}
                     </div>
                   )}

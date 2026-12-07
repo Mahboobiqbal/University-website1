@@ -10,13 +10,25 @@ export function GET(request: NextRequest) {
     );
   }
 
-  const results = searchSiteContent(query, { limit: 8 }).map(
-    ({ title, href, category, description }) => ({
+  const rawLimit = request.nextUrl.searchParams.get("limit");
+  const limit = rawLimit
+    ? Math.min(Math.max(Number.parseInt(rawLimit, 10) || 0, 1), 200)
+    : undefined;
+
+  const results = searchSiteContent(query, { limit }).map(
+    ({ title, href, category, description, role }) => ({
       title,
       href,
       category,
       description,
+      role,
     })
   );
-  return NextResponse.json({ results });
+  const response = NextResponse.json({ results });
+  // Same query → same results; let browsers/CDNs reuse the response briefly.
+  response.headers.set(
+    "Cache-Control",
+    "public, max-age=30, s-maxage=60, stale-while-revalidate=300"
+  );
+  return response;
 }

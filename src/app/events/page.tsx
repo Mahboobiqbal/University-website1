@@ -26,14 +26,12 @@ export default function EventsPage() {
               change; follow the official notice for the latest information.
             </p>
           </div>
-          <a
-            href="https://uswat.edu.pk/category/events/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/announcements"
             className="inline-flex items-center gap-2 text-sm font-medium text-brand transition-colors hover:text-brand-hover"
           >
-            Official event notices <ExternalLink aria-hidden="true" size={15} />
-          </a>
+            Official event notices <ArrowRight aria-hidden="true" size={15} />
+          </Link>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {EVENTS.items.map((event) => (

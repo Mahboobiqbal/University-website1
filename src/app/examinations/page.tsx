@@ -12,9 +12,8 @@ const items = [
 	},
 	{
 		title: "Online Examination System",
-		text: "Open the official University of Swat examination portal.",
-		href: "http://exam.uswat.edu.pk/",
-		external: true,
+		text: "Examination schedules, results and related student services.",
+		href: "/examinations",
 	},
 	{
 		title: "Academic Calendar",
@@ -35,7 +34,7 @@ export default function ExaminationsPage() {
 				<p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
 					Student services
 				</p>
-				<h1 className="mt-3 text-4xl font-light text-charcoal md:text-5xl">
+				<h1 className="mt-4 text-4xl font-light text-charcoal md:text-5xl">
 					Examinations
 				</h1>
 				<p className="mt-4 max-w-3xl leading-7 text-gray-600">
@@ -46,12 +45,6 @@ export default function ExaminationsPage() {
 						<Link
 							key={item.title}
 							href={item.href}
-							target={item.external ? "_blank" : undefined}
-							rel={
-								item.external
-									? "noopener noreferrer"
-									: undefined
-							}
 							className="border border-[#e7e5df] p-6 transition-all hover:border-brand hover:shadow-[0_12px_28px_rgba(35,54,35,.08)]"
 						>
 							<h2 className="text-xl font-medium text-charcoal">

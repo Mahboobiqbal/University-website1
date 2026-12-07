@@ -291,14 +291,12 @@ export function AdmissionsSection({ compact = false }: { compact?: boolean }) {
                   {open && (
                     <div className="pb-5 text-sm leading-relaxed text-white/75">
                       <p>{t(language, item.body)}</p>
-                      <a
+                      <Link
                         href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className="mt-3 inline-flex items-center gap-1 font-medium text-white underline underline-offset-4"
                       >
-                        {t(language, "Read official notice")} <ArrowUpRight aria-hidden="true" size={14} />
-                      </a>
+                        {t(language, "Read notice")}
+                      </Link>
                     </div>
                   )}
                 </div>

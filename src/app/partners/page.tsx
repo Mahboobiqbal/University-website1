@@ -32,14 +32,12 @@ export default function PartnersPage() {
         <PartnerDirectory />
 
         <div className="mt-10 flex flex-wrap items-center gap-4 border-t border-line pt-6">
-          <a
-            href="https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/research"
             className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
           >
-            Official ORIC MoU list (PDF) <ArrowUpRight aria-hidden="true" size={16} />
-          </a>
+            Explore ORIC partnerships <ArrowUpRight aria-hidden="true" size={16} />
+          </Link>
           <Link
             href="/research"
             className="inline-flex items-center gap-2 rounded-lg border border-line px-5 py-3 text-sm font-medium text-charcoal transition-colors hover:border-brand hover:text-brand"
