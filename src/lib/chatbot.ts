@@ -61,7 +61,7 @@ function getKnowledgeBaseResponse(query: string): { reply: string; suggestions: 
     q.match(/^(hi|hello|hey|salam|assalam|aoa|greetings|good morning|good afternoon|good evening)/i)
   ) {
     return {
-      reply: `**Welcome to the University of Swat Virtual Assistant!** 🎓
+      reply: `**Welcome to the University of Swat Virtual Assistant!**
 
 I am here to help you navigate our academic offerings, admissions processes, campus life, and university services.
 
@@ -110,7 +110,7 @@ Admissions at the University of Swat open biannually for **Fall** (major intake)
 4. Deposit the application processing fee at designated bank branches using the generated challan.
 5. Check the portal for entry test schedules, merit lists, and interview dates.
 
-🔗 **Useful Links:**
+**Useful Links:**
 - [Explore the Admissions Roadmap](/admissions)
 - [How to Apply Step-by-Step](/admissions/guide/how-to-apply)
 - [Fee Structure & Payment Guide](/admissions/guide/fee-undergraduate)
@@ -151,7 +151,7 @@ The University offers **49 academic programs** across **22 teaching departments*
 - **MS/MPhil**: Computer Science, Physics, Chemistry, Botany, Zoology, Economics, English, Management Sciences.
 - **PhD**: Botany, Zoology, Chemistry, Physics, and specialized research areas.
 
-🔗 **Explore Programs:**
+**Explore Programs:**
 - [Browse All Programs by Study Level](/programs)
 - [Departments & Faculty Directory](/departments)
 - [Faculty & Academic Groups](/faculties)`,
@@ -172,7 +172,7 @@ The University offers **49 academic programs** across **22 teaching departments*
     q.includes("cs")
   ) {
     return {
-      reply: `### Department of Computer and Software Technology 💻
+      reply: `### Department of Computer and Software Technology
 
 The Department of Computer and Software Technology is one of the most vibrant departments at the University of Swat, preparing students for competitive careers in software engineering, artificial intelligence, data science, and networking.
 
@@ -184,7 +184,7 @@ The Department of Computer and Software Technology is one of the most vibrant de
 - **Eligibility for BS**: At least 50% marks in FSc Pre-Engineering, ICS, or General Science with Mathematics.
 - **Facilities**: State-of-the-art computer labs, high-speed internet, and dedicated research groups.
 
-🔗 [View Computer & Software Technology Department](/department/computer-software-technology) | [All Programs](/programs)`,
+[View Computer & Software Technology Department](/department/computer-software-technology) | [All Programs](/programs)`,
       suggestions: [
         "How do I apply for BS Computer Science?",
         "What is the fee structure?",
@@ -204,7 +204,7 @@ The Department of Computer and Software Technology is one of the most vibrant de
     q.includes("tuition")
   ) {
     return {
-      reply: `### Tuition Fees & Scholarships 💰
+      reply: `### Tuition Fees & Scholarships
 
 The University of Swat follows an affordable public-sector fee structure. Because amounts change each admission cycle, please verify the current fee schedule and challan details on the official university website rather than relying on figures here.
 
@@ -216,7 +216,7 @@ The University of Swat follows an affordable public-sector fee structure. Becaus
 - The **University Advancement & Financial Aid Office** coordinates scholarships and financial support.
 - HEC need-based support and university loan schemes may be available; check the official university announcements for current eligibility and deadlines.
 
-🔗 **Helpful Links:**
+**Helpful Links:**
 - [Official Fee Structure Overview](/admissions/guide/fee-undergraduate)
 - [Scholarships & Financial Aid Guide](/admissions/information/scholarships)
 - [Contact Finance Branch](/contact)`,
@@ -239,7 +239,7 @@ The University of Swat follows an affordable public-sector fee structure. Becaus
     q.includes("facility")
   ) {
     return {
-      reply: `### Campuses & Facilities 📍
+      reply: `### Campuses & Facilities
 
 The University of Swat operates across the picturesque Swat Valley with dedicated learning centers:
 
@@ -253,7 +253,7 @@ The University of Swat operates across the picturesque Swat Valley with dedicate
 - Student services, libraries and sports facilities are available on campus; check the official campus pages for current details.
 - For hostels, transport and student societies, contact the relevant university office using the official contact list.
 
-🔗 [Explore Campuses & Facilities](/campuses) | [Campus Life & Societies](/student-life)`,
+[Explore Campuses & Facilities](/campuses) | [Campus Life & Societies](/student-life)`,
       suggestions: [
         "What departments are at the Main Campus?",
         "How can I contact the transport office?",
@@ -271,7 +271,7 @@ The University of Swat operates across the picturesque Swat Valley with dedicate
     q.includes("professor")
   ) {
     return {
-      reply: `### Faculties & Departments Overview 🏛️
+      reply: `### Faculties & Departments Overview
 
 The University of Swat comprises **6 Academic Faculties** and **22 Teaching Departments**:
 
@@ -282,7 +282,7 @@ The University of Swat comprises **6 Academic Faculties** and **22 Teaching Depa
 - **Agriculture, Animal Sciences & Veterinary Medicine**: Agricultural Sciences, Animal Sciences
 - **Medicine & Allied Health Sciences**: Allied Health and related programs
 
-🔗 [View All Departments](/departments) | [Browse Academic Faculties](/faculties)`,
+[View All Departments](/departments) | [Browse Academic Faculties](/faculties)`,
       suggestions: [
         "Tell me about English and Foreign Languages",
         "View computer science department",
@@ -300,14 +300,14 @@ The University of Swat comprises **6 Academic Faculties** and **22 Teaching Depa
     q.includes("journal")
   ) {
     return {
-      reply: `### Central Library & Research Facilities 📚
+      reply: `### Central Library & Research Facilities
 
 The **University of Swat Central Library** is located at the Main Campus, Charbagh:
 - **Collections**: Print and digital resources supporting teaching and research across the university.
 - **Digital Library**: Access to the **HEC National Digital Library** and other online research resources.
 - **Research & Innovation (ORIC)**: Supports faculty and student research, innovation and collaboration.
 
-🔗 [Central Library Page](/library) | [Research & ORIC](/research)`,
+[Central Library Page](/library) | [Research & ORIC](/research)`,
       suggestions: [
         "How can I access digital journals?",
         "View research centers",
@@ -326,7 +326,7 @@ The **University of Swat Central Library** is located at the Main Campus, Charba
     q.includes("registrar")
   ) {
     return {
-      reply: `### University Leadership & Administration 🎓
+      reply: `### University Leadership & Administration
 
 - **Vice Chancellor**: **Prof. Dr. Husnul Amin**
   - Leading the university with a focus on academic excellence, research and regional relevance.
@@ -337,7 +337,7 @@ The **University of Swat Central Library** is located at the Main Campus, Charba
   - Controller of Examinations: +92-946-920831
   - Directorate of Admissions: +92-946-920809
 
-🔗 [Read Vice Chancellor's Message](/vice-chancellor) | [Administrative Directory](/administration)`,
+[Read Vice Chancellor's Message](/vice-chancellor) | [Administrative Directory](/administration)`,
       suggestions: [
         "Read Vice Chancellor's Message",
         "Contact the Registrar Office",
@@ -357,7 +357,7 @@ The **University of Swat Central Library** is located at the Main Campus, Charba
     q.includes("number")
   ) {
     return {
-      reply: `### Contact the University of Swat 📞
+      reply: `### Contact the University of Swat
 
 - **Main Campus Address**:
   University of Swat, Main Campus, Charbagh, District Swat, Khyber Pakhtunkhwa, Pakistan
@@ -370,7 +370,7 @@ The **University of Swat Central Library** is located at the Main Campus, Charba
 - **Official Website**:
   this website
 
-🔗 [Visit Contact & Directory Page](/contact) | [Administrative Offices](/administration)`,
+[Visit Contact & Directory Page](/contact) | [Administrative Offices](/administration)`,
       suggestions: [
         "Where is the Main Campus?",
         "How do I apply for admissions?",

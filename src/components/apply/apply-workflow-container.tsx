@@ -320,7 +320,8 @@ export function ApplyWorkflowContainer({ initialProgramId }: { initialProgramId?
                   </label>
                   {formData.applicantPhotoName && (
                     <span className="text-xs text-emerald-700 font-medium truncate max-w-xs">
-                      ✓ {formData.applicantPhotoName}
+                      <CheckCircle2 aria-hidden="true" className="mr-1 inline h-3 w-3" />
+                      {formData.applicantPhotoName}
                     </span>
                   )}
                 </div>
@@ -1241,7 +1242,8 @@ export function ApplyWorkflowContainer({ initialProgramId }: { initialProgramId?
                         />
                       </div>
                       <div className="text-xs text-emerald-700 font-medium">
-                        ✓ {formData.feeReceiptFileName}
+                        <CheckCircle2 aria-hidden="true" className="mr-1 inline h-3 w-3" />
+                        {formData.feeReceiptFileName}
                       </div>
                       <label className="cursor-pointer inline-flex items-center gap-1.5 border border-gray-300 bg-white px-3 py-1 text-xs text-charcoal hover:border-brand">
                         Replace Screenshot

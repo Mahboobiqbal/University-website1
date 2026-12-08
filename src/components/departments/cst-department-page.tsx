@@ -521,9 +521,10 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
                 <ul className="mt-4 space-y-1.5 text-sm text-pine">
                   {program.highlights.map((highlight) => (
                     <li key={highlight} className="flex gap-2">
-                      <span aria-hidden="true" className="text-antique-gold">
-                        ▸
-                      </span>
+                      <ChevronRight
+                        aria-hidden="true"
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-antique-gold"
+                      />
                       {highlight}
                     </li>
                   ))}
