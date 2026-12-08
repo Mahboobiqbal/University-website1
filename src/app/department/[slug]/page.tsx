@@ -21,6 +21,7 @@ import {
   type DepartmentNavItem,
 } from "@/components/departments/department-section-nav";
 import { CstDepartmentPage } from "@/components/departments/cst-department-page";
+import { HunerkadaDepartmentPage } from "@/components/departments/hunerkada-department-page";
 import {
   DEPARTMENTS,
   getDepartmentById,
@@ -125,6 +126,10 @@ export default async function DepartmentPage({ params }: Props) {
 
   if (dept.id === "computer-software-technology") {
     return <CstDepartmentPage dept={dept} fees={fees} />;
+  }
+
+  if (dept.id === "hunerkada") {
+    return <HunerkadaDepartmentPage />;
   }
 
   const shortName = dept.name.replace(/^Department of\s+/i, "");
