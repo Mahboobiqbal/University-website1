@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface DepartmentNavItem {
@@ -41,28 +43,42 @@ export function DepartmentSectionNav({ items }: { items: DepartmentNavItem[] }) 
   return (
     <nav
       aria-label="Department sections"
-      className="sticky top-[100px] z-30 border-y border-line bg-surface/95 backdrop-blur-sm xl:top-[171px]"
+      data-no-btn-motion
+      className="sticky top-[100px] z-30 border-y border-line bg-surface/95 shadow-[0_10px_30px_-24px_rgba(10,47,36,0.5)] backdrop-blur-sm xl:top-[171px]"
     >
-      <div className="site-container flex gap-1 overflow-x-auto">
-        {items.map((item) => {
-          const isActive = active === item.id;
-          return (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              aria-current={isActive ? "true" : undefined}
-              className={cn(
-                "relative whitespace-nowrap px-4 py-3.5 text-sm font-medium transition-colors",
-                isActive ? "text-brand" : "text-ink-soft hover:text-charcoal"
-              )}
-            >
-              {item.label}
-              {isActive && (
-                <span aria-hidden="true" className="absolute inset-x-3 bottom-0 h-0.5 bg-brand" />
-              )}
-            </a>
-          );
-        })}
+      <div className="site-container flex items-center justify-between gap-4">
+        <div className="flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {items.map((item) => {
+            const isActive = active === item.id;
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                aria-current={isActive ? "true" : undefined}
+                className={cn(
+                  "relative whitespace-nowrap px-3 py-4 text-[13px] font-semibold uppercase tracking-[0.06em] transition-colors sm:px-4 sm:text-sm sm:tracking-[0.08em]",
+                  isActive ? "text-brand" : "text-ink-soft hover:text-charcoal"
+                )}
+              >
+                {item.label}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-3 bottom-0 h-[2px] bg-brand sm:inset-x-4"
+                  />
+                )}
+              </a>
+            );
+          })}
+        </div>
+
+        <Link
+          href="/apply"
+          className="hidden shrink-0 items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-hover sm:inline-flex"
+        >
+          Apply Now
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
       </div>
     </nav>
   );

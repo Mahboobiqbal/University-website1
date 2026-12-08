@@ -230,9 +230,8 @@ export const Header = () => {
         ref={headerRef}
         data-nav-root
         className={cn(
-          "header-main fixed inset-x-0 top-0 z-50 transition-shadow duration-500 ease-out",
-          atHeroTop ? "text-white" : "text-charcoal",
-          !atHeroTop && !highContrast && "shadow-lg"
+          "header-main fixed inset-x-0 top-0 z-50",
+          atHeroTop ? "text-white" : "text-charcoal"
         )}
       >
         <div
@@ -294,7 +293,7 @@ export const Header = () => {
           <div className="flex min-w-0 flex-1 flex-col">
             <div
               className={cn(
-                "hidden h-[58px] shrink-0 items-center justify-end gap-3 border-b px-6 transition-colors duration-500 xl:flex 2xl:px-8",
+                "hidden h-[58px] shrink-0 items-center justify-end gap-3 px-6 transition-colors duration-500 xl:flex 2xl:px-8",
                 atHeroTop ? "border-white/20" : "border-gray-200"
               )}
             >
