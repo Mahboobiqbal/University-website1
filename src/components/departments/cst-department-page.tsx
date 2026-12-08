@@ -657,7 +657,7 @@ export const CstDepartmentPage = ({ dept, fees }: CstDepartmentPageProps) => {
                 <Reveal
                   key={member.name}
                   delay={Math.min(index * 0.04, 0.24)}
-                  className={cn("h-full", featured && "sm:col-span-2")}
+                  className="h-full"
                 >
                   <Link
                     href={profileHref}

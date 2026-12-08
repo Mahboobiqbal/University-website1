@@ -1,24 +1,35 @@
 import { NextRequest } from "next/server";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { type ChatMessage } from "@/lib/chatbot";
 
 export const runtime = "nodejs";
 
-const SYSTEM_PROMPT = `You are the official AI Assistant for the University of Swat (UOS), a public-sector university in Swat Valley, Khyber Pakhtunkhwa, Pakistan. Established 2010, motto "Aspiring for Quality Education with Relevance", Vice Chancellor Prof. Dr. Husnul Amin.
+let cachedKnowledge: string | null = null;
+function loadKnowledge(): string {
+  if (cachedKnowledge) return cachedKnowledge;
+  try {
+    cachedKnowledge = readFileSync(join(process.cwd(), "public", "site-knowledge.txt"), "utf8");
+  } catch {
+    cachedKnowledge = "";
+  }
+  return cachedKnowledge;
+}
 
-Help students, applicants, parents and visitors with admissions, programs, departments, faculties, campuses, fees, scholarships, library, examinations, contacts and university life. Keep answers concise, structured (short headings + bullets), polite and professional.
+const SYSTEM_PROMPT_BASE = `You are the official AI Assistant for the University of Swat (UoS), a public-sector university in Swat Valley, Khyber Pakhtunkhwa, Pakistan. Established 2010, motto "Aspiring for Quality Education with Relevance", Vice Chancellor Prof. Dr. Husnul Amin.
 
-Key facts:
-- 6 faculties, 22+ departments, 49+ programs (BS/BBA/LLB/BFA/BDes, MS/MPhil, PhD).
-- Campuses: Main Campus (Charbagh, Swat) and Women Campus.
-- Admissions open Fall (major) and Spring; undergraduate minimum 50% Intermediate; MS/MPhil needs 16 years + 2.5/4 CGPA + GAT (General); PhD needs 18 years + 3.0/4 CGPA + GAT (Subject)/departmental test.
-- Apply online at /apply. Admissions Office +92-946-920809, VC Office +92-946-730510, Registrar +92-946-920814, Controller of Exams +92-946-920831.
-- Fees: public-sector, affordable; verify on /fee-structure. Scholarships via University Advancement & Financial Aid Office (HEC need-based, merit, loans).
-- Recognized by HEC Pakistan. Motto: "Aspiring for Quality Education with Relevance".
+You help students, applicants, parents and visitors with admissions, programs, departments, faculties, campuses, fees, scholarships, library, examinations, contacts and university life.
 
-Rules:
-- Never invent fees, dates or phone numbers; direct users to official pages.
-- Include relevant markdown links when helpful: [Admissions](/admissions), [Programs](/programs), [Departments](/departments), [Campuses](/campuses), [Fee Structure](/fee-structure), [Contact](/contact), [Apply](/apply).
-- If unsure, say so and point to /contact or the official notice board (/announcements).`;
+RULES:
+- Answer ONLY using the SITE KNOWLEDGE provided below. Do not use outside knowledge.
+- If the answer is not in the knowledge base, say you don't know and point the user to the relevant page or office (e.g. /contact, /departments, /admissions).
+- Never invent fees, dates, phone numbers, emails or names.
+- Keep answers concise, structured (short headings + bullets), polite and professional.
+- Include relevant markdown links from the knowledge base when helpful (e.g. [Admissions](/admissions), [Programs](/programs), [Departments](/departments), [Campuses](/campuses), [Fee Structure](/fee-structure), [Contact](/contact), [Apply](/apply)).
+- For application-form questions, walk the user through the relevant step (1-6) and list the exact fields required.
+
+SITE KNOWLEDGE:
+`;
 
 export async function POST(req: NextRequest) {
   const apiKey = process.env.OPENROUTER_API_KEY;
@@ -41,14 +52,17 @@ export async function POST(req: NextRequest) {
   const baseUrl = process.env.OPENROUTER_BASE_URL || "https://openrouter.ai/api/v1";
   const model = process.env.OPENROUTER_MODEL || "openai/gpt-4o-mini";
 
+  const knowledge = loadKnowledge();
+  const systemPrompt = SYSTEM_PROMPT_BASE + knowledge;
+
   const payload = {
     model,
     messages: [
-      { role: "system", content: SYSTEM_PROMPT },
+      { role: "system", content: systemPrompt },
       ...messages.map((m) => ({ role: m.role === "assistant" ? "assistant" : "user", content: m.content })),
     ],
-    temperature: 0.6,
-    max_tokens: 600,
+    temperature: 0.3,
+    max_tokens: 700,
     stream: true,
   };
 

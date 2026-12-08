@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, FlaskConical, GraduationCap } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, FlaskConical, GraduationCap } from "lucide-react";
 import { PROGRAMS } from "@/data/home";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -69,31 +69,31 @@ export const ProgramsSection = () => {
               className="mb-7"
             />
 
-            <div className="space-y-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {PROGRAMS.buttons.map((button, index) => {
                 const Icon = LEVEL_ICONS[index] ?? GraduationCap;
                 return (
                   <Link
                     key={button.label}
                     href={button.href}
-                    className="surface-card card-hover group flex items-center gap-4 p-4"
+                    className="surface-card card-hover group flex h-full flex-col p-5"
                   >
-                    <span className={`icon-tile shadow-none ${LEVEL_TILES[index] ?? "bg-brand text-white"}`}>
-                      <Icon aria-hidden="true" size={20} />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-semibold text-charcoal transition-colors group-hover:text-brand">
-                        {t(language, button.label)}
+                    <div className="flex items-start justify-between gap-3">
+                      <span className={`icon-tile shadow-none ${LEVEL_TILES[index] ?? "bg-brand text-white"}`}>
+                        <Icon aria-hidden="true" size={21} />
                       </span>
-                      <span className="mt-0.5 block text-xs leading-relaxed text-ink-soft">
-                        {t(language, LEVEL_DESCRIPTIONS[index])}
-                      </span>
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        size={17}
+                        className="mt-1 text-ink-soft transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
+                      />
+                    </div>
+                    <span className="mt-4 block text-sm font-semibold text-charcoal transition-colors group-hover:text-brand">
+                      {t(language, button.label)}
                     </span>
-                    <ArrowRight
-                      aria-hidden="true"
-                      size={17}
-                      className="shrink-0 text-ink-soft transition-transform duration-300 group-hover:translate-x-1 group-hover:text-brand"
-                    />
+                    <span className="mt-0.5 block text-xs leading-relaxed text-ink-soft">
+                      {t(language, LEVEL_DESCRIPTIONS[index])}
+                    </span>
                   </Link>
                 );
               })}
