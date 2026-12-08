@@ -120,7 +120,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    /* `clip` (not `hidden`) so horizontal overflow is contained without
+       creating a scroll container, which would break position: sticky. */
+    overflow-x: clip;
   }
 
   body {
@@ -129,7 +131,7 @@
     font-family: var(--font-sans);
     font-feature-settings: "rlig" 1, "calt" 1;
     text-rendering: optimizeLegibility;
-    overflow-x: hidden;
+    overflow-x: clip;
     position: relative;
     width: 100%;
     font-size: 17px;
