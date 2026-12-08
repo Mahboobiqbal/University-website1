@@ -61,7 +61,7 @@ export const Counter: React.FC<CounterProps> = ({
         className
       )}
     >
-      <span>{isInView ? count.toLocaleString("en-US") : "0"}</span>
+      <span className="font-numeric">{isInView ? count.toLocaleString("en-US") : "0"}</span>
       {suffix ? (
         <span className="ml-1 text-2xl font-semibold text-gold sm:text-3xl">{suffix}</span>
       ) : null}
