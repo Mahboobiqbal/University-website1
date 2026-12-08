@@ -434,8 +434,18 @@ export const WHY_CHOOSE = {
 export const FOOTER_BADGE = {
   image: "/uos_logo.png",
   items: [
-    { label: "Recognized by", value: "HEC", caption: "Higher Education Commission" },
-    { label: "Quality assured by", value: "QEC", caption: "Quality Enhancement Cell" },
+    {
+      label: "Recognized by",
+      value: "HEC",
+      caption: "Higher Education Commission",
+      logo: "/uos/offices/hec-logo.webp",
+    },
+    {
+      label: "Quality assured by",
+      value: "QEC",
+      caption: "Quality Enhancement Cell",
+      logo: "/uos/offices/qec.jpeg",
+    },
   ],
 };
 

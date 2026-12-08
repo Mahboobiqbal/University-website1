@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, Landmark } from "lucide-react";
@@ -8,6 +7,11 @@ import { FOUNDING_FACTS, HISTORY_MILESTONES } from "@/data/university-history";
 import { AccentTitle } from "@/components/ui/section-heading";
 
 const TEASER_YEARS = ["1972", "29 May 2010", "2016", "2026"];
+
+const firstSentence = (description: string) => {
+  const [sentence] = description.split(". ");
+  return sentence.endsWith(".") ? sentence : `${sentence}.`;
+};
 
 export const HistoryTeaserSection = () => {
   const milestones = TEASER_YEARS.map((year) =>
@@ -21,8 +25,8 @@ export const HistoryTeaserSection = () => {
       className="section-pad scroll-mt-36 border-y border-line bg-[#eef3ee]"
     >
       <div className="site-container">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
-          {/* Intro */}
+        {/* Intro + founding facts */}
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-16">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -58,18 +62,19 @@ export const HistoryTeaserSection = () => {
             </Link>
           </motion.div>
 
-          {/* Founding facts + milestones */}
-          <div className="space-y-8">
-            <dl className="grid grid-cols-2 gap-x-6 gap-y-6">
-              {FOUNDING_FACTS.map((fact, index) => (
-                <motion.div
-                  key={fact.label}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.4 }}
-                  transition={{ duration: 0.5, delay: index * 0.06, ease: "easeOut" }}
-                  className="border-l-2 border-brand/25 pl-4"
-                >
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+            className="surface-card p-6 sm:p-7"
+          >
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-500">
+              Founding facts
+            </p>
+            <dl className="mt-6 grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2">
+              {FOUNDING_FACTS.map((fact) => (
+                <div key={fact.label} className="border-l-2 border-brand/25 pl-4">
                   <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-500">
                     {fact.label}
                   </dt>
@@ -77,27 +82,43 @@ export const HistoryTeaserSection = () => {
                     {fact.value}
                   </dd>
                   <dd className="mt-1 text-xs leading-relaxed text-gray-500">{fact.note}</dd>
-                </motion.div>
+                </div>
               ))}
             </dl>
+          </motion.div>
+        </div>
 
-            <ol className="border-t border-[#e7e1d6]">
-              {milestones.map((milestone) => (
-                <li
-                  key={milestone.year}
-                  className="group grid grid-cols-[5.5rem_1fr] gap-4 border-b border-[#e7e1d6] py-3.5"
-                >
-                  <span className="text-xs font-semibold uppercase tracking-wide text-brand">
-                    {milestone.year}
-                  </span>
-                  <span className="text-sm leading-relaxed text-gray-700">
-                    <span className="font-medium text-charcoal">{milestone.title}.</span>{" "}
-                    {milestone.description.split(". ")[0]}.
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
+        {/* Milestones timeline */}
+        <div className="mt-12 lg:mt-16">
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="eyebrow mb-6 text-brand"
+          >
+            Milestones
+          </motion.p>
+          <ol className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            {milestones.map((milestone, index) => (
+              <motion.li
+                key={milestone.year}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.5, delay: index * 0.05, ease: "easeOut" }}
+                className="border-t-2 border-brand/20 pt-5"
+              >
+                <span className="text-xs font-semibold uppercase tracking-wide text-brand">
+                  {milestone.year}
+                </span>
+                <h3 className="mt-2 text-sm font-semibold text-charcoal">{milestone.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-gray-600">
+                  {firstSentence(milestone.description)}
+                </p>
+              </motion.li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

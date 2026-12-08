@@ -10,13 +10,23 @@ import { t } from "@/lib/i18n";
 export function FaqSection() {
   const { language } = useLanguage();
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+
   return (
-    <section id="faq" className="section-pad relative isolate overflow-hidden bg-white">
-      <div
-        aria-hidden="true"
-        className="home-glow home-glow-brand -right-32 top-10 h-80 w-80"
+    <section id="faq" className="section-pad bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <div className="site-container relative">
+      <div className="site-container">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
           <div className="self-start lg:sticky lg:top-32">
             <SectionHeading
@@ -29,12 +39,18 @@ export function FaqSection() {
               <MessageCircleQuestion aria-hidden="true" size={18} />
               {t(language, FAQS.contact.label)}
             </Button>
+            <p className="mt-4 max-w-sm text-xs leading-relaxed text-ink-soft">
+              {t(language, "Answers reflect the current official admission notices.")}
+            </p>
           </div>
 
           <div className="space-y-3">
             {FAQS.items.map((item) => (
-              <details key={item.question} className="surface-card group overflow-hidden">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 p-5 text-left [&::-webkit-details-marker]:hidden">
+              <details
+                key={item.question}
+                className="surface-card group overflow-hidden transition-colors open:border-brand/25 open:shadow-card-hover"
+              >
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 p-5 text-left transition-colors hover:bg-paper/60 [&::-webkit-details-marker]:hidden">
                   <span className="min-w-0">
                     <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-brand">
                       {t(language, item.category)}
@@ -43,7 +59,7 @@ export function FaqSection() {
                       {t(language, item.question)}
                     </span>
                   </span>
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-paper text-charcoal transition-transform duration-300 group-open:rotate-180">
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line bg-paper text-charcoal transition-all duration-300 group-open:rotate-180 group-open:border-brand group-open:bg-brand group-open:text-white">
                     <ChevronDown aria-hidden="true" size={16} />
                   </span>
                 </summary>

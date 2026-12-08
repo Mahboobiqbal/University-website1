@@ -11,6 +11,7 @@ import { useLanguage } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
 
 const LEVEL_ICONS = [GraduationCap, BookOpen, FlaskConical];
+const LEVEL_TILES = ["bg-brand text-white", "bg-green text-white", "bg-gold text-charcoal"];
 const LEVEL_DESCRIPTIONS = [
   "BS and professional degree programs",
   "Advanced coursework and research",
@@ -77,11 +78,7 @@ export const ProgramsSection = () => {
                     href={button.href}
                     className="surface-card card-hover group flex items-center gap-4 p-4"
                   >
-                    <span
-                      className={`icon-tile ${
-                        index === 1 ? "icon-tile-green" : index === 2 ? "icon-tile-gold" : "icon-tile-brand"
-                      }`}
-                    >
+                    <span className={`icon-tile shadow-none ${LEVEL_TILES[index] ?? "bg-brand text-white"}`}>
                       <Icon aria-hidden="true" size={20} />
                     </span>
                     <span className="min-w-0 flex-1">

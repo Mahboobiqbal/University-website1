@@ -40,6 +40,12 @@ const DEPARTMENT_ICONS = [
   HeartPulse,
 ];
 
+const DEPARTMENT_TILES = [
+  "bg-brand text-white",
+  "bg-green text-white",
+  "bg-gold text-charcoal",
+];
+
 const FEATURED_DEPARTMENTS = FEATURED_IDS.map((id) =>
   DEPARTMENTS.find((department) => department.id === id)
 ).filter((department): department is (typeof DEPARTMENTS)[number] => Boolean(department));
@@ -77,7 +83,6 @@ export function DepartmentsSection() {
             "Discover the disciplines, faculty and programs that make up the University of Swat's academic community."
           )}
           action={{ label: t(language, "View all departments"), href: "/departments" }}
-          actionClassName="glass-button-outline border-brand/30"
           className="mb-10 lg:mb-14"
         />
 
@@ -98,12 +103,8 @@ export function DepartmentsSection() {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <span
-                      className={`icon-tile ${
-                        index % 3 === 1
-                          ? "icon-tile-green"
-                          : index % 3 === 2
-                            ? "icon-tile-gold"
-                            : "icon-tile-brand"
+                      className={`icon-tile shadow-none ${
+                        DEPARTMENT_TILES[index % 3] ?? "bg-brand text-white"
                       }`}
                     >
                       <Icon aria-hidden="true" size={21} />
@@ -120,10 +121,14 @@ export function DepartmentsSection() {
                   <h3 className="mt-1.5 line-clamp-2 text-base font-semibold leading-snug text-charcoal transition-colors group-hover:text-brand">
                     {department.name.replace(/^Department of /, "")}
                   </h3>
-                  <div className="mt-auto flex items-center gap-2 pt-4 text-xs font-medium text-ink-soft">
-                    <span>{department.programs.length}</span>
-                    <span>{t(language, "programs")}</span>
-                  </div>
+                  {department.programs.length > 0 ? (
+                    <div className="mt-auto flex items-center gap-2 pt-4 text-xs font-medium text-ink-soft">
+                      <span>{department.programs.length}</span>
+                      <span>
+                        {t(language, department.programs.length === 1 ? "program" : "programs")}
+                      </span>
+                    </div>
+                  ) : null}
                 </Link>
               </motion.div>
             );
