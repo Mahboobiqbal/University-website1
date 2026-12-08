@@ -22,6 +22,7 @@ export default function DepartmentsPage() {
         faculty: detail?.faculty || faculty.name,
         programs: detail?.programs.length ?? 0,
         facultyMembers: detail?.facultyMembers.length ?? 0,
+        levels: Array.from(new Set(detail?.programs.map((program) => program.level) ?? [])),
       };
     })
   );
