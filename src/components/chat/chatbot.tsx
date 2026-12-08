@@ -624,7 +624,7 @@ export function Chatbot() {
               <button
                 key={item.label}
                 onClick={() => handleSend(item.query)}
-                disabled={isTyping}
+                disabled={false}
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 py-1 text-xs text-charcoal hover:border-brand hover:text-brand hover:bg-white transition-colors disabled:opacity-50 shadow-2xs"
               >
                 <item.icon className="h-3 w-3 text-brand" />
@@ -710,12 +710,11 @@ export function Chatbot() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about admissions, programs, fees..."
-                disabled={isTyping}
-                className="flex-1 rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-charcoal outline-none transition-colors focus:border-brand focus:bg-white placeholder:text-gray-400 disabled:opacity-60"
+                className="flex-1 rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-charcoal outline-none transition-colors focus:border-brand focus:bg-white placeholder:text-gray-400"
               />
               <button
                 type="submit"
-                disabled={!input.trim() || isTyping}
+                disabled={!input.trim()}
                 aria-label="Send message"
                 className="flex h-9.5 px-4 shrink-0 items-center justify-center rounded-full bg-brand text-white transition-all hover:bg-[#5e1917] disabled:opacity-40 disabled:hover:bg-brand gap-1.5 text-xs font-medium uppercase tracking-wider shadow-sm"
               >
