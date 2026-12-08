@@ -1,4 +1,3 @@
-import { InnerPageLayout } from "@/components/layout/inner-page-layout";
 import {
   DepartmentsDirectory,
   type DepartmentTile,
@@ -27,9 +26,5 @@ export default function DepartmentsPage() {
     })
   );
 
-  return (
-    <InnerPageLayout contentClassName="overflow-visible border-0 bg-transparent shadow-none sm:rounded-none">
-      <DepartmentsDirectory departments={tiles} />
-    </InnerPageLayout>
-  );
+  return <DepartmentsDirectory departments={tiles} />;
 }

@@ -8,6 +8,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   ChevronDown,
+  ChevronRight,
   GraduationCap,
   Search,
   Users,
@@ -105,20 +106,44 @@ export function DepartmentsDirectory({ departments }: { departments: DepartmentT
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-pine text-white">
         <Image
-          src="/uos/hero-1.jpg"
+          src="/uos/campus-main.jpg"
           alt="University of Swat campus"
           fill
           priority
           sizes="100vw"
-          className="object-cover"
+          className="object-cover object-center"
         />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,26,20,0.55)_0%,rgba(6,26,20,0.72)_48%,rgba(6,26,20,0.95)_100%)]"
         />
 
-        <div className="relative flex min-h-[560px] flex-col justify-end px-5 pb-7 pt-14 sm:px-8 md:min-h-[620px] lg:px-12 lg:pb-9 lg:pt-20">
-          <div className="max-w-3xl">
+        <div className="relative flex min-h-[560px] flex-col px-5 pb-7 pt-[132px] sm:px-8 md:min-h-[620px] lg:px-12 lg:pb-9 xl:pt-[196px]">
+          <nav aria-label="Breadcrumb">
+            <ol className="flex flex-wrap items-center gap-2 text-xs font-medium text-white/70 sm:text-sm">
+              <li>
+                <Link href="/" className="transition-colors hover:text-gold-soft">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true">
+                <ChevronRight className="h-3.5 w-3.5" />
+              </li>
+              <li>
+                <span className="text-white/90">Academics</span>
+              </li>
+              <li aria-hidden="true">
+                <ChevronRight className="h-3.5 w-3.5" />
+              </li>
+              <li>
+                <span aria-current="page" className="text-gold-soft">
+                  Departments
+                </span>
+              </li>
+            </ol>
+          </nav>
+
+          <div className="mt-auto max-w-3xl pt-10">
             <p className="eyebrow flex items-center gap-3 text-gold-soft">
               <span aria-hidden="true" className="h-[2px] w-10 bg-gold" />
               Academics
@@ -183,7 +208,8 @@ export function DepartmentsDirectory({ departments }: { departments: DepartmentT
             </button>
 
             {/* A-Z index */}
-            <div className="flex w-full flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+            <div className="w-full overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div className="mx-auto flex w-max items-center justify-center gap-1 sm:gap-1.5">
               <button
                 type="button"
                 onClick={() => chooseLetter(null)}
@@ -225,6 +251,7 @@ export function DepartmentsDirectory({ departments }: { departments: DepartmentT
                   </button>
                 );
               })}
+              </div>
             </div>
           </div>
         </div>
