@@ -15,7 +15,7 @@ import {
   ExternalLink,
   ChevronRight,
 } from "lucide-react";
-import { type ChatMessage } from "@/lib/chatbot";
+import { getLocalAnswer, type ChatMessage } from "@/lib/chatbot";
 
 const INITIAL_MESSAGES: ChatMessage[] = [
   {
@@ -36,8 +36,11 @@ Select a query topic below or enter your question directly.`,
 const QUICK_PROMPTS = [
   { label: "Fall Admissions", icon: GraduationCap, query: "How do I apply for admissions?" },
   { label: "Degree Programs", icon: BookOpen, query: "What academic programs and degrees are offered?" },
+  { label: "Eligibility", icon: GraduationCap, query: "What are the admission eligibility requirements?" },
+  { label: "Fee Structure", icon: CreditCard, query: "What is the fee structure?" },
+  { label: "Scholarships", icon: CreditCard, query: "What scholarships are available?" },
   { label: "Campus Locations", icon: MapPin, query: "Where are the University campuses located?" },
-  { label: "Fees & Scholarships", icon: CreditCard, query: "What is the fee structure and scholarship options?" },
+  { label: "Exams & Results", icon: BookOpen, query: "Where can I see exam results?" },
   { label: "Contact University", icon: PhoneCall, query: "How can I contact the Admissions Office?" },
 ];
 
@@ -390,7 +393,17 @@ export function Chatbot() {
   const [isOpen, setIsOpen] = React.useState(false);
   const [messages, setMessages] = React.useState<ChatMessage[]>(INITIAL_MESSAGES);
   const [input, setInput] = React.useState("");
-  const [isLoading, setIsLoading] = React.useState(false);
+  const [isTyping, setIsTyping] = React.useState(false);
+  const streamTimer = React.useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const stopStreaming = React.useCallback(() => {
+    if (streamTimer.current) {
+      clearInterval(streamTimer.current);
+      streamTimer.current = null;
+    }
+  }, []);
+
+  React.useEffect(() => stopStreaming, [stopStreaming]);
   const [suggestions, setSuggestions] = React.useState<string[]>([
     "How do I apply for BS Admissions?",
     "Where are the campuses located?",
@@ -413,61 +426,58 @@ export function Chatbot() {
 
   React.useEffect(() => {
     if (isOpen) {
-      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+      messagesEndRef.current?.scrollIntoView({
+        behavior: streamTimer.current ? "auto" : "smooth",
+      });
       setTimeout(() => inputRef.current?.focus(), 150);
     }
-  }, [isOpen, messages, isLoading]);
+  }, [isOpen, messages, isTyping]);
 
-  const handleSend = async (queryText?: string) => {
+  const handleSend = (queryText?: string) => {
     const textToSend = (queryText ?? input).trim();
-    if (!textToSend || isLoading) return;
+    if (!textToSend || isTyping) return;
 
     const userMessage: ChatMessage = { role: "user", content: textToSend };
-    const updatedMessages = [...messages, userMessage];
-
-    setMessages(updatedMessages);
+    setMessages((prev) => [...prev, userMessage]);
     if (!queryText) setInput("");
-    setIsLoading(true);
 
-    try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          messages: updatedMessages,
-        }),
+    const answer = getLocalAnswer(textToSend);
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reducedMotion) {
+      setMessages((prev) => [...prev, { role: "assistant", content: answer.reply }]);
+      setSuggestions(answer.suggestions);
+      return;
+    }
+
+    // Stream the answer locally: instant engine, fast typewriter reveal.
+    setSuggestions([]);
+    setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
+    setIsTyping(true);
+
+    let visible = 0;
+    streamTimer.current = setInterval(() => {
+      visible = Math.min(answer.reply.length, visible + 8);
+      const partial = answer.reply.slice(0, visible);
+      setMessages((prev) => {
+        const next = [...prev];
+        next[next.length - 1] = { role: "assistant", content: partial };
+        return next;
       });
 
-      if (!res.ok) {
-        throw new Error(`Chat API error: ${res.status}`);
+      if (visible >= answer.reply.length) {
+        stopStreaming();
+        setIsTyping(false);
+        setSuggestions(answer.suggestions);
       }
-
-      const data = await res.json();
-      const assistantMessage: ChatMessage = {
-        role: "assistant",
-        content: data.reply || "I am unable to answer this question right now. Please check [Admissions](/admissions) or [Contact](/contact).",
-      };
-
-      setMessages((prev) => [...prev, assistantMessage]);
-
-      if (Array.isArray(data.suggestions) && data.suggestions.length > 0) {
-        setSuggestions(data.suggestions);
-      }
-    } catch {
-      setMessages((prev) => [
-        ...prev,
-        {
-          role: "assistant",
-          content:
-            "We are experiencing a temporary connectivity issue. Please visit the **[University of Swat Admissions Portal](/admissions)** or the [Contact directory](/contact).",
-        },
-      ]);
-    } finally {
-      setIsLoading(false);
-    }
+    }, 10);
   };
 
   const handleReset = () => {
+    stopStreaming();
+    setIsTyping(false);
     setMessages(INITIAL_MESSAGES);
     setSuggestions([
       "How do I apply for BS Admissions?",
@@ -555,7 +565,7 @@ export function Chatbot() {
               <button
                 key={item.label}
                 onClick={() => handleSend(item.query)}
-                disabled={isLoading}
+                disabled={isTyping}
                 className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gray-200 bg-white px-3 py-1 text-xs text-charcoal hover:border-brand hover:text-brand hover:bg-white transition-colors disabled:opacity-50 shadow-2xs"
               >
                 <item.icon className="h-3 w-3 text-brand" />
@@ -602,29 +612,8 @@ export function Chatbot() {
               </div>
             ))}
 
-            {/* Typing Indicator */}
-            {isLoading && (
-              <div className="flex gap-3 justify-start items-center">
-                <div className="h-7 w-7 shrink-0 flex items-center justify-center">
-                  <Image
-                    src="/uos_logo.png"
-                    alt="UOS Logo"
-                    width={26}
-                    height={26}
-                    className="object-contain animate-spin [animation-duration:3s]"
-                  />
-                </div>
-                <div className="rounded-2xl rounded-tl-xs bg-white px-4 py-2.5 border border-gray-100 shadow-sm flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-brand animate-pulse" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-brand animate-pulse [animation-delay:150ms]" />
-                  <span className="h-1.5 w-1.5 rounded-full bg-brand animate-pulse [animation-delay:300ms]" />
-                  <span className="text-xs text-gray-500 font-light ml-2">Looking up university data...</span>
-                </div>
-              </div>
-            )}
-
             {/* Suggestions Chips (Follow-up) */}
-            {!isLoading && suggestions.length > 0 && messages.length > 1 && (
+            {!isTyping && suggestions.length > 0 && messages.length > 1 && (
               <div className="pt-2 pl-10 space-y-1.5">
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-gray-400">
                   Related Topics:
@@ -662,12 +651,12 @@ export function Chatbot() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about admissions, programs, fees..."
-                disabled={isLoading}
+                disabled={isTyping}
                 className="flex-1 rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-charcoal outline-none transition-colors focus:border-brand focus:bg-white placeholder:text-gray-400 disabled:opacity-60"
               />
               <button
                 type="submit"
-                disabled={!input.trim() || isLoading}
+                disabled={!input.trim() || isTyping}
                 aria-label="Send message"
                 className="flex h-9.5 px-4 shrink-0 items-center justify-center rounded-full bg-brand text-white transition-all hover:bg-[#5e1917] disabled:opacity-40 disabled:hover:bg-brand gap-1.5 text-xs font-medium uppercase tracking-wider shadow-sm"
               >
