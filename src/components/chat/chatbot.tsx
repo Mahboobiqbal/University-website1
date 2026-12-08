@@ -15,7 +15,7 @@ import {
   ExternalLink,
   ChevronRight,
 } from "lucide-react";
-import { getLocalAnswer, type ChatMessage } from "@/lib/chatbot";
+import { getLocalAnswer, localMatchScore, type ChatMessage } from "@/lib/chatbot";
 
 const INITIAL_MESSAGES: ChatMessage[] = [
   {
@@ -441,38 +441,97 @@ export function Chatbot() {
     setMessages((prev) => [...prev, userMessage]);
     if (!queryText) setInput("");
 
-    const answer = getLocalAnswer(textToSend);
     const reducedMotion =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (reducedMotion) {
-      setMessages((prev) => [...prev, { role: "assistant", content: answer.reply }]);
-      setSuggestions(answer.suggestions);
+    const useAI = localMatchScore(textToSend) < 4;
+
+    if (!useAI) {
+      const answer = getLocalAnswer(textToSend);
+      if (reducedMotion) {
+        setMessages((prev) => [...prev, { role: "assistant", content: answer.reply }]);
+        setSuggestions(answer.suggestions);
+        return;
+      }
+
+      // Stream the local answer: instant engine, fast typewriter reveal.
+      setSuggestions([]);
+      setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
+      setIsTyping(true);
+
+      let visible = 0;
+      streamTimer.current = setInterval(() => {
+        visible = Math.min(answer.reply.length, visible + 8);
+        const partial = answer.reply.slice(0, visible);
+        setMessages((prev) => {
+          const next = [...prev];
+          next[next.length - 1] = { role: "assistant", content: partial };
+          return next;
+        });
+
+        if (visible >= answer.reply.length) {
+          stopStreaming();
+          setIsTyping(false);
+          setSuggestions(answer.suggestions);
+        }
+      }, 10);
       return;
     }
 
-    // Stream the answer locally: instant engine, fast typewriter reveal.
+    // AI fallback for anything the local KB cannot answer confidently.
     setSuggestions([]);
     setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
     setIsTyping(true);
 
-    let visible = 0;
-    streamTimer.current = setInterval(() => {
-      visible = Math.min(answer.reply.length, visible + 8);
-      const partial = answer.reply.slice(0, visible);
-      setMessages((prev) => {
-        const next = [...prev];
-        next[next.length - 1] = { role: "assistant", content: partial };
-        return next;
-      });
+    (async () => {
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: [...messages, { role: "user", content: textToSend }] }),
+        });
 
-      if (visible >= answer.reply.length) {
+        if (!res.ok || !res.body) {
+          throw new Error(`Chat API error: ${res.status}`);
+        }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let full = "";
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          full += decoder.decode(value, { stream: true });
+          const partial = full;
+          setMessages((prev) => {
+            const next = [...prev];
+            next[next.length - 1] = { role: "assistant", content: partial };
+            return next;
+          });
+        }
+
+        setSuggestions([
+          "How do I apply for admissions?",
+          "What programs are offered?",
+          "Where is the Main Campus?",
+        ]);
+      } catch {
+        setMessages((prev) => {
+          const next = [...prev];
+          next[next.length - 1] = {
+            role: "assistant",
+            content:
+              "We are experiencing a temporary connectivity issue. Please visit the **[University of Swat Admissions Portal](/admissions)** or the [Contact directory](/contact).",
+          };
+          return next;
+        });
+      } finally {
         stopStreaming();
         setIsTyping(false);
-        setSuggestions(answer.suggestions);
       }
-    }, 10);
+    })();
   };
 
   const handleReset = () => {

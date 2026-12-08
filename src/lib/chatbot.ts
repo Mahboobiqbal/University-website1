@@ -964,6 +964,22 @@ const BYE_PATTERN = /^(bye|goodbye|khuda hafiz|see you)\b/;
  * Instant local answer engine. Pure function – safe to run in the browser,
  * on the server, or in tests.
  */
+/**
+ * Returns how confidently the local knowledge base can answer a query
+ * (0 = no match). Useful to decide whether to use AI instead.
+ */
+export function localMatchScore(query: string): number {
+  const normalized = normalize(query);
+  const tokens = tokenize(normalized);
+  if (!normalized) return 0;
+  let best = 0;
+  for (const topic of TOPICS) {
+    const score = scoreTopic(topic, normalized, tokens);
+    if (score > best) best = score;
+  }
+  return best;
+}
+
 export function getLocalAnswer(query: string): LocalAnswer {
   const normalized = normalize(query);
   const tokens = tokenize(normalized);
