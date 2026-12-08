@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Palette, X, Pencil, Trash2, Plus, Check, Contrast as ContrastIcon } from "lucide-react";
+import { X, Pencil, Trash2, Plus, Check, Contrast as ContrastIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
@@ -140,35 +140,19 @@ export const ColorSwitcher = () => {
 
   return (
     <>
-      <div className="fixed right-0 top-[26%] z-[60] max-sm:top-auto max-sm:bottom-24">
-        <button
-          type="button"
-          onClick={() => setOpen((value) => !value)}
-          aria-label={t(language, "Change colour theme")}
-          aria-expanded={open}
-          aria-controls="theme-switcher-panel"
-          className="group relative flex h-12 w-12 items-center justify-center rounded-l-xl bg-brand text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition-transform duration-300 hover:-translate-x-0.5 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-        >
-          <Palette
-            aria-hidden="true"
-            size={20}
-            className="transition-transform duration-500 group-hover:rotate-12"
-          />
-        </button>
-
-        <div
-          id="theme-switcher-panel"
-          role="dialog"
-          aria-modal="false"
-          aria-hidden={!open}
-          aria-label={t(language, "Appearance settings")}
-          className={cn(
-            "absolute right-[3.25rem] top-0 max-h-[min(44rem,calc(100vh-2rem))] w-[22rem] overflow-y-auto rounded-2xl border border-gray-200 bg-white shadow-2xl transition-all duration-300 max-sm:top-auto max-sm:bottom-0",
-            open
-              ? "visible translate-x-0 opacity-100"
-              : "pointer-events-none invisible translate-x-3 opacity-0"
-          )}
-        >
+      <div
+        id="theme-switcher-panel"
+        role="dialog"
+        aria-modal="false"
+        aria-hidden={!open}
+        aria-label={t(language, "Appearance settings")}
+        className={cn(
+          "fixed right-4 top-24 z-[70] max-h-[min(44rem,calc(100vh-7rem))] w-[22rem] overflow-y-auto rounded-2xl border border-gray-200 bg-white shadow-2xl transition-all duration-300 max-sm:right-3 max-sm:top-auto max-sm:bottom-4 max-sm:w-[min(22rem,calc(100vw-1.5rem))]",
+          open
+            ? "visible translate-y-0 opacity-100"
+            : "pointer-events-none invisible translate-y-2 opacity-0"
+        )}
+      >
           <div className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-100 bg-white/95 px-5 py-4 backdrop-blur">
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gray-400">
@@ -329,7 +313,6 @@ export const ColorSwitcher = () => {
             </p>
           </div>
         </div>
-      </div>
       </div>
 
       {editorOpen && (
