@@ -1,0 +1,1526 @@
+
+================================================================================
+UNIVERSITY OF SWAT — SITE KNOWLEDGE BASE
+================================================================================
+Generated from the website's data files. Authoritative source for the AI assistant.
+Always prefer information here over general knowledge. If a fact is missing, say so and
+point the user to the relevant page or office.
+
+================================================================================
+UNIVERSITY OVERVIEW
+================================================================================
+Name: University of Swat (UoS)
+Established: 2010 (formal existence 7 July 2010). Public-sector university in Swat Valley, KP, Pakistan.
+Motto: Aspiring for Quality Education with Relevance
+Vice Chancellor: Prof. Dr. Husnul Amin
+Recognition: Higher Education Commission (HEC) of Pakistan
+Campuses: Main Campus, Charbagh, Swat; Women Campus.
+Contact (general): University of Swat, Main Campus, Charbagh, District Swat, KP, Pakistan
+VC Office: +92-946-730510 | Admissions Office: +92-946-920809 | Registrar: +92-946-920814 | Controller of Examinations: +92-946-920831 | Women Campus: +92-946-920867 / 920868
+Website: this site
+Stats: Teaching Departments: 22; Academic Programs: 49; Students: 10000; Sub-campuses: 2
+
+================================================================================
+FOUNDING FACTS
+================================================================================
+- Announced: 29 May 2010 (By the then Prime Minister of Pakistan during a visit to Swat)
+- Established: 7 July 2010 (By order of the Governor of Khyber Pakhtunkhwa)
+- First Vice Chancellor: August 2010 (Dr. Muhammad Farooq Khan (Shaheed))
+- Founding disciplines: 7 (At the first academic session, 2010–11)
+
+================================================================================
+HISTORY MILESTONES
+================================================================================
+- 1972: A long-standing demand — After the National Education Policy of 1972 reflected the need for a university in Swat, the then Prime Minister Zulfikar Ali Bhutto announced one during a visit to the valley. The demand remained unfulfilled for decades.
+- 29 May 2010: Announcement in Swat — Following the restoration of peace in the valley, the then Prime Minister of Pakistan announced the establishment of the University of Swat during his visit to Swat.
+- July 2010: Formal existence — The university came into formal existence by order of the Honourable Governor of Khyber Pakhtunkhwa, Mr. Awais Ahmad Ghani, with the prior approval of the President of Pakistan. HEC records the establishment date as 7 July 2010.
+- August 2010: First Vice Chancellor — Dr. Muhammad Farooq Khan (Shaheed), a psychiatrist and Islamic scholar, was appointed the first Vice Chancellor. The Higher Education Department handed over two buildings at Saidu Sharif to start academic work.
+- 2010–11: First academic session — The university opened with seven disciplines — Business Administration, Computer Science, Development Studies, Economics, Education, Law & Shariah and Statistics — with a few hundred students. Official records cite 272 students at the start.
+- 2011–12: Expanding teaching — Software Engineering was introduced, followed by new BS-level departments including Zoology, Microbiology and Environmental Sciences.
+- 2010s: A permanent home at Charbagh — Land was acquired for the university's own campus at Charbagh. Phase-I was completed with three academic blocks, boys and girls hostels, a mosque, library, examination section, administration block, staff residences, boundary wall and road infrastructure.
+- 2016: Women Campus — A second campus for women was established to widen access to higher education in the valley. In January 2024, HEC granted accreditation and NOC to four of its degree programmes: BS Zoology, BS Botany, BS Psychology and BS Home Economics.
+- 2017: Growth in scale — The university had grown to 22 teaching departments and 49 academic programmes across two sub-campuses, with more than 3,000 students enrolled — up from seven disciplines and 272 students in 2010.
+- 2025: Strategic Plan 2024–2030 — The 10th meeting of the Senate, held in May 2025, approved the University of Swat Strategic Plan 2024–2030, annual reports and the proposed University of Swat Statutes, 2024.
+- 2026: A new chapter — The university became the first in the province to launch a major solarisation project, and Prof. Dr. Husnul Amin assumed office as Vice Chancellor in October 2026.
+
+================================================================================
+VICE CHANCELLORS
+================================================================================
+- Prof. Dr. Husnul Amin (4 October 2026 – present) — Vice Chancellor: Current Vice Chancellor of the University of Swat.
+- Prof. Dr. Muhammad Qasim (3 June 2026 – 4 October 2026) — Acting Vice Chancellor
+- Prof. Dr. Hassan Sher (7 October 2022 – 2 June 2026) — Vice Chancellor: Previously served as Pro Vice Chancellor and as Acting Vice Chancellor.
+- Prof. Dr. Hassan Sher (18 December 2021 – 7 October 2022) — Acting Vice Chancellor
+- Prof. Dr. Muhammad Jamal Khan (20 December 2017 – 18 December 2022) — Vice Chancellor
+- Prof. Dr. Jehan Bakht (7 December 2015 – 9 June 2017) — Acting Vice Chancellor
+- Prof. Dr. Muhammad Jahanzeb Khan Yousafzai (3 December 2011 – 2 December 2015) — Vice Chancellor
+- Prof. Dr. Muhammad Farooq Swati (3 December 2011) — Acting Vice Chancellor
+- Dr. Muhammad Farooq Khan (Shaheed) (August 2010 – 2 October 2010) — Vice Chancellor: Founding Vice Chancellor. A psychiatrist and Islamic scholar, he was assassinated in Mardan on 2 October 2010 and was awarded Sitara-e-Imtiaz posthumously.
+
+================================================================================
+FACULTIES AND DEPARTMENTS
+================================================================================
+Faculty: Religious, Languages, Humanities & Legal Studies
+  - Department of English and Foreign Languages (id: english-foreign-languages) → /department/english-foreign-languages
+  - Department of Islamic and Arabic Studies (id: islamic-arabic-studies) → /department/islamic-arabic-studies
+  - Department of Pashto and Local Languages (id: pashto-local-languages) → /department/pashto-local-languages
+  - Department of Law & Shariah (id: law-shariah) → /department/law-shariah
+  - Department of Urdu (id: urdu) → /department/urdu
+Faculty: Physical, Numerical & Computational Sciences
+  - Department of Physics (id: physics) → /department/physics
+  - Department of Computer and Software Technology (id: computer-software-technology) → /department/computer-software-technology
+  - Department of Mathematics and Statistics (id: mathematics-statistics) → /department/mathematics-statistics
+  - Department of Geology (id: geology) → /department/geology
+Faculty: Management, Art & Social Sciences
+  - Department of Economics and Development Studies (id: economics-development-studies) → /department/economics-development-studies
+  - Department of Archaeology (id: archaeology) → /department/archaeology
+  - Department of Tourism and Hospitality (id: tourism-hospitality) → /department/tourism-hospitality
+  - Department of Management & Commerce (id: management-commerce) → /department/management-commerce
+  - Department of Pakistan Studies (id: pakistan-studies) → /department/pakistan-studies
+  - Department of Media and Communication Studies (id: media-communication-studies) → /department/media-communication-studies
+  - Department of Social and Gender Studies (id: social-gender-studies) → /department/social-gender-studies
+  - Department of Psychological Studies (id: psychological-studies) → /department/psychological-studies
+  - Department of Education and Staff Training (id: education-staff-training) → /department/education-staff-training
+Faculty: Biological & Chemical Sciences
+  - Department of Environmental Sciences (id: environmental-sciences) → /department/environmental-sciences
+  - Department of Chemistry (id: chemistry) → /department/chemistry
+  - Department of Zoology (id: zoology) → /department/zoology
+  - Department of Agricultural Sciences and Forestry (id: agricultural-sciences-forestry) → /department/agricultural-sciences-forestry
+  - Department of Botany (id: botany) → /department/botany
+  - Department of Biotechnology, Genetics, Forensic and Microbiology (id: biotechnology-genetics-forensic-microbiology) → /department/biotechnology-genetics-forensic-microbiology
+Faculty: Faculty of Allied Health Sciences
+  - Faculty of Allied Health Sciences (id: allied-health-sciences) → /department/allied-health-sciences
+Faculty: Hunerkada (Centre of Excellence for Art & Culture)
+  - Hunerkada (id: hunerkada) → /department/hunerkada
+
+================================================================================
+DEPARTMENTS (DETAILED)
+================================================================================
+
+--- Department of Physics (id: physics) ---
+Faculty: Physical, Numerical & Computational Sciences
+Page: /department/physics
+Source: https://uswat.edu.pk/department_of_physics/
+Description: Department of Physics provides the best possible education in the subject so that the students will utilize the knowledge of Physics in practical life which will be beneficial for the society. The primary aim of the programme is to produce broad-based graduates, able to face the challenges of the modern world. This programme will equip the students with firm foundation in principles of Physics and their applications. The graduates will be able to apply their knowledge of Physics for their professional growth and for obtaining further Higher Education in specialized fields of Physics.
+Vision: The main objective of starting Physics programme is to impart students with a conceptual understanding of the fundamental principles of physics, natural laws and their interpretation, as well as mathematical formulation of the physical phenomena in nature. It is aimed to develop the critical skills of the students necessary for solving problems from their physical surroundings and to instill a deep appreciation of the need for optimum utilization of natural resources and environment.
+Mission: To produce well trained graduates and researchers capable enough to address the future challenges both at regional and international levels. Apart from teaching, our mission is to cultivate an enthusiastic research culture by establishing laboratories equipped with sophisticated research facilities and establishing strong collaborations with other national and international institutions.
+Programs:
+  - BS in Physics (Undergraduate)
+  - MS/M-Phil in Physics (MS/MPhil)
+Curriculum / schemes of study:
+  - BS Physics Fall 2021 onwards: https://uswat.edu.pk/wp-content/uploads/2024/02/BS-Physics-BOS-file-for-fall-2021-onwards-UOswat.pdf
+  - MPhil & PhD: https://uswat.edu.pk/wp-content/uploads/2024/02/MPhilPhD-BOS-File-Physics-UOSwat.pdf
+Faculty members:
+  - Dr. Kefayat Ullah — Associate Professor / Chairman | email: kefsayed@uswat.edu.pk
+  - Dr. Amin Ur Rashid — Associate Professor | email: amin_physics@uswat.edu.pk
+  - Dr. Fazli Hadi — Associate Professor | email: hadiphysics@uswat.edu.pk
+  - Dr. Salah Uddin — Assistant Professor
+  - Dr. Rafi ud Din — Assistant Professor | email: rafiuddin@uswat.edu.pk
+Contact: email (see department page) | office: Department of Physics, Main Campus at Charbagh
+Fee structure (indicative):
+  - BS in Physics: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  - MS/M-Phil in Physics: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Archaeology (id: archaeology) ---
+Faculty: Management, Art & Social Sciences
+Page: /department/archaeology
+Source: https://uswat.edu.pk/department-of-archaeology/
+Description: The concept of exploration, documentation and excavation of the archaeological heritage of Indo-Pakistan region originated in the 18th century. As the Swat Valley is exceptionally rich in archaeological remains, spanning from prehistoric times to the early Islamic era, the University of Swat launched a BS degree program in this discipline under the umbrella of the Institute of Cultural Heritage, Tourism and Hospitality in 2018. In 2025, the Institute was bifurcated into the Department of Tourism and Hospitality and the Department of Archaeology, which formally started academic activities from fall semester 2025.
+Vision: To become a leading department in archaeological research, education, and heritage management in Pakistan, with a special focus on the Swat Valley and the wider Indo-Pakistan region, by fostering global collaborations, advancing innovative methods of exploration, excavation, and conservation, and contributing to the preservation of cultural heritage for future generations.
+Mission: To prepare skilled professionals in Archaeology and Cultural Heritage Management, equip students with advanced knowledge for the protection and promotion of the region's cultural resources, integrate the cultural heritage sector with the tourism industry, and build professional competencies in exploration, documentation, excavation, and conservation of archaeological sites and monuments of Pakistan.
+Programs:
+  - BS Archaeology (Undergraduate)
+Curriculum / schemes of study:
+  - Scheme of studies BS Archaeology, Fall 2025: https://uswat.edu.pk/wp-content/uploads/2025/10/Scheme-of-studies-BS-Archaeology-Fall-2025-1.pdf
+Faculty members:
+  - Dr. Zarawar Khan — Assistant Professor / In-charge | email: zarawarkhan@uswat.edu.pk
+  - Mr. Muhammad Waliullah — Lecturer | email: mwali@uswat.edu.pk
+Contact: email (see department page) | office: Department of Archaeology, Academic Block B, Main Campus, Charbagh, Swat
+Fee structure (indicative):
+  - BS Archaeology: admission PKR 12,000, annual PKR 40,000, per semester PKR 20,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Faculty of Allied Health Sciences (id: allied-health-sciences) ---
+Faculty: Faculty of Allied Health Sciences
+Page: /department/allied-health-sciences
+Source: https://uswat.edu.pk/faculty/
+Description: The establishment of the Faculty of Allied Health Sciences, University of Swat was approved in the 9th meeting of the Senate of the University of Swat. Four different departments are working under this faculty, offering a diverse array of degree programs. The main objective of the study programs is to equip graduates with up-to-date knowledge and skills necessary for handling patients and health-related emergency situations professionally by following national and international standards and ethical practices.
+Vision: The Faculty of Allied Health Sciences is determined to develop a skilled workforce to contribute to the national and knowledge economy of the country.
+Mission: Study programs in the Faculty of Allied Health Sciences are designed to educate students on the basic and advanced technologies related to Allied Health Sciences. The skilled graduates will contribute to the healthcare sector both nationally and internationally.
+Programs:
+  - BS Medical Laboratory Technology (MLT) (Undergraduate)
+  - BS Dental Technology (Undergraduate)
+  - Doctor of Physical Therapy (DPT) (Undergraduate)
+  - BS Radiography & Imaging Technology (Undergraduate)
+Faculty members:
+  - Dr. Ali Akbar — Professor & Focal Person | email: aliakbar@uswat.edu.pk
+  - Dr. Nasib Zaman — Associate Professor | email: nasibzaman@uswat.edu.pk
+  - Dr. Zafar Ali — Assistant Professor | email: zafar@uswat.edu.pk
+Contact: email aliakbar@uswat.edu.pk | office: Faculty of Allied Health Sciences, Main Campus, Charbagh
+Fee structure (indicative):
+  - BS Medical Laboratory Technology (MLT): admission PKR 18,000, annual PKR 58,000, per semester PKR 29,000
+  - BS Dental Technology: admission PKR 18,000, annual PKR 56,000, per semester PKR 28,000
+  - Doctor of Physical Therapy (DPT): admission PKR 20,000, annual PKR 72,000, per semester PKR 36,000
+  - BS Radiography & Imaging Technology: admission PKR 18,000, annual PKR 58,000, per semester PKR 29,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of English and Foreign Languages (id: english-foreign-languages) ---
+Faculty: Religious, Languages, Humanities & Legal Studies
+Page: /department/english-foreign-languages
+Source: https://uswat.edu.pk/department-of-english-and-foreign-languages/
+Description: In today's world, English has assumed increasing significance because of its global relevance and as a key language for knowledge acquisition, dissemination, and as a medium of international communication. The program we offer in the department aims at producing graduates who will have strong written, oral and analytical skills in the English language that would help them fulfill their economic and socio-cultural needs. Moreover, the syllabus is designed to inculcate a creative, analytical and reflective mindset in our students. Their critical ability and independent thinking will not only help them groom into more conscientious individuals but they will also be able to respond in a more meaningful way to the opportunities and challenges in their societies in a rapidly changing world.
+Vision: To be a leading department nationally and internationally recognized for the study of English literature and linguistics. In the future, we aim to establish an excellence center for foreign language studies including English, Chinese, Japanese, German, Spanish, and French languages.
+Mission: To establish a high quality department that provides a high quality academic environment and relevant education for the needs of the students. We inculcate and groom creativity and independent thinking through student-centered participatory teaching methods.
+Programs:
+  - BS English (Undergraduate)
+  - MPhil (Linguistics) (MS/MPhil)
+Curriculum / schemes of study:
+  - BS English: https://uswat.edu.pk/wp-content/uploads/2020/01/CURRICULUM-ENGLISH-HEC-2017.pdf
+Faculty members:
+  - Dr. Syed Hanif Rasool — Associate Professor & Chairman | email: syedhanifrasool@uswat.edu.pk
+  - Dr. Syed Shujaat Ali — Associate Professor | email: shujaat@uswat.edu.pk
+  - Dr. Imdad Ullah Khan — Assistant Professor | email: imdad.khan@uswat.edu.pk
+  - Mr. Zakirullah — Lecturer | email: zakirsalarkale@gmail.com
+  - Mr. Sadiq Hussain — Lecturer | email: sadiqhussain@uswat.edu.pk
+Contact: email defl@uswat.edu.pk | office: (see department page)
+Fee structure (indicative):
+  - BS English: admission PKR 12,000, annual PKR 38,000, per semester PKR 19,000
+  - MPhil (Linguistics): admission PKR 16,000, annual PKR 50,000, per semester PKR 25,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Islamic and Arabic Studies (id: islamic-arabic-studies) ---
+Faculty: Religious, Languages, Humanities & Legal Studies
+Page: /department/islamic-arabic-studies
+Source: https://uswat.edu.pk/department-of-islamic-and-arabic-studies/
+Description: Department of Islamic & Arabic Studies was launched in late 2017 with the purpose to enlighten the minds of graduates with the knowledge, skills and disposition of Quran and Sunnah. The department will provide a highly intellectual and aspirational environment to the scholar of the Islamic & Arabic studies to link and apply the knowledge of Quran and Sunnah in its true spirit for the revival of the Islamic knowledge and guidance of the society through educative intervention in the day-to-day routines of the academia and society. Keeping in view the global nature of the current world and the multidimensional challenges of the time, the need and importance of Islamic knowledge is paramount. Currently the department offers BS Islamic Studies, MPhil Islamic Studies, MPhil Arabic Studies and PhD Islamic Studies degree programs.
+Vision: Department of Islamic & Arabic Studies aspires to inculcate the knowledge of Islam with relevance to the contemporary world particularly from the relevance of quality and religious harmony.
+Mission: Department of Islamic & Arabic Studies has strengthened and channelized its resources to inculcate Islamic values and religious harmony among its graduates through intellectual interactions, research, dialogues and intra-faith modernity in relevance to the demands of the modern world.
+Programs:
+  - BS in Islamic Studies (Undergraduate)
+  - MPhil in Islamic Studies (MS/MPhil)
+  - MPhil in Arabic Studies (MS/MPhil)
+  - PhD in Islamic Studies (PhD)
+Curriculum / schemes of study:
+  - BS Islamic Studies Scheme of Studies Updated Fall 2025: https://uswat.edu.pk/wp-content/uploads/2025/10/BS-Islamic-Studies-Scheme-of-Studies-Updated-Fall-2025.pdf
+  - MPhil Arabic Studies Scheme of Studies Updated Fall 2025: https://uswat.edu.pk/wp-content/uploads/2025/10/MPhil-Arabic-Studies-Scheme-of-Studies-Updated-Fall-2025.pdf
+  - MPhil Islamic Studies Scheme of Studies Updated Fall 2025: https://uswat.edu.pk/wp-content/uploads/2025/10/MPhil-Islamic-Studies-Scheme-of-Studies-Updated-Fall-2025.pdf
+  - PhD Islamic Studies Scheme of Studies Updated Fall 2025: https://uswat.edu.pk/wp-content/uploads/2025/10/PhD-Islamic-Studies-Scheme-of-Studies-Updated-Fall-2025.pdf
+Faculty members:
+  - Dr. Muhammad Mushtaq Ahmad — Associate Professor, Chairman | email: mushtaq@uswat.edu.pk
+  - Dr. Yahya Khan — Assistant Professor | email: yahya@uswat.edu.pk
+  - Dr. Javed Khan — Assistant Professor | email: javedkhan@uswat.edu.pk
+  - Dr. Muhammad Noman — Assistant Professor | email: noman@uswat.edu.pk
+  - Dr. Shafiqa Bushra — Assistant Professor | email: shafiqbushra@uswat.edu.pk
+  - Dr. Zia Ud Din — Assistant Professor | email: zia@uswat.edu.pk
+  - Dr. Fazle Haq — Lecturer | email: fazlehaq@uswat.edu.pk
+Contact: email (see department page) | office: (see department page)
+Fee structure (indicative):
+  - BS in Islamic Studies: admission PKR 10,000, annual PKR 32,000, per semester PKR 16,000
+  - MPhil in Islamic Studies: admission PKR 16,000, annual PKR 48,000, per semester PKR 24,000
+  - MPhil in Arabic Studies: admission PKR 20,000, annual PKR 62,000, per semester PKR 31,000
+  - PhD in Islamic Studies: admission PKR 20,000, annual PKR 62,000, per semester PKR 31,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Pashto (id: pashto-local-languages) ---
+Faculty: Religious, Languages, Humanities & Legal Studies
+Page: /department/pashto-local-languages
+Source: https://uswat.edu.pk/department-of-pashto/
+Description: Welcome to the Department of Pashto at University of Swat, where we celebrate the rich cultural heritage and linguistic diversity of the Pashtun people. Established with a vision to preserve, promote, and advance the Pashto language, literature, and culture, our department stands as a beacon of excellence in Pashto studies. Our mission is to foster a deep understanding and appreciation of Pashto language, literature, and culture among students, scholars, and the wider community. Through rigorous academic programs, innovative research initiatives, and vibrant cultural activities, we aim to equip our students with the knowledge, skills, and insights necessary to engage critically with Pashto literature and contribute meaningfully to its development.
+Vision: Established with a vision to preserve, promote, and advance the Pashto language, literature, and culture, our department stands as a beacon of excellence in Pashto studies.
+Mission: Our mission is to foster a deep understanding and appreciation of Pashto language, literature, and culture among students, scholars, and the wider community. Through rigorous academic programs, innovative research initiatives, and vibrant cultural activities, we aim to equip our students with the knowledge, skills, and insights necessary to engage critically with Pashto literature and contribute meaningfully to its development.
+Programs:
+  - BS in Pashto (Undergraduate)
+Curriculum / schemes of study:
+  - BS Pashto: 
+Faculty members:
+  - Dr. Rafi Ullah — In-charge | email: rafiullah@uswat.edu.pk
+Contact: email (see department page) | office: (see department page)
+Fee structure (indicative):
+  - BS in Pashto: admission PKR 10,000, annual PKR 32,000, per semester PKR 16,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Law & Shari'a (id: law-shariah) ---
+Faculty: Religious, Languages, Humanities & Legal Studies
+Page: /department/law-shariah
+Source: https://uswat.edu.pk/department-of-law-sharia/
+Description: The Department of Law and Shari'a, University of Swat, is the 3rd of its kind in the entire country. It is the flagship Department of the University that is striving hard to enlighten the seeking minds not only with the religious knowledge but, also enrich them with the science of modern law. Students, after completing the degree shall have a thorough and correct understanding of Quran, Hadith, Fiqh and principals of Islamic Jurisprudence, besides preparing them to compete in the market as law practitioners. Law and Shari'a is a five-year degree programme aiming to attain the highest standards not only in academics but, also in research.
+Vision: To make faculty of law and sharia a very distinctive center of excellence which will provide legal education and produce graduates having full grasp of sharia and common law principles.
+Mission: To produce law graduates who are also to meet the challenges of today and tomorrow.
+Programs:
+  - BA LL.B (Law & Sharia'h) (Undergraduate)
+Curriculum / schemes of study:
+  - Approved BOS and BOF with Crurriculam for Law and Shariah: https://uswat.edu.pk/wp-content/uploads/2025/10/Approved-BOS-and-BOF-with-Crurriculam-for-Law-and-Shariah.pdf
+Faculty members:
+  - Mr. Amjad Hilal — Associate Professor and Chairman | email: amjadhilal@uswat.edu.pk
+  - Dr. Lutfullah Saqib — Professor | email: lutfullahsaqib@uswat.edu.pk
+  - Mr. Muhammad Islahuddin — Assistant Professor | email: m.islahuddin@uswat.edu.pk
+  - Mr. Qazi Ubaidullah — Assistant Professor | email: obaidullah@uswat.edu.pk
+  - Ms. Nazish Inayat — Lecturer | email: nazish@uswat.edu.pk
+  - Ms. Kalsoom Bibi — Lecturer | email: kalsoom@uswat.edu.pk
+Contact: email law.sharia@uswat.edu.pk | office: (see department page)
+Fee structure (indicative):
+  - BA LL.B (Law & Sharia'h): admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  - LLB (5 Years) Law & Shariah: admission PKR 18,000, annual PKR 55,000, per semester PKR 27,500
+  - LLB (5 Years): admission PKR 18,000, annual PKR 55,000, per semester PKR 27,500
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Urdu (id: urdu) ---
+Faculty: Religious, Languages, Humanities & Legal Studies
+Page: /department/urdu
+Source: https://uswat.edu.pk/department-of-urdu/
+Description: Welcome to the Department of Urdu, where we embrace the richness and diversity of the Urdu language, literature, and culture. Established with a commitment to fostering academic excellence and promoting cultural understanding, our department serves as a vibrant hub for Urdu studies and scholarship. Our mission is to cultivate a deep appreciation and understanding of Urdu language, literature, and culture among students, scholars, and the wider community. Through rigorous academic programs, innovative research endeavors, and dynamic cultural initiatives, we aim to equip our students with the knowledge, skills, and insights necessary to engage critically with Urdu literature and contribute meaningfully to its preservation and advancement.
+Mission: Our mission is to cultivate a deep appreciation and understanding of Urdu language, literature, and culture among students, scholars, and the wider community. Through rigorous academic programs, innovative research endeavors, and dynamic cultural initiatives, we aim to equip our students with the knowledge, skills, and insights necessary to engage critically with Urdu literature and contribute meaningfully to its preservation and advancement.
+Programs:
+  - BS in Urdu (Undergraduate)
+Curriculum / schemes of study:
+  - BS Urdu: 
+Faculty members:
+  - Dr. Lala Rukh — Associate Professor in Finance | email: lalarukh@uswat.edu.pk
+Contact: email (see department page) | office: (see department page)
+Fee structure (indicative):
+  - BS in Urdu: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  - BS Urdu: admission PKR 10,000, annual PKR 32,000, per semester PKR 16,000
+  - MPhil Urdu: admission PKR 15,000, annual PKR 46,000, per semester PKR 23,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Computer and Software Technology (id: computer-software-technology) ---
+Faculty: Physical, Numerical & Computational Sciences
+Page: /department/computer-software-technology
+Source: https://uswat.edu.pk/department-of-computer-and-software-technology/
+Description: The Department of Computer and Software Technology (Faculty of Physical, Numerical and Computational Sciences) is based at Main Campus, Charbagh, Swat. It aims to provide education and training at all levels and contribute to the national pool of computer scientists who can meet the demands of industry and academia. Undergraduate pathways cover Computer Science, Software Engineering, Information Technology, Artificial Intelligence and Data Science, with graduate study through MS and PhD Computer Science.
+Vision: To impart quality education at all levels, excel in research through national and international linkages, and prepare graduates who can transform knowledge, vision, language and large datasets into actionable decisions for industry, academia and society.
+Mission: To train students towards critical thinking and enable them to contribute to IT industries at national and international levels through workshops, seminars and research activities that prepare them for the job market.
+Objective: Recent advances in Computer Science have become key contributors to the information technology revolution. Computing software has gained tremendous importance, a growing software industry has evolved, and research and development in this discipline continue to receive substantial resources.
+Achievements:
+  - NCEAC accreditation for BS Computer Science, BS Information Technology and BS Software Engineering
+  - Academic Council approval of the BS Artificial Intelligence program
+  - Active Board of Studies curriculum updates for 2021 onward and 2025 program schemes
+  - HEC-approved PhD supervision capacity within the department
+  - Growing postgraduate pathways through MS and PhD in Computer Science
+Labs:
+  - Programming & Software Engineering Lab: Workstations for programming fundamentals, software projects, version control and testing practice.
+  - Networking Lab: Hands-on networking configuration and wireless systems experiments supporting teaching and research.
+  - AI & Data Science Lab: A shared environment for machine learning, data analysis and student AI/Data Science projects.
+  - Database & Information Systems Lab: Practical space for database design, information systems and applied IT coursework.
+Career paths: Software Engineer / Full-stack Developer; AI / ML Engineer; Data Analyst / Data Scientist; Network & Systems Administrator; QA / DevOps Engineer; IT Officer in public and private sectors; Research Associate / Higher studies through MS or PhD
+Admission notes:
+  - Typical undergraduate entry requires HSSC or equivalent with Mathematics and at least 50% aggregate, subject to university rules.
+  - Applicants should follow University of Swat admission timelines and merit lists.
+  - MS and PhD admissions follow university postgraduate regulations and supervisor availability.
+Programs:
+  - BS Computer Science (Undergraduate)
+  - BS Software Engineering (Undergraduate)
+  - BS Information Technology (Undergraduate)
+  - BS Artificial Intelligence (Undergraduate)
+  - BS Data Science (Undergraduate)
+  - MS Computer Science (MS/MPhil)
+  - PhD in Computer Science (PhD)
+Curriculum / schemes of study:
+  - Board of Studies of entire programs – 2025: https://uswat.edu.pk/wp-content/uploads/2025/11/Full-and-final-BOS.xlsx
+  - Fourth Board of Studies curriculum for 2021 intake and onward: https://uswat.edu.pk/wp-content/uploads/2019/09/BOF-File.pdf
+  - BS Computer Science: https://uswat.edu.pk/wp-content/uploads/2020/01/Com-Sci-BOS-2015.pdf
+  - BS Information Technology: https://uswat.edu.pk/wp-content/uploads/2020/01/BS-IT-2015.pdf
+  - BS Software Engineering: https://uswat.edu.pk/wp-content/uploads/2020/01/BS-SE-2015.pdf
+Faculty members:
+  - Dr. Niamat Ullah — Professor | email: niamat@uswat.edu.pk | office: Department of Computer & Software Technology | CV: https://uswat.edu.pk/wp-content/uploads/2025/09/Dr.-Niamat-Ullah-CV.pdf | bio: Dr. Niamat Ullah is a Professor of Computer Science at the University of Swat. His academic and research work focuses on wireless communication, wireless sensor networks, body area networks, and energy-efficient communication protocols. He earned his PhD in Computer Science from Inha University, South Korea, where his research covered the design and analysis of energy-efficient medium access control protocols for wireless sensor networks. | education: PhD in Computer Science (Inha University, South Korea, 2012); MSc in Computer Science (Quaid-e-Azam University, Islamabad, Pakistan); BSc (University of Peshawar, Pakistan) | research: Wireless Sensor Networks, Wireless Body Area Networks, Medium Access Control Protocols, Directional and Smart Antennas, Internet of Vehicles, Wireless Security | publications: Efficient Offline/Online Heterogeneous-Aggregated Signcryption Protocol for Edge Computing-Based Internet of Vehicles — IEEE Transactions on Intelligent Transportation Systems (2023) https://doi.org/10.1109/TITS.2023.3296974; A numerical study of a new non-linear fractal fractional mathematical model of malicious code propagation in wireless sensor networks — Computers and Security (2023); N-GPETS: Neural Attention Graph-Based Pre-Trained Statistical Model for Extractive Text Summarization — Computational Intelligence and Neuroscience (2022) https://doi.org/10.1155/2022/6241373; Diabetic Retinopathy Detection Using Genetic Algorithm-Based CNN Features and Error Correction Output Code SVM Framework — Wireless Communications and Mobile Computing (2022); Bilinear Pairing-Based Hybrid Signcryption for Secure Heterogeneous Vehicular Communications — IEEE Transactions on Vehicular Technology (2021) https://doi.org/10.1109/TVT.2021.3074353; An Empirical Investigation of the Challenges of Cloud-Based ERP Adoption in Pakistani SMEs — Scientific Programming (2021) https://doi.org/10.1155/2021/5547237; De-Motivators for the Adoption of Agile Methodologies for Large Scale Software Development Teams — Journal of Software: Evolution and Process (2020); Barriers to Software Outsourcing Partnership Formation: An Exploratory Analysis — IEEE Access (2019); WBAN MAC Protocols — Non-Saturation Modeling and Performance Analysis — KSII Transactions on Internet and Information Systems (2017); Type-2 Fuzzy Ontology-aided Recommendation Systems for IoT-based Healthcare — Computer Communications (2017); A Very Low Power MAC Protocol for Wireless Body Area Networks — Sensors (2011); Throughput and Delay Limits of Chirp Spread Spectrum-Based IEEE 802.15.4a — International Journal of Communication Systems (2011)
+  - Dr. Sana Ullah — Professor and Chairman | email: sana@uswat.edu.pk | office: Department of Computer & Software Technology, Main Campus | bio: Professor and Chairman of the Department of Computer and Software Technology. The department prepares skilled graduates for industry and academia through accredited BS, MS and PhD pathways and a growing research culture. Dr. Sana Ullah completed postdoctoral work at Gyeongsang National University, South Korea in 2019 and at ISEP/INESC-TEC, Porto, Portugal in 2015. He earned his PhD in wireless networks from Inha University, South Korea in 2011. | education: PhD in Wireless Networks (Inha University, South Korea, 2011); Postdoctoral Research (Gyeongsang National University, South Korea, 2019); Postdoctoral Research (ISEP/INESC-TEC, Porto, Portugal, 2015) | research: Wireless and Mobile Networking, Wireless Body Area Networks, IoT and Healthcare Networking, Energy-Efficient Communication
+  - Dr. Amjad Ali — Associate Professor | email: amjad@uswat.edu.pk | office: Department of Computer & Software Technology | bio: Associate Professor in Computer and Software Technology. Public academic records cover real-time systems, knowledge representation and computational logic, as well as prior university teaching and research service. | research: Real-Time Systems, Knowledge Representation, Computational Logic
+  - Dr. Kifayat Ullah — Assistant Professor, MS Coordinator | email: kifayat@uswat.edu.pk | office: Department of Computer & Software Technology | CV: https://uswat.edu.pk/wp-content/uploads/2024/04/kifayat-CV.pdf | bio: Dr. Kifayat Ullah is an Assistant Professor and MS Coordinator in Computer Science at the University of Swat. His teaching and research cover programming, algorithms, machine learning, data mining, and climate and hydrological modelling. He completed his PhD in Computer Science at the Asian Institute of Technology, Thailand. His doctoral research developed decision-support tools for regional climate-change impact assessment, trend analysis, and hydrological modelling. | education: PhD in Computer Science (Asian Institute of Technology, Thailand, 2013); MS in Computer Science (Asian Institute of Technology, Thailand); MSc in Computer Science (Hazara University, Pakistan); BSc (University of Peshawar, Pakistan) | research: Machine Learning, Data Mining, Advanced Algorithm Analysis, Climate Modelling, Low-Resource Languages, Sentiment Analysis | publications: Understanding the Research Challenges in Low-Resource Language and Linking Bilingual News Articles in Multilingual News Archive — Applied Sciences (2023) https://doi.org/10.3390/app13158566; A Deep Neural Network-Based Approach for Sentiment Analysis of Movie Reviews — Complexity (2022) https://doi.org/10.1155/2022/5217491; Student’s performance prediction model and affecting factors using classification techniques — Education and Information Technologies (2022) https://doi.org/10.1007/s10639-022-10988-8; Enhancing Healthcare through Detection and Prevention of COVID-19 Using IoT and Mobile Application — Mobile Information Systems (2021); Hybrid Sharpening Transformation Approach for Multifocus Image Fusion — Journal of Healthcare Engineering (2021); Fully Convolutional CaptionNet: Siamese Difference Captioning Attention Model — IEEE Access (2019); Analyzing Apriori and FP-Growth Algorithm on an Arabic Corpus — International Journal of Advanced Research in Computer Science and Software Engineering (2016); Modeling MAC Protocol Based on Framed Slotted Aloha for Low Energy Critical Infrastructure Sensor Networks — International Journal of Distributed Sensor Networks (2015); A Decision Support Tool for Selection of Suitable General Circulation Model and Future Climate Assessment — Journal of Earth Science & Climatic Change (2012); A web based Disaster Management-Mitigation Framework using ICT and Open Source Software — Journal of Information Technology (2012)
+  - Dr. Fazal Qudus Khan — Assistant Professor | email: fazal.qudus@uswat.edu.pk | office: Department of Computer & Software Technology | bio: Assistant Professor in the Department of Computer and Software Technology at the University of Swat.
+  - Mr. Umar Ali — Lecturer | email: umarali@uswat.edu.pk | office: Department of Computer & Software Technology | CV: https://uswat.edu.pk/wp-content/uploads/2024/04/Umar-ali-Curriculum-ViteaFinal.pdf | bio: Lecturer with an MS in Computer Science from the Asian Institute of Technology, Thailand. Research includes cloud-based public services, privacy and citizen adoption of digital government services. | education: MS Computer Science (Asian Institute of Technology, Thailand); MPhil (University of Peshawar, Pakistan); MSc and BSc (University of Peshawar, Pakistan) | research: Cloud Computing, E-Government Services, Privacy and Citizen Adoption, Applied Computing
+  - Mr. Naeem Ullah — Lecturer | email: naeem@uswat.edu.pk | office: Department of Computer & Software Technology | CV: https://uswat.edu.pk/wp-content/uploads/2024/04/Naeem-CV-1.pdf | bio: Lecturer with an MSc in Software Engineering from Mälardalen University, Sweden, and a BS in Computer Science from the University of Malakand. Technical background includes PHP, Java, MySQL, HTML, CSS, JavaScript, SQL Server and Oracle. | education: MSc in Software Engineering (Mälardalen University, Sweden); BS in Computer Science (University of Malakand, Pakistan) | research: Requirements Engineering, Global Software Development, Software Engineering Practice
+  - Dr. Usman Ali — Lecturer | email: usman@uswat.edu.pk | office: Department of Computer & Software Technology | CV: https://uswat.edu.pk/wp-content/uploads/2024/04/Usman-CV2.pdf | bio: Lecturer with research focused on cybersecurity and lightweight security for Internet of Things devices. | education: PhD in Cyber Security (University of Malaya, 2024); MS in Computer Engineering (NUST, Pakistan, 2015); BS in Computer Engineering (GIKI, Pakistan, 2011) | research: Cybersecurity, IoT Security, Cryptographic Authentication, Signcryption
+  - Mr. Abdul Haq — Lecturer | email: abdulhaq@uswat.edu.pk | office: Department of Computer & Software Technology | CV: https://uswat.edu.pk/wp-content/uploads/2025/09/Abdul-Haq-CV.pdf | bio: Lecturer appointed in September 2025. CV records work in information security, task scheduling and delay-tolerant networks. | education: MS in Information Security (COMSATS, 2017); BS in Computer Science (University of Malakand, Pakistan, 2014); PhD in Computer Science (University of Swat (in progress)) | research: Information Security, Task Scheduling, Parallel Processing, Delay-Tolerant Networks
+Contact: email dcst@uswat.edu.pk | office: Department of Computer & Software Technology, Main Campus, University of Swat
+Fee structure (indicative):
+  - BS Computer Science: admission PKR 15,000, annual PKR 46,000, per semester PKR 23,000
+  - BS Software Engineering: admission PKR 15,000, annual PKR 48,000, per semester PKR 24,000
+  - BS Information Technology: admission PKR 15,000, annual PKR 46,000, per semester PKR 23,000
+  - BS Artificial Intelligence: admission PKR 15,000, annual PKR 48,000, per semester PKR 24,000
+  - BS Data Science: admission PKR 15,000, annual PKR 48,000, per semester PKR 24,000
+  - MS Computer Science: admission PKR 18,000, annual PKR 58,000, per semester PKR 29,000
+  - PhD in Computer Science: admission PKR 20,000, annual PKR 65,000, per semester PKR 32,500
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Mathematics and Statistics (id: mathematics-statistics) ---
+Faculty: Physical, Numerical & Computational Sciences
+Page: /department/mathematics-statistics
+Source: https://uswat.edu.pk/department-of-mathematics-and-statistics/
+Description: In today's world every day we are faced with situations where statistics can be applied, and statistics can be used to determine the potential outcome of thousands of things where the human mind alone wouldn't be able to. The department of statistics started functioning in 2010 with the establishment of University of Swat and is committed to train students to meet the demand and developing careers in teaching and other government and public sector organizations. Recent advancement in computer technology has opened up more employment prospects for Statisticians in fields such as medical research, agriculture research, industry and education.
+Mission: The department promotes advanced learning methodologies and persistently strives to develop creative thinking skills in students in order to prepare them to take effective decisions on the basis of applying the statistical methods. No doubt the use of modern statistical soft wares has made the science of statistics more accurate.
+Programs:
+  - BS Mathematics (Undergraduate)
+  - BS Statistics (Undergraduate)
+  - MPhil Mathematics (MS/MPhil)
+  - Phd Mathematics (PhD)
+Curriculum / schemes of study:
+  - Scheme of Studies 2024: https://uswat.edu.pk/wp-content/uploads/2025/01/Scheme-of-Studies-2024.pdf
+Faculty members:
+  - Dr. Faiz Muhammad Khan — Associate Professor & Chairman | email: drfaiz@uswat.edu.pk
+  - Dr. Ghaus ur Rahman — Associate Professor of Mathematics | email: dr.ghaus@uswat.edu.pk
+  - Dr. Amir Khan — Assistant Professor of Mathematics | email: amirkhan@uswat.edu.pk
+  - Dr. Iftikhar Ahmed — Assistant Professor of Mathematics | email: iftikhar@uswat.edu.pk
+  - Dr. Gohar Ayub — Assistant Professor of Statistics | email: goharayub@uswat.edu.pk
+  - Dr. Amjad Ali — Assistant Professor of Mathematics | email: amjadali@uswat.edu.pk
+  - Dr. Mahrukh Anum — Lecturer in Statistics | email: mahrukhanum@uswat.edu.pk
+  - Dr. Asaf Khan — Lecturer in Mathematics | email: asafkhan@uswat.edu.pk
+Contact: email (see department page) | office: Main Campus University of Swat
+Fee structure (indicative):
+  - BS Mathematics: admission PKR 12,000, annual PKR 40,000, per semester PKR 20,000
+  - BS Statistics: admission PKR 12,000, annual PKR 40,000, per semester PKR 20,000
+  - MPhil Mathematics: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  - Phd Mathematics: admission PKR 20,000, annual PKR 62,000, per semester PKR 31,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Geology (id: geology) ---
+Faculty: Physical, Numerical & Computational Sciences
+Page: /department/geology
+Source: https://uswat.edu.pk/department_of_geology/
+Description: Department of Geology has been made functional in the University of Swat in the year of 2014 and started BS Geology program. It is four year program of eight semesters, each semester running for sixteen weeks, and the degree is awarded on successful completion of a minimum 132 credit hours, including six credits for the project, with a CGPA of at least 2.0. The courses of BS Geology have been designed to train professional Geologist by imparting high quality education in the field of Geology. The students are trained with skills to apply the concepts, principles and best practices in Oil & Gas sectors as well as in mining departments and other mineral explorations.
+Vision: Building on the existing strengths, the Centre for Earth & Space Sciences is bridging a link between the academia and industry. Such kind of link will help in the academia and professional growth of the students and the faculty members.
+Mission: Department of Geology has a mission to provide state of the art teaching and research facilities to produce professional graduates at the highest national and international levels for academic institutions, Oil Companies and Mineral exploration/mining. We also aim to provide a research based environment by establishing laboratories equipped with sophisticated research facilities and establishing strong collaborations with other renowned institutions.
+Programs:
+  - BS Geology (Undergraduate)
+Curriculum / schemes of study:
+  - BS Geology (2018): https://uswat.edu.pk/wp-content/uploads/2019/09/CESS-Curriculum.pdf
+Faculty members:
+  - Dr. Zaheen Ullah — Assistant Professor | email: zaheen.ullah@uswat.edu.pk
+  - Mr. Adnan Khan — In-charge & Lecturer | email: adnankhan@uswat.edu.pk
+  - Mr. Muhammad Ibrar — Lecturer | email: mibrar@uswat.edu.pk
+  - Dr. Subhan Ullah — Lecturer | email: subhan@uswat.edu.pk
+  - Mr. Muhammad Idrees — Lecturer | email: idrees@uswat.edu.pk
+Contact: email cess@uswat.edu.pk | office: Department of Geology, Main Campus at Charbagh
+Fee structure (indicative):
+  - BS Geology: admission PKR 14,000, annual PKR 44,000, per semester PKR 22,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Environmental Sciences (id: environmental-sciences) ---
+Faculty: Biological & Chemical Sciences
+Page: /department/environmental-sciences
+Source: https://uswat.edu.pk/department-of-environmental-sciences/
+Description: The Department of Environmental Sciences was established in 2012 with the aim to provide prospective students with extensive knowledge, understanding and skills to preserve, protect and rehabilitate local and global environment and build a sustainable future. The program focuses to pioneer a new generation of research and teaching methods that understand the issues and arrive at solutions to pressing societal problems, preparing its graduates to understand environmental systems, predict environmental change, participate in the management of the environment, and contribute for the promotion of sustainable society. The Department's all-embracing goal is to make it a leading institution in Environmental Sciences based on the quality of graduates produced, number of research scholars, quality and production of scientific research, and services to the community and public sector.
+Vision: The Department focuses to pioneer a new generation of research and teaching methods that understand the fundamental processes which contribute to environmental pollution and natural resource degradation, and arrive at solutions to pressing societal problems; moreover, to prepare graduates for understanding environmental systems, predicting environmental changes, participating in the management of the environment, and contributing for the promotion of sustainable society.
+Mission: To provide formal education and research in the field of Environmental and Conservation Sciences to bring the education standards up to the international level, to work for the conservation of natural resources, and to provide a good research environment for publishing research outcomes in the journals of international repute. It also aims to provide professional services such as special trainings, analyses, surveys and consultancies to the manufacturing and processing industries, NGOs, CBOs and engineering firms.
+Programs:
+  - BS Environmental Sciences (04 Year) (Undergraduate)
+  - BS Disaster Preparedness and Climate Change: 4 Years (Undergraduate)
+  - MS/MPhil Environmental Sciences (MS/MPhil)
+  - PhD Environmental Sciences (PhD)
+Curriculum / schemes of study:
+  - One year Diploma in Geomatics (GIS & RS): https://uswat.edu.pk/wp-content/uploads/2019/09/Scheme-of-Studies-for-One-year-Diploma-in-Geomatics-GIS-RS.docx
+  - BS Environmental Sciences: https://uswat.edu.pk/wp-content/uploads/2019/09/Scheme-of-Studies-for-BS-4-years-Environmental-sciences.docx
+  - BS Climate Change: https://uswat.edu.pk/wp-content/uploads/2019/09/Scheme-of-Study-for-BS-4-years-Climate-Change.docx
+  - MS/MPhil Environmental Sciences: https://uswat.edu.pk/wp-content/uploads/2019/09/Scheme-of-Study-for-MS-MPhil-Environmental-Sciences.docx
+  - PhD Environmental Sciences: https://uswat.edu.pk/wp-content/uploads/2019/09/Scheme-of-Study-for-PhD-Environmental-Sciences.doc
+Faculty members:
+  - Dr. Muhammad Qasim — Professor & Chairperson, Pro Vice Chancellor | email: drqasim@uswat.edu.pk
+  - Dr. Javeed Nawab — Professor | email: jnawab@uswat.edu.pk
+  - Dr. Kifayatullah Khan — Associate Professor | email: drkhan@uswat.edu.pk
+  - Dr. Sanaullah — Assistant Professor | email: sanaullah@uswat.edu.pk
+  - Dr. Anwarzeb Khan — Assistant Professor | email: khan.anwarzeb@uswat.edu.pk
+  - Dr. Wajid Rashid — Lecturer | email: wajid@uswat.edu.pk
+  - Dr. Muhammad Ayaz — Lecturer | email: mayaz@uswat.edu.pk
+  - Dr. Khalil Ur Rahman — Adjunct Faculty, Associate Professor, Shandong University, Jinan, China
+Contact: email (see department page) | office: Department of Environmental Sciences, Academic Block-A, University of Swat
+Fee structure (indicative):
+  - BS Environmental Sciences (04 Year): admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  - BS Disaster Preparedness and Climate Change: 4 Years: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  - MS/MPhil Environmental Sciences: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  - PhD Environmental Sciences: admission PKR 20,000, annual PKR 62,000, per semester PKR 31,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Chemistry (id: chemistry) ---
+Faculty: Biological & Chemical Sciences
+Page: /department/chemistry
+Source: https://uswat.edu.pk/department-of-chemistry/
+Description: Perhaps uniquely among the experimental sciences, Chemistry contribute to our knowledge not just by discovering what already exists in the world, but also by adding to it, through the creation of new substances and materials at the molecular level. Chemistry is a scientific discipline which studies the properties, composition, and transformation of matter. Considering the immense importance and scope of Chemistry, the Institute of Chemical Sciences was established in November 2013 at the University of Swat. The institute is equipped with highly qualified, dedicated and proficient faculty, and students who wish to pursue an academic/research carrier in Chemistry are welcome to join us.
+Vision: The vision of the Institute of Chemical Sciences is to advance the chemical sciences by engaging faculty – qualified from well reputed organizations – who provide quality education, research, and service opportunities. We will graduate scientists who are knowledgeable in chemistry, embrace recognized standards of ethical scientific behavior, and engage in safe and sustainable chemical practices.
+Mission: The institute of chemical sciences pledges itself to encourage in the broadest and most liberal manner, the advancement of science and particularly chemistry in all of its branches including, Analytical-, Bio-, Inorganic- Organic- and Physical chemistry through its education, research, and service missions.
+Programs:
+  - BS in Chemistry (Undergraduate)
+  - Master of Philosophy in Chemistry (MS/MPhil)
+Curriculum / schemes of study:
+  - BS Chemistry: https://uswat.edu.pk/wp-content/uploads/2025/01/UoS-BS-4-Year-Chemistry-Syllabus-2024.pdf
+  - MPhil and PhD: https://uswat.edu.pk/wp-content/uploads/2023/12/Annex-4-M.Phil-and-PhD-Curricula.pdf
+Faculty members:
+  - Dr. Najeeb Ur Rehman — Professor | email: najeeb@uswat.edu.pk
+  - Dr. Fazal Mabood — Professor | email: fazal@uswat.edu.pk
+  - Dr. Muhammad Omer — Associate Professor & Chairman | email: omarmarwat@uswat.edu.pk
+  - Dr. Ihsan Ullah — Associate Professor | email: ihsanmtk@uswat.edu.pk
+  - Dr. Adnan Shahzad — Assistant Professor | email: adnanshahzad@uswat.edu.pk
+  - Dr. Adnan — Associate Professor | email: adnanchem@uswat.edu.pk
+  - Dr. Main Gul Sayed — Assistant Professor | email: mian@uswat.edu.pk
+  - Dr. Mohammad Sohail — Assistant Professor | email: msohail2000@uswat.edu.pk
+Contact: email ihsanmtk@uswat.edu.pk | office: (see department page)
+Fee structure (indicative):
+  - BS in Chemistry: admission PKR 14,000, annual PKR 44,000, per semester PKR 22,000
+  - Master of Philosophy in Chemistry: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Zoology (id: zoology) ---
+Faculty: Biological & Chemical Sciences
+Page: /department/zoology
+Source: https://uswat.edu.pk/department-of-zoology/
+Description: The Department of Zoology is one of the most prominent department in the University of Swat, established in 2011. The aim of the Centre is to give opportunities to the students to get quality education and pursue research at their door steps. The Centre offers BS-Zoology (4year), BS-Fisheries (4year) programs. The offered courses will educate the students in the field of Zoology and the graduates would be able to serve in prestigious institutions at national and international level.
+Vision: To achieve excellence in the field of animal sciences through high quality education and research linked to national and international need.
+Mission: The Department of Zoology is committed to the production of well-rounded international standard academicians in the field of animal sciences. The Centre aims to give coverage of modern sciences, followed by the opportunity to specialize in one or more areas reflecting the students interest, inculcating high level of integrity, responsibility and quality research skills to enable the graduates to participate in community development projects.
+Programs:
+  - BS Zoology (Undergraduate)
+  - MSc in Zoology (MS/MPhil)
+Curriculum / schemes of study:
+  - BS Zoology: https://uswat.edu.pk/wp-content/uploads/2020/01/BS-Zoology-Curriculum-2016-and-onward.pdf
+Faculty members:
+  - Dr. Akhar Rasool — In-Charge, Assistant Professor | email: arasool@uswat.edu.pk
+  - Dr. Tanzil Ur Rahman — Assistant Professor | email: trahman@uswat.edu.pk
+  - Dr. Ghulam Nabi — Assistant Professor | email: gnabi@uswat.edu.pk
+  - Dr. Naseer Ullah — Lecturer | email: naseer@uswat.edu.pk
+  - Ms. Rohi Naz — Lecturer, M.Phil Zoology
+  - Ms. Shabnam — Lecturer
+  - Dr. Muhammad Yousaf — Assistant Professor (Fixed Pay) | email: dyousaf@uswat.edu.pk
+Contact: email (see department page) | office: (see department page)
+Fee structure (indicative):
+  - BS Zoology: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  - MSc in Zoology: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Agricultural Sciences and Forestry (id: agricultural-sciences-forestry) ---
+Faculty: Biological & Chemical Sciences
+Page: /department/agricultural-sciences-forestry
+Source: https://uswat.edu.pk/department-of-agricultural-sciences-and-forestry/
+Description: Department of Agricultural Sciences and Forestry in University of Swat was established in 2014 with the aim to focus on the sustainable management and promotion of Forests conservation for their biological diversity, ecological, recreational, scientific and educational values and quality water production functions for the greater good of the people of Pakistan and the world at large. This department will provide quality education with relevance by acquiring high qualified staff and state of the art equipment and facilities in the field of forestry. The BS Forestry program offers quality education, experienced faculty, modern laboratories, and extensive field-based learning in the ecologically rich forests of the Hindu Kush region.
+Programs:
+  - BS Forestry (Undergraduate)
+  - M.Phil. Forestry (MS/MPhil)
+Curriculum / schemes of study:
+  - 5th Board of Studies Forestry 2025: https://uswat.edu.pk/wp-content/uploads/2026/07/5th_BOS_Forestry_2025.pdf
+  - BS Forestry 2017: https://uswat.edu.pk/wp-content/uploads/2020/08/1st-BoS-meeting-Final-working-paper-October-2017-modified-up-todate-1-1.doc
+Faculty members:
+  - Dr. Zahid Ullah — Associate Professor | email: zahidtaxon@uswat.edu.pk
+  - Dr. Naveed Alam — Assistant Professor | email: naveedalam@uswat.edu.pk
+  - Dr. Fazal Rabbi — Assistant Professor | email: rabbi.eco@uswat.edu.pk
+  - Dr. Bilal Ahmad — Assistant Professor | email: bilalahmad@uswat.edu.pk
+  - Dr. Sher Shah — Assistant Professor | email: s.shah@uswat.edu.pk
+  - Mr. Kaleem Mehmood — Lecturer | email: kaleemmehmood@uswat.edu.pk
+  - Dr. Sultan Muhammad — Lecturer | email: sultanmuhammad@uswat.edu.pk
+  - Mr. Hamid-Ur-Rahman — Lecturer | email: hrahman@uswat.edu.pk
+Contact: email (see department page) | office: (see department page)
+Fee structure (indicative):
+  - BS Forestry: admission PKR 15,000, annual PKR 50,000, per semester PKR 25,000
+  - M.Phil. Forestry: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  - BS Agriculture: admission PKR 15,000, annual PKR 50,000, per semester PKR 25,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Botany (id: botany) ---
+Faculty: Biological & Chemical Sciences
+Page: /department/botany
+Source: https://uswat.edu.pk/department-of-botany/
+Description: Botany is the scientific study of plants, and the famous saying that "All Flesh is Grass" reflects its significance in the biosphere. It began with tribal lore, used to identify edible, medicinal and poisonous plants, thus making botany one of the oldest sciences. The department of Botany at University of Swat was, therefore, established with the aim to provide interdisciplinary teaching and research opportunities in plant sciences and to apply the acquired acknowledge for sustainable economic growth of the society living in the naturally richest biodiversity zone of the country. The Department of Botany offers a wide range of courses and quality training, and as such, our graduates shall be highly competitive in the job market.
+Vision: "To establish internationally acclaimed department of Botany contributing for the advancement of teaching, research and development of manpower, and ensuring to offer quality education and human resources in order to meet the coming national and global challenges, and also working for restoration of natural resources of the country in general and of the region in particular".
+Programs:
+  - BS in Botany (Undergraduate)
+  - MPhil in Botany (MS/MPhil)
+  - PhD in Botany (PhD)
+Curriculum / schemes of study:
+  - BS/MPhil/PhD in Botany: https://uswat.edu.pk/wp-content/uploads/2020/09/Syllabus-of-BS-M.Sc-M.Phil-PhD-approved-in-4th-Meeting-of-Board-of-Studies-Final.pdf
+  - Approval of Board of Studies: https://uswat.edu.pk/wp-content/uploads/2020/08/Minutes-Approved-4th-Meeting-of-BOS.jpeg
+Faculty members:
+  - Dr. Hassan Sher — Professor (SAARC Gold Medalist) | email: hassansher@uswat.edu.pk
+  - Dr. Ahmad Ali — Associate Professor & Director | email: draali@uswat.edu.pk
+  - Dr. Zahid Ullah — Associate Professor | email: zahidtaxon@uswat.edu.pk
+  - Dr. Shazia Sakhi — Associate Professor | email: shaziasakhi@uswat.edu.pk
+  - Dr. Junaid Khan — Assistant Professor | email: khan.junaid@uswat.edu.pk
+  - Dr. Zakia Ahmad — Assistant Professor | email: zakia@uswat.edu.pk
+  - Dr. Muhammad Adil — Assistant Professor | email: shahidhussain@uswat.edu.pk
+  - Dr. Shazia — Lecturer | email: shazia.dilbar@uswat.edu.pk
+Contact: email (see department page) | office: Department of Botany, University of Swat, Ground Floor, Academic Block-C
+Fee structure (indicative):
+  - BS in Botany: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  - MPhil in Botany: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  - PhD in Botany: admission PKR 20,000, annual PKR 62,000, per semester PKR 31,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Biotechnology, Genetics, Forensic and Microbiology (id: biotechnology-genetics-forensic-microbiology) ---
+Faculty: Biological & Chemical Sciences
+Page: /department/biotechnology-genetics-forensic-microbiology
+Source: https://uswat.edu.pk/department-of-biotechnology-genetics-forensic-and-microbiology/
+Description: The 21st century is considered an era of biotechnology and applied microbiology. Recognizing the vast importance of microbiology, the University of Swat established the Department of Microbiology in 2011. Over time, the Department of Microbiology evolved into the Department of Biotechnology, Genetics, Forensic and Microbiology, and later in December 2022 the Department of Forensic Science was merged with it. The Centre for Biotechnology and Microbiology offers research-oriented BS, M.Phil, and PhD degrees in Biotechnology, Microbiology, Genetics, and Forensic Science.
+Vision: To create a world-renowned Department of Biotechnology, Genetics, Forensic and Microbiology, promoting innovation, fostering multidisciplinary research, and imparting high-quality education to address societal concerns and enhance scientific understanding.
+Mission: The Department of Biotechnology, Genetics, Forensic and Microbiology is committed to provide a foundation in the basic principles of Biological Sciences with high level of veracity and quality education/ research skills to its students enabling them to serve professionally in industries, institutions and community. The graduates would be able to face the future challenges, facilitated with the knowledge, skills, and ethical principles essential for carrier development and significant contributions to society.
+Programs:
+  - BS Biotechnology (Undergraduate)
+  - BS Microbiology (Undergraduate)
+  - BS Genetics (Undergraduate)
+  - BS Forensic Sciences (Undergraduate)
+  - MPhil in Biotechnology (MS/MPhil)
+  - MPhil in Microbiology (MS/MPhil)
+  - PhD in Biotechnology (PhD)
+  - PhD in Microbiology (PhD)
+Curriculum / schemes of study:
+  - BS Biotechnology: https://uswat.edu.pk/wp-content/uploads/2020/03/BS-Biotechnology.pdf
+  - BS Microbiology: https://uswat.edu.pk/wp-content/uploads/2020/03/BS-Microbiology.pdf
+  - BS Genetics: https://uswat.edu.pk/wp-content/uploads/2020/03/BS-Genetics.pdf
+  - BS Forensic Sciences: https://uswat.edu.pk/wp-content/uploads/2020/01/BOS.pdf
+  - MPhil in Biotechnology: https://uswat.edu.pk/wp-content/uploads/2020/03/MPhil-Biotech.pdf
+Faculty members:
+  - Dr. Muhammad Nazir Ud-Din — Chairman and Associate Professor | email: nazir@uswat.edu.pk
+  - Prof. Dr. Fazal Akbar — Professor | email: fazalakbar@uswat.edu.pk
+  - Prof. Dr. Shahid Ali — Professor | email: shahidali@uswat.edu.pk
+  - Dr. Haji Khan — Associate Professor | email: hkbiotech@uswat.edu.pk
+  - Dr. Muhammad Israr — Associate Professor | email: israr@uswat.edu.pk
+  - Dr. Ali Akbar — Professor | email: aliakbar@uswat.edu.pk
+  - Dr. Syed Shujait Ali — Associate Professor | email: shujaitswati@uswat.edu.pk
+  - Dr. Akhar Rasool — Assistant Professor | email: arasool@uswat.edu.pk
+Contact: email (see department page) | office: (see department page)
+Fee structure (indicative):
+  - BS Biotechnology: admission PKR 15,000, annual PKR 48,000, per semester PKR 24,000
+  - BS Microbiology: admission PKR 15,000, annual PKR 46,000, per semester PKR 23,000
+  - BS Genetics: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  - BS Forensic Sciences: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  - MPhil in Biotechnology: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  - MPhil in Microbiology: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  - PhD in Biotechnology: admission PKR 20,000, annual PKR 62,000, per semester PKR 31,000
+  - PhD in Microbiology: admission PKR 20,000, annual PKR 62,000, per semester PKR 31,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Economics and Development Studies (id: economics-development-studies) ---
+Faculty: Management, Art & Social Sciences
+Page: /department/economics-development-studies
+Source: https://uswat.edu.pk/department-of-economics-and-development-studies/
+Description: Pakistan in general and Khyber Pakhtunkhwa in particular is facing various challenges such as lack of good governance, population explosion, poverty, conflict, Water-Food-Energy insecurity, climate change, biodiversity loss, depletion of natural capital, lack of quality and standards and lack of macroeconomic instability. To solve such issues, the academic and research institutions play important role in suggesting options. The Department of Economics and Development Studies (DEDS) in the University of Swat has the potential to design and teach courses alongwith conducting free inquiry into the real world issues of domestic and international domain. The DEDS is one of the pioneer Departments of University of Swat and the graduates of this department are either perusing their higher studies in prestigious institutions or serving in many private and public sector organizations.
+Vision: To impart quality education in the fields of Economics and Development studies and to excel in the field of research at par with the reputed international institutions followed by establishing linkages with national and international institutions.
+Mission: To develop critical thinking among the students and enabling them to take informed decisions in the practical life is the prime responsibility of the DEDS. Moreover, the students would be engaged in seminars, trainings, workshops and research activities to keep them updated and well prepared for any job of responsibility assigned to them in future.
+Programs:
+  - BS in Economics (Undergraduate)
+  - BS in Development Studies (Undergraduate)
+Curriculum / schemes of study:
+  - BS in Economics: https://uswat.edu.pk/wp-content/uploads/2020/01/BS-Economics-10-Updated.pdf
+  - BS Development Studies: https://uswat.edu.pk/wp-content/uploads/2024/01/Curriculum-BSDS-.pdf
+Faculty members:
+  - Dr. Anwar Hussain — Professor and DEAN | email: anwar@uswat.edu.pk
+  - Dr. Umar Hayat — Professor and Chairman | email: umarhayat@uswat.edu.pk
+  - Dr. Shahid Ali — Associate Professor | email: shahid@uswat.edu.pk
+  - Dr. Fazal Rabbi — Assistant Professor | email: rabbi.fazli@gmail.com
+  - Dr. Muhammad Imad Khan — Lecturer | email: imad@uswat.edu.pk
+  - Mr. Jawad Mohammad — Lecturer | email: jawad@uswat.edu.pk
+  - Mr. Tariq Ziad Khwaja — Lecturer | email: tariqziad@uswat.edu.pk
+  - Dr. Naveed Ali — Lecturer | email: naveedali@uswat.edu.pk
+Contact: email deds@uswat.edu.pk | office: (see department page)
+Fee structure (indicative):
+  - BS in Economics: admission PKR 12,000, annual PKR 38,000, per semester PKR 19,000
+  - BS in Development Studies: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  - MS Economics: admission PKR 17,000, annual PKR 52,000, per semester PKR 26,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Tourism and Hospitality (id: tourism-hospitality) ---
+Faculty: Management, Art & Social Sciences
+Page: /department/tourism-hospitality
+Source: https://uswat.edu.pk/department-of-tourism-and-hospitality/
+Description: The Department of Tourism and Hospitality at the University of Swat is dedicated to shaping the future leaders of the global tourism and hospitality industry. Nestled in the heart of the scenic Swat Valley, the department leverages the region's natural beauty and cultural richness as a living laboratory for learning, research, and innovation. Our programs emphasize a balance of academic rigor and practical experience, equipping students with the knowledge, skills, and global perspective required to excel in one of the world's fastest-growing industries. With a strong focus on sustainable tourism, hospitality excellence, culinary innovation, and destination development, the department prepares graduates to thrive in diverse professional pathways ranging from international hotel management and travel operations to event management and tourism entrepreneurship.
+Vision: To be recognized as a leading center of excellence in tourism and hospitality education, research, and innovation, producing globally competitive graduates who promote sustainable tourism, celebrate cultural diversity, and advance the hospitality industry at national and international levels.
+Mission: The Department of Tourism and Hospitality at the University of Swat is committed to providing world-class education that blends academic rigor with practical experience in tourism and hospitality by fostering innovation, leadership, and entrepreneurship to prepare graduates for dynamic roles in the global industry.
+Programs:
+  - BS Tourism and Hospitality (Undergraduate)
+  - BS Culinary Arts (Undergraduate)
+Faculty members:
+  - Dr. Aatif Iqbal — Assistant Professor & In-charge | email: aatif@uswat.edu.pk
+  - Mr. Farhad Nazir — Lecturer | email: farhad@uswat.edu.pk
+Contact: email dth@uswat.edu.pk | office: (see department page)
+Fee structure (indicative):
+  - BS Tourism and Hospitality: admission PKR 12,000, annual PKR 40,000, per semester PKR 20,000
+  - BS Culinary Arts: admission PKR 14,000, annual PKR 44,000, per semester PKR 22,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Management and Commerce (id: management-commerce) ---
+Faculty: Management, Art & Social Sciences
+Page: /department/management-commerce
+Source: https://uswat.edu.pk/department-of-management-commerce/
+Description: The Department of Management and Commerce strives to set up the societal narrative and discourse in the right direction through provision of outstanding teaching, conduct of relevant research and advisory support to local industry in the catchment area of District Swat. The Department of Management and Commerce at University of Swat, endeavors to align the paradoxical expectations of industry and academia by filling the social vacuum through practice-oriented degree programs at bachelors, Masters and PhD levels. The degree programs of BBA, MBA, MS and PhD offered at Department of Management and Commerce focuses on offering a complete set of expertise in domains of Human Resource Management, Entrepreneurship, Finance and Marketing with an emphasis on digitization in line with University of Swat declaration of 2023 as digital year. The department strives to create owner managers and entrepreneurs with value creation competencies.
+Vision: Our vision is to nurture second to none graduates by acting as a springboard for students to achieve their true potential. The essence of our vision and mission statements is best espoused in our credo statement "Technological at heart, Inventive in mind and socially responsible in action".
+Mission: The Mission of the Department of Management and Commerce, University of Swat revolves around development of wholesome individuals through integration of a unique blend of curricular, co-curricular and extracurricular activities to combat the issue of credential creep and educational inflation. Our mission is to create value creating individuals who create value for themselves and value for others in the form of useful contributions to triple helix stakeholders (Academia, Industry & Government).
+Programs:
+  - Bachelor of Business Administration (Hons) (Undergraduate)
+  - BS Digital Marketing (Undergraduate)
+  - BS Business Analytics (Undergraduate)
+  - BS Accounting and Finance (Undergraduate)
+  - BS Islamic Banking and Finance (Undergraduate)
+  - Master of Business Administration (MBA) for Business Stream -35 credit hours (MS/MPhil)
+  - Executive Master of Business Administration (EMBA) for Non-Business Stream - 65 Credit Hours (MS/MPhil)
+  - Executive Master of Business Administration (EMBA) for Business Stream -35 credit hours (MS/MPhil)
+  - Master of Business Administration (MBA) for Non-Business Stream - 65 Credit Hours (MS/MPhil)
+  - MS in Management Sciences (MS/MPhil)
+  - PhD in Management Sciences (PhD)
+Curriculum / schemes of study:
+  - Bachelor of Business Administration BBA (Hons) 2022: https://uswat.edu.pk/wp-content/uploads/2025/01/BBA-01.pdf
+  - BS Digital Marketing: https://uswat.edu.pk/wp-content/uploads/2025/10/BS-Digital-Marketing.pdf
+  - BS Business Analytics: https://uswat.edu.pk/wp-content/uploads/2025/10/BS-Business-Analytics.pdf
+  - BS Accounting and Finance: https://uswat.edu.pk/wp-content/uploads/2025/10/BS-Accounting-and-Finance.pdf
+  - Bachelor of Business Administration (BBA) 2025: https://uswat.edu.pk/wp-content/uploads/2025/10/Bachelor-of-Business-Administration-BBA.pdf
+Faculty members:
+  - Dr. Hazrat Bilal — Director / Professor | email: hbilal@uswat.edu.pk
+  - Dr. Nasir Shaheen — Associate Professor | email: nasirshaheen@uswat.edu.pk
+  - Dr. Muhammad Tariq — Associate Professor | email: muhammadtariq@uswat.edu.pk
+  - Dr. Lala Rukh — Associate Professor in Finance | email: lalarukh@uswat.edu.pk
+  - Dr. Badshah Hussain — Assistant Professor | email: badshah@uswat.edu.pk
+  - Dr. Jawad Karamat — Assistant Professor | email: jkaramat@uswat.edu.pk
+  - Dr. Abdul Mateen — Lecturer in Human Resource Management | email: abdulmateen@uswat.edu.pk
+  - Dr. Neelam Akbar Marwat — Lecturer in Marketing | email: neelammarwat@uswat.edu.pk
+Contact: email cmc@uswat.edu.pk | office: (see department page)
+Fee structure (indicative):
+  - Bachelor of Business Administration (Hons): admission PKR 15,000, annual PKR 45,000, per semester PKR 22,500
+  - BS Digital Marketing: admission PKR 14,000, annual PKR 44,000, per semester PKR 22,000
+  - BS Business Analytics: admission PKR 14,000, annual PKR 44,000, per semester PKR 22,000
+  - BS Accounting and Finance: admission PKR 14,000, annual PKR 44,000, per semester PKR 22,000
+  - BS Islamic Banking and Finance: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  - Master of Business Administration (MBA) for Business Stream -35 credit hours: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  - Executive Master of Business Administration (EMBA) for Non-Business Stream - 65 Credit Hours: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  - Executive Master of Business Administration (EMBA) for Business Stream -35 credit hours: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  - Master of Business Administration (MBA) for Non-Business Stream - 65 Credit Hours: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  - MS in Management Sciences: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  - PhD in Management Sciences: admission PKR 20,000, annual PKR 62,000, per semester PKR 31,000
+  - MBA (Business Stream): admission PKR 18,000, annual PKR 56,000, per semester PKR 28,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Pakistan Studies (id: pakistan-studies) ---
+Faculty: Management, Art & Social Sciences
+Page: /department/pakistan-studies
+Source: https://uswat.edu.pk/department_of_pakistan_studies/
+Description: Department of Pakistan Studies is a newly established multi-disciplinary department at the University of Swat. The Centre aims to provide excellence in the Area Studies, especially Caucasia, Asia and China. At present the Centre has started Master and BS Degree programs in the discipline of Pakistan Studies. Pakistan Studies deals with the courses from other social sciences including but not limited to Political Science, International Relations, Geography, History, Law, Arts and Languages, Economics, Sociology & Socio-cultural Anthropology, Philosophy and Comparative Religions.
+Vision: Department of Pakistan Studies, University of Swat offers quality education about Land and People of Pakistan to its students. Using state of the art academic skills, robust and rigorous research practices, it offers a multidisciplinary program in Pakistan Studies.
+Mission: Department of Pakistan Studies, University of Swat aspires to educate, train and produce highly skilled and excellently endowed scholars in the field of Pakistan Studies and related areas. It aspires to promote a culture of excellent research and quality education.
+Programs:
+  - BS in Pakistan Studies (Undergraduate)
+Curriculum / schemes of study:
+  - BS in Pakistan Studies: https://uswat.edu.pk/wp-content/uploads/2020/01/Pakistan-Studies-2012-13.pdf
+  - BS Pakistan Studies (2019): https://uswat.edu.pk/wp-content/uploads/2019/09/final-Scheme-of-studies-for-BS-MSc-Pakistan-Studies-Printed-with-correction-for-Political-History-of-Pakistan.pdf
+Faculty members:
+  - Dr. Sarfaraz Khan — Assistant Professor & In-charge | email: sarfarazkhan@uswat.edu.pk
+  - Mr. Zahid Nasir — Lecturer | email: zahidnasir@uswat.edu.pk
+Contact: email (see department page) | office: (see department page)
+Fee structure (indicative):
+  - BS in Pakistan Studies: admission PKR 11,000, annual PKR 36,000, per semester PKR 18,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Media and Communication Studies (id: media-communication-studies) ---
+Faculty: Management, Art & Social Sciences
+Page: /department/media-communication-studies
+Source: https://uswat.edu.pk/department-of-media-and-communication-studies/
+Description: Journalism around the world is in a state of rapid evolution. The lines between print, broadcast and online journalism are being erased. Reporters are increasingly required to produce stories for all the media platforms, as well as reproducing it for mobile communications. Pakistan's journalism departments/schools are uniquely positioned to take their place at the forefront of this reform movement. Thus, the Department of Media & Communication Studies, University of Swat has designed degree programs in Media & Communication Studies to equip students with advanced theoretical knowledge and practical skills, fostering critical thinking, media literacy, storytelling, and research to address the evolving landscape of media and communication.
+Vision: To provide best possible quality education in Journalism & Mass Communication in the country.
+Mission: The mission of the Department of Media & Communication Studies is to serve the country by producing qualified and skilled journalists and scholars, who can meet the market demand.
+Programs:
+  - BS Media & Communication Studies (Undergraduate)
+  - MS in Media & Communication Studies (MS/MPhil)
+Faculty members:
+  - Dr. Jamal ud Din — Chairman, Associate Professor | email: jamaluddin@uswat.edu.pk
+  - Dr. Rafi Ullah — Lecturer/Station Manager/PRO | email: rafiullah@uswat.edu.pk
+  - Mr. Khayam Hassan — Lecturer (on study leave) | email: Khayam@uswat.edu.pk
+  - Ms. Sadia Younus — Lecturer (on study leave) | email: sadiayounus@uswat.edu.pk
+  - Mr. Khalid Khan — Assistant Professor (on study leave) | email: khalid.khan@uswat.edu.pk
+Contact: email mediastudies@uswat.edu.pk | office: Academic Block A, University of Swat
+Fee structure (indicative):
+  - BS Media & Communication Studies: admission PKR 13,000, annual PKR 42,000, per semester PKR 21,000
+  - MS in Media & Communication Studies: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Social and Gender Studies (id: social-gender-studies) ---
+Faculty: Management, Art & Social Sciences
+Page: /department/social-gender-studies
+Source: https://uswat.edu.pk/department-of-social-and-gender-studies/
+Description: The Department of Social and Gender Studies encompasses multidisciplinary approach in social sciences that extends from orthodox sociological theories to heterodox sociological concepts. This multidisciplinary approach provides students a unique environment to be trained and educated with their natural potential recognized and unleashed. We do not focus only on conventional methods of learning rather facilitate students the way they are interested in. They are equipped with the skills and commitment to contribute to local and global development process.
+Vision: Facilitating students more practically to understand the social world in a positive and better way.
+Mission: To contribute to the society at local and international level with more devotion to humanity, belief, peace and harmony.
+Programs:
+  - BS Sociology (Undergraduate)
+  - BS Criminology (Undergraduate)
+  - Master of Philosophy in Sociology (MS/MPhil)
+  - PhD in Sociology (PhD)
+Curriculum / schemes of study:
+  - PhD in Sociology: https://uswat.edu.pk/wp-content/uploads/2025/01/PhD_SOCIOLOGY.pdf
+  - Master of Philosophy in Sociology: https://uswat.edu.pk/wp-content/uploads/2025/01/MPhil._SOCIOLOGY.pdf
+  - BS Sociology: https://uswat.edu.pk/wp-content/uploads/2025/01/BS-Sociology-2024.pdf
+  - BS Criminology: https://uswat.edu.pk/wp-content/uploads/2026/07/17.11.2025-Final-BoS-BS-Criminology.docx
+Faculty members:
+  - Dr. Ihsan Ullah Khan — In-charge, Assistant Professor in Sociology | email: ihsanullah@uswat.edu.pk
+  - Dr. Sheraz Ali — Assistant Professor in Sociology | email: sheraz@uswat.edu.pk
+  - Dr. Imran — Assistant Professor in Sociology | email: imran_sociologist@uswat.edu.pk
+  - Dr. Abdullah — Assistant Professor in Social Work
+  - Dr. Muhammad Asghar Khan — Assistant Professor in Sociology | email: asgharsocio@uswat.edu.pk
+Contact: email deptsgs@uswat.edu.pk | office: Academic Block-B, University of Swat
+Fee structure (indicative):
+  - BS Sociology: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  - BS Criminology: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  - Master of Philosophy in Sociology: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  - PhD in Sociology: admission PKR 20,000, annual PKR 62,000, per semester PKR 31,000
+  - BS Social & Gender Studies: admission PKR 12,000, annual PKR 38,000, per semester PKR 19,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Psychological Studies (id: psychological-studies) ---
+Faculty: Management, Art & Social Sciences
+Page: /department/psychological-studies
+Source: https://uswat.edu.pk/department-of-psychological-studies/
+Description: The aim to open Department of Psychological Studies at University of Swat is to develop in students those qualities, which fit them to fill worthily their places in their homes and in society. The Department of Psychological Studies has been functioning since 17th October, 2012. BS program was offered in the beginning. The department is in its initial period and besides developing in our students the understanding of psychology both practically and theoretically, we focus on the inculcation of moral grooming as well as integrity.
+Programs:
+  - BS in Psychology (Undergraduate)
+Curriculum / schemes of study:
+  - BS in Psychology: https://uswat.edu.pk/wp-content/uploads/2025/01/BS-Psychology-4th-Board-of-Studies-2024-Updated-after-BoF.pdf
+Faculty members:
+  - Ms.Palwasha Rahim — Lecturer/In-Charge | email: palwasharahim@uswat.edu.pk
+  - Dr. Faheem Ud Din — Lecturer | email: faheem@uswat.edu.pk
+  - Ms. Roya Shahhiman Zada — Lecturer | email: royashahhiman@uswat.edu.pk
+Contact: email (see department page) | office: (see department page)
+Fee structure (indicative):
+  - BS in Psychology: admission PKR 12,000, annual PKR 40,000, per semester PKR 20,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Department of Education and Staff Training (id: education-staff-training) ---
+Faculty: Management, Art & Social Sciences
+Page: /department/education-staff-training
+Source: https://uswat.edu.pk/department_of_education_and_staff_training/
+Description: Department of Education and Staff Training was established on the directives of honorable Vice Chancellor in 2010. The Department was established to cater to the needs of prospective schools teachers and university faculty, through offering pre-service teacher education programs and training. The Department currently is offering B.Ed (4-Year) since 2010, Associate Degree in Education (2-Year) and MPhil Education since spring 2019. Further, the Centre is planned to launch PhD programme from Spring 2025, so as to provide the opportunity of higher education to the masses of Swat in particular and Khyber Pakhtunkhwa in general irrespective of gender cast and creed.
+Vision: The vision of Department of Education and Staff Training is to work for a sustainable and peaceful society, through quality education, relevant training and highly educated graduate in close liaison with the community.
+Mission: Since education by its very nature is emancipatory, therefore, through will qualified and skillful faculty and staff members. The Centre is striving to produce quality graduate who can be the positive agents of change.
+Programs:
+  - B.Ed (Hons) (Undergraduate)
+  - ADE (2-Year) (Undergraduate)
+  - MPhil (Education) (MS/MPhil)
+  - PhD in Education (PhD)
+Curriculum / schemes of study:
+  - M.Phil and PhD Scheme of Studies 2025 and onward: https://uswat.edu.pk/wp-content/uploads/2025/09/M.Phil-and-PhD-Scheme-of-Studies-2025-and-onward.pdf
+  - Scheme of Studies B.Ed 4 year and B.Ed 1.5: https://uswat.edu.pk/wp-content/uploads/2025/09/Scheme-of-Studies-B.Ed-4-year-and-B.Ed-1.5.pdf
+Faculty members:
+  - Dr. Nasir Ahmad — Director, Associate Professor | email: nasir_cupid@uswat.edu.pk
+  - Dr. Farooq Nawaz Khan — Associate Professor | email: farooq@uswat.edu.pk
+  - Dr. Sajjad Hussain — Associate Professor | email: sajjadhussain@uswat.edu.pk
+  - Dr. Maryam Imad — Lecturer | email: maryam@uswat.edu.pk
+  - Dr. Alam Zeb — Assistant Professor | email: alamzeb@uswat.edu.pk
+  - Ms. Sadarat — Lecturer | email: sadarat@uswat.edu.pk
+Contact: email cest@uswat.edu.pk | office: (see department page)
+Fee structure (indicative):
+  - B.Ed (Hons): admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  - ADE (2-Year): admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  - MPhil (Education): admission PKR 12,000, annual PKR 38,000, per semester PKR 19,000
+  - PhD in Education: admission PKR 16,000, annual PKR 50,000, per semester PKR 25,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+--- Hunerkada (Center of Excellence for Art & Culture) (id: hunerkada) ---
+Faculty: Hunerkada (Centre of Excellence for Art & Culture)
+Page: /department/hunerkada
+Source: https://uswat.edu.pk/hunerkada-center-for-excellence/
+Description: The Hunerkada Center of Excellence at the University of Swat was launched as a significant milestone in the university's journey towards academic excellence. Initially, it is offering two bachelor's programs: Bachelor of Fine Arts and Bachelor of Design. The establishment of the center is a testament to the university's commitment to fostering creativity, innovation, and artistic expression. This center will serve as a hub for art lovers, providing a platform for them to explore their talents and reach new heights.
+Programs:
+  - Bachelor of Fine Arts (BFA) 4-Year Degree Programme (Undergraduate)
+  - Bachelor of Design (BDes) 4-Year Degree Programme (Undergraduate)
+Curriculum / schemes of study:
+  - HEC CURRICULUM OF FINE ARTS AND DESIGN: https://uswat.edu.pk/wp-content/uploads/2024/08/HEC-CURRICULUM-OF-FINE-ARTS-Draft.pdf
+Faculty members:
+  - Ms. Amna Shah — Director, Hunerkada, Islamabad
+  - Prof. Bashir Ahmad — Eminent international Artists, Educationist
+  - Ms. Attiya Zafar — HR & Student's Coordinator
+Contact: email hunerkada@uswat.edu.pk | office: (see department page)
+Fee structure (indicative):
+  - Bachelor of Fine Arts (BFA) 4-Year Degree Programme: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  - Bachelor of Design (BDes) 4-Year Degree Programme: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  - BS Fine Arts: admission PKR 14,000, annual PKR 48,000, per semester PKR 24,000
+  - BS Performing Arts: admission PKR 14,000, annual PKR 46,000, per semester PKR 23,000
+  Note: Indicative fee schedule for this discipline. Amounts may vary by admission session, campus, and HEC revisions — confirm the latest challan with the Treasurer’s Office or Directorate of Admissions.
+
+================================================================================
+DEGREE PROGRAMS (APPLY WORKFLOW)
+================================================================================
+- BS Computer Science [CS-BS] | Undergraduate (BS) | Physical, Numerical & Computational Sciences | duration: 4 Years (8 Semesters) | eligibility: FSc Pre-Engineering / ICS / General Science with Mathematics (Min 50%) | annual fee: PKR 46,000 | admission fee: PKR 15,000
+- BS Software Engineering [SE-BS] | Undergraduate (BS) | Physical, Numerical & Computational Sciences | duration: 4 Years (8 Semesters) | eligibility: FSc Pre-Engineering / ICS with Mathematics (Min 50%) | annual fee: PKR 48,000 | admission fee: PKR 15,000
+- BS Artificial Intelligence [AI-BS] | Undergraduate (BS) | Physical, Numerical & Computational Sciences | duration: 4 Years (8 Semesters) | eligibility: FSc Pre-Engineering / ICS / Pre-Medical with Additional Maths (Min 50%) | annual fee: PKR 48,000 | admission fee: PKR 15,000
+- BS Physics [PHY-BS] | Undergraduate (BS) | Physical, Numerical & Computational Sciences | duration: 4 Years (8 Semesters) | eligibility: FSc Pre-Engineering with Physics & Mathematics (Min 45%) | annual fee: PKR 42,000 | admission fee: PKR 12,000
+- BS Mathematics [MTH-BS] | Undergraduate (BS) | Physical, Numerical & Computational Sciences | duration: 4 Years (8 Semesters) | eligibility: FSc Pre-Engineering / ICS with Mathematics (Min 45%) | annual fee: PKR 40,000 | admission fee: PKR 12,000
+- BS Statistics & Data Analytics [STA-BS] | Undergraduate (BS) | Physical, Numerical & Computational Sciences | duration: 4 Years (8 Semesters) | eligibility: Intermediate with Mathematics/Statistics (Min 45%) | annual fee: PKR 40,000 | admission fee: PKR 12,000
+- BS Geology [GEO-BS] | Undergraduate (BS) | Physical, Numerical & Computational Sciences | duration: 4 Years (8 Semesters) | eligibility: FSc Pre-Engineering / Pre-Medical (Min 45%) | annual fee: PKR 44,000 | admission fee: PKR 14,000
+- BS Biotechnology [BIOT-BS] | Undergraduate (BS) | Biological & Chemical Sciences | duration: 4 Years (8 Semesters) | eligibility: FSc Pre-Medical (Min 50%) | annual fee: PKR 48,000 | admission fee: PKR 15,000
+- BS Microbiology [MIC-BS] | Undergraduate (BS) | Biological & Chemical Sciences | duration: 4 Years (8 Semesters) | eligibility: FSc Pre-Medical (Min 50%) | annual fee: PKR 46,000 | admission fee: PKR 15,000
+- BS Chemistry [CHM-BS] | Undergraduate (BS) | Biological & Chemical Sciences | duration: 4 Years (8 Semesters) | eligibility: FSc Pre-Medical / Pre-Engineering with Chemistry (Min 45%) | annual fee: PKR 44,000 | admission fee: PKR 14,000
+- BS Zoology [ZOO-BS] | Undergraduate (BS) | Biological & Chemical Sciences | duration: 4 Years (8 Semesters) | eligibility: FSc Pre-Medical (Min 45%) | annual fee: PKR 42,000 | admission fee: PKR 12,000
+- BS Botany [BOT-BS] | Undergraduate (BS) | Biological & Chemical Sciences | duration: 4 Years (8 Semesters) | eligibility: FSc Pre-Medical (Min 45%) | annual fee: PKR 42,000 | admission fee: PKR 12,000
+- BS Environmental Sciences [ENV-BS] | Undergraduate (BS) | Biological & Chemical Sciences | duration: 4 Years (8 Semesters) | eligibility: FSc Pre-Medical / Pre-Engineering (Min 45%) | annual fee: PKR 42,000 | admission fee: PKR 12,000
+- BBA (Hons) Business Administration [BBA-BS] | Undergraduate (BS) | Management, Art & Social Sciences | duration: 4 Years (8 Semesters) | eligibility: Intermediate FA/FSc/I.Com/ICS or equivalent (Min 45%) | annual fee: PKR 45,000 | admission fee: PKR 15,000
+- BS Economics & Development Studies [ECO-BS] | Undergraduate (BS) | Management, Art & Social Sciences | duration: 4 Years (8 Semesters) | eligibility: Intermediate with Economics/Mathematics or FSc (Min 45%) | annual fee: PKR 38,000 | admission fee: PKR 12,000
+- BS Tourism & Hospitality Management [THM-BS] | Undergraduate (BS) | Management, Art & Social Sciences | duration: 4 Years (8 Semesters) | eligibility: FA/FSc or equivalent qualification (Min 45%) | annual fee: PKR 40,000 | admission fee: PKR 12,000
+- BS Psychology [PSY-BS] | Undergraduate (BS) | Management, Art & Social Sciences | duration: 4 Years (8 Semesters) | eligibility: FA/FSc or equivalent (Min 45%) | annual fee: PKR 40,000 | admission fee: PKR 12,000
+- BS English Literature & Linguistics [ENG-BS] | Undergraduate (BS) | Religious, Languages, Humanities & Legal Studies | duration: 4 Years (8 Semesters) | eligibility: FA/FSc with English compulsory (Min 45%) | annual fee: PKR 38,000 | admission fee: PKR 12,000
+- LLB (5 Years) Law & Shariah [LAW-LLB] | Undergraduate (BS) | Religious, Languages, Humanities & Legal Studies | duration: 5 Years (10 Semesters) | eligibility: FA/FSc or equivalent + LAT (Law Admission Test) with min 50% marks | annual fee: PKR 55,000 | admission fee: PKR 18,000
+- BS Islamic Studies [ISL-BS] | Undergraduate (BS) | Religious, Languages, Humanities & Legal Studies | duration: 4 Years (8 Semesters) | eligibility: FA/FSc or Shahadat-ul-Aalia (Min 45%) | annual fee: PKR 32,000 | admission fee: PKR 10,000
+- BS Pashto Literature & Cultural Heritage [PAS-BS] | Undergraduate (BS) | Religious, Languages, Humanities & Legal Studies | duration: 4 Years (8 Semesters) | eligibility: FA/FSc or equivalent (Min 45%) | annual fee: PKR 32,000 | admission fee: PKR 10,000
+- MS Computer Science [CS-MS] | Graduate (MS/MPhil) | Physical, Numerical & Computational Sciences | duration: 2 Years (4 Semesters) | eligibility: BS (CS/SE/IT) 4 years or equivalent with min 2.50/4.00 CGPA + GAT General | annual fee: PKR 58,000 | admission fee: PKR 18,000
+- MPhil Physics [PHY-MPHIL] | Graduate (MS/MPhil) | Physical, Numerical & Computational Sciences | duration: 2 Years (4 Semesters) | eligibility: BS Physics (4 Years) or MSc Physics with min 2.50 CGPA + GAT General | annual fee: PKR 54,000 | admission fee: PKR 18,000
+
+================================================================================
+ADMISSIONS INFORMATION
+================================================================================
+### How to apply (how-to-apply)
+Intro: Use the University's official admission notice for the intake you are applying to. It is the authoritative source for available programmes, eligibility, required documents, and deadlines.
+  - Choose a programme and campus shown in the latest admission notice.
+  - Review the notice for eligibility, documents, application fee, and the closing date.
+  - Submit an application through the University of Swat admission portal when applications are open.
+  - Check the portal and official announcements for merit lists and follow-up instructions.
+  Links: Open the online admission portal -> /apply; Latest BS Fall 2026 notice -> /admissions/important-dates; Directorate of Admissions -> /admissions/information/contact
+### Admission quota (admission-quota)
+Intro: Quota seats and selection criteria are intake-specific. The current Fall 2026 undergraduate notice does not publish a quota breakdown in its accessible text.
+  - The University has published sports-quota admission notices for earlier intakes; those notices are historical and do not establish the rules for a new intake.
+  - Confirm any quota category, documents, trials, and deadlines in the current official admission notice or with the Directorate of Admissions.
+  Links: Historical sports-quota notice (Fall 2022) -> /admissions/information/admission-quota; Historical quota merit list (Fall 2022) -> /admissions/information/admission-quota; Contact the Directorate of Admissions -> mailto:admissions@uswat.edu.pk
+### Admission test information (test-subjects)
+Intro: The University has documented admission tests for MS/MPhil and PhD admissions. The latest public test report located is from 2023 and does not specify question subjects or a current test schedule.
+  - Undergraduate applicants should follow the requirements in the current BS admission notice; do not assume postgraduate test rules apply to BS programmes.
+  - For MS/MPhil and PhD, check the current intake notice for whether a test is required, the test format, subjects, and dates.
+  - No current test-subject list was found in the official admissions material reviewed for this page.
+  Links: Official MS/MPhil and PhD test report (2023) -> /admissions/important-dates; MS/MPhil/PhD Spring 2026 admission notice -> /admissions/important-dates; Directorate of Admissions -> /admissions/information/contact
+### Admission test exemptions (test-exemptions)
+Intro: A current University of Swat admission-test exemption policy could not be verified in the official public material reviewed.
+  - Do not rely on an exemption unless it is stated in the current programme admission notice or confirmed by the Directorate of Admissions.
+  - Undergraduate and postgraduate admission requirements are published separately; a postgraduate test rule should not be applied to BS admissions.
+  Links: Check the latest official admission notices -> /admissions/information/contact; Ask the Directorate of Admissions -> mailto:admissions@uswat.edu.pk
+### Fee structure (fee-structure)
+Intro: The University's public fee-structure page currently has no fee table. Fees can vary by programme, campus, and admission session, so no unverified amounts are shown here.
+  - Read the fee and payment instructions attached to the current admission notice before submitting an application.
+  - For a current programme-specific fee breakdown, contact the Directorate of Admissions or the Treasurer's Office.
+  Links: Official fee-structure page -> /fee-structure; Directorate of Admissions -> mailto:admissions@uswat.edu.pk; Treasurer's Office -> /administration/treasurer
+### Sample and mock papers (sample-papers)
+Intro: No official University of Swat admission-test sample or mock-paper collection was found in the public admissions material reviewed.
+  - Check the latest postgraduate admission notice for any programme-specific preparation guidance.
+  - The Directorate of Admissions can confirm whether sample material is available for an upcoming test.
+  Links: Latest postgraduate admission notice -> /admissions/important-dates; Contact the Directorate of Admissions -> mailto:admissions@uswat.edu.pk
+### Scholarships and financial assistance (scholarships)
+Intro: Scholarship schemes are announced separately and have their own eligibility and deadlines. Check each notice before applying.
+  - The University published the KPEF Merit-cum-Inaffordability Scholarship Scheme 2025–26 in November 2026.
+  - HEC need-based scholarships and other schemes are announced through separate University notices.
+  - The linked notices may describe closed or time-limited application windows; verify their dates before applying.
+  Links: KPEF Scholarship Scheme 2025–26 -> /admissions/information/scholarships; HEC Need-Based Scholarship notice -> /admissions/information/scholarships; University scholarship announcements -> /announcements
+### Important admission dates (important-dates)
+Intro: Dates below are from the latest published notices located during this review; they are not an announcement of an open application window.
+  - The Fall 2026 BS Phase-II notice lists October 30, 2026 as the last date for new applications and option changes. That date has passed.
+  - The latest postgraduate notice located is for Spring 2026 and includes February 2026 merit-list and fee-submission updates. That intake has passed.
+  - No later admission schedule was verified. Check the official admissions page for a new intake.
+  Links: BS Fall 2026 Phase-II notice -> /admissions/important-dates; BS Fall 2026 Self-Finance notice -> /admissions/important-dates; MS/MPhil/PhD Spring 2026 notice -> /admissions/important-dates
+### International applicants (international-admissions)
+Intro: A separate current international-admission procedure for the University of Swat could not be verified in the public admissions information reviewed.
+  - International applicants should contact the Directorate of Admissions before applying to confirm programme availability, equivalence requirements, documents, and the application process.
+  - Do not use a previous domestic admission notice as confirmation of international eligibility.
+  Links: Email the Directorate of Admissions -> mailto:admissions@uswat.edu.pk; Official Directorate of Admissions -> /admissions/information/contact
+### Contact Admissions (contact)
+Intro: The University of Swat Directorate of Admissions publishes admissions information and contact details for applicants.
+  - Email: admissions@uswat.edu.pk
+  - Phone listed on the Fall 2026 admission notice: +92 946 920809.
+  - Office: Main Campus, Charbagh, University of Swat.
+  Links: Email the Directorate of Admissions -> mailto:admissions@uswat.edu.pk; Open the official admissions office page -> /contact
+
+================================================================================
+ADMISSION NOTICES
+================================================================================
+- BS Fall 2026 — Phase II (limited seats) [Deadline passed]: The notice lists October 30, 2026 as the last date for new applications and option changes. The deadline has passed. → /admissions/important-dates
+- BS Fall 2026 — Self-Finance [Past intake]: The University published a separate self-finance notice and merit-list link for the Fall 2026 intake. → /admissions/important-dates
+- MS/MPhil/PhD Spring 2026 [Past intake]: The latest postgraduate notice located contains Spring 2026 merit-list and fee-submission updates. → /admissions/important-dates
+
+================================================================================
+ADMISSION GUIDES
+================================================================================
+### How to apply (how-to-apply)
+Intro: Use the University's official admission notice for the intake you are applying to. It is the authoritative source for available programmes, eligibility, required documents, and deadlines.
+Official URL: /apply
+  Section: University of Swat guidance
+    - Choose a programme and campus shown in the latest admission notice.
+    - Review the notice for eligibility, documents, application fee, and the closing date.
+    - Submit an application through the University of Swat admission portal when applications are open.
+    - Check the portal and official announcements for merit lists and follow-up instructions.
+  Links: Open the online admission portal -> /apply; Latest BS Fall 2026 notice -> /admissions/important-dates; Directorate of Admissions -> /admissions/information/contact
+### Admission quota (admission-quota)
+Intro: Quota seats and selection criteria are intake-specific. The current Fall 2026 undergraduate notice does not publish a quota breakdown in its accessible text.
+Official URL: /admissions/information/admission-quota
+  Section: University of Swat guidance
+    - The University has published sports-quota admission notices for earlier intakes; those notices are historical and do not establish the rules for a new intake.
+    - Confirm any quota category, documents, trials, and deadlines in the current official admission notice or with the Directorate of Admissions.
+  Links: Historical sports-quota notice (Fall 2022) -> /admissions/information/admission-quota; Historical quota merit list (Fall 2022) -> /admissions/information/admission-quota; Contact the Directorate of Admissions -> mailto:admissions@uswat.edu.pk
+### Admission test information (test-subjects)
+Intro: The University has documented admission tests for MS/MPhil and PhD admissions. The latest public test report located is from 2023 and does not specify question subjects or a current test schedule.
+Official URL: /admissions/important-dates
+  Section: University of Swat guidance
+    - Undergraduate applicants should follow the requirements in the current BS admission notice; do not assume postgraduate test rules apply to BS programmes.
+    - For MS/MPhil and PhD, check the current intake notice for whether a test is required, the test format, subjects, and dates.
+    - No current test-subject list was found in the official admissions material reviewed for this page.
+  Links: Official MS/MPhil and PhD test report (2023) -> /admissions/important-dates; MS/MPhil/PhD Spring 2026 admission notice -> /admissions/important-dates; Directorate of Admissions -> /admissions/information/contact
+### Admission test exemptions (test-exemption)
+Intro: A current University of Swat admission-test exemption policy could not be verified in the official public material reviewed.
+Official URL: /admissions/information/contact
+  Section: University of Swat guidance
+    - Do not rely on an exemption unless it is stated in the current programme admission notice or confirmed by the Directorate of Admissions.
+    - Undergraduate and postgraduate admission requirements are published separately; a postgraduate test rule should not be applied to BS admissions.
+  Links: Check the latest official admission notices -> /admissions/information/contact; Ask the Directorate of Admissions -> mailto:admissions@uswat.edu.pk
+### Quick Contact (quick-contact)
+Intro: The University of Swat Directorate of Admissions publishes admissions information and contact details for applicants.
+Official URL: /contact
+  Section: University of Swat guidance
+    - Email: admissions@uswat.edu.pk
+    - Phone listed on the Fall 2026 admission notice: +92 946 920809.
+    - Office: Main Campus, Charbagh, University of Swat.
+  Links: Email the Directorate of Admissions -> mailto:admissions@uswat.edu.pk; Open the official admissions office page -> /contact
+### Fee Structure — Undergraduate (fee-undergraduate)
+Intro: The University's public fee-structure page currently has no fee table. Fees can vary by programme, campus, and admission session, so no unverified amounts are shown here.
+Official URL: /fee-structure
+  Section: University of Swat guidance
+    - Read the fee and payment instructions attached to the current admission notice before submitting an application.
+    - For a current programme-specific fee breakdown, contact the Directorate of Admissions or the Treasurer's Office.
+  Links: Official fee-structure page -> /fee-structure; Directorate of Admissions -> mailto:admissions@uswat.edu.pk; Treasurer's Office -> /administration/treasurer
+### Fee Structure — MS/MPhil (fee-masters)
+Intro: The University's public fee-structure page currently has no fee table. Fees can vary by programme, campus, and admission session, so no unverified amounts are shown here.
+Official URL: /fee-structure
+  Section: University of Swat guidance
+    - Read the fee and payment instructions attached to the current admission notice before submitting an application.
+    - For a current programme-specific fee breakdown, contact the Directorate of Admissions or the Treasurer's Office.
+  Links: Official fee-structure page -> /fee-structure; Directorate of Admissions -> mailto:admissions@uswat.edu.pk; Treasurer's Office -> /administration/treasurer
+### Fee Structure — PhD (fee-phd)
+Intro: The University's public fee-structure page currently has no fee table. Fees can vary by programme, campus, and admission session, so no unverified amounts are shown here.
+Official URL: /fee-structure
+  Section: University of Swat guidance
+    - Read the fee and payment instructions attached to the current admission notice before submitting an application.
+    - For a current programme-specific fee breakdown, contact the Directorate of Admissions or the Treasurer's Office.
+  Links: Official fee-structure page -> /fee-structure; Directorate of Admissions -> mailto:admissions@uswat.edu.pk; Treasurer's Office -> /administration/treasurer
+### Sample / Mock Papers — Undergraduate (sample-papers-undergraduate)
+Intro: No official University of Swat admission-test sample or mock-paper collection was found in the public admissions material reviewed.
+Official URL: /admissions/important-dates
+  Section: University of Swat guidance
+    - Check the latest postgraduate admission notice for any programme-specific preparation guidance.
+    - The Directorate of Admissions can confirm whether sample material is available for an upcoming test.
+  Links: Latest postgraduate admission notice -> /admissions/important-dates; Contact the Directorate of Admissions -> mailto:admissions@uswat.edu.pk
+### Sample / Mock Papers — MS/MPhil (sample-papers-masters)
+Intro: No official University of Swat admission-test sample or mock-paper collection was found in the public admissions material reviewed.
+Official URL: /admissions/important-dates
+  Section: University of Swat guidance
+    - Check the latest postgraduate admission notice for any programme-specific preparation guidance.
+    - The Directorate of Admissions can confirm whether sample material is available for an upcoming test.
+  Links: Latest postgraduate admission notice -> /admissions/important-dates; Contact the Directorate of Admissions -> mailto:admissions@uswat.edu.pk
+### Sample / Mock Papers — PhD (sample-papers-phd)
+Intro: No official University of Swat admission-test sample or mock-paper collection was found in the public admissions material reviewed.
+Official URL: /admissions/important-dates
+  Section: University of Swat guidance
+    - Check the latest postgraduate admission notice for any programme-specific preparation guidance.
+    - The Directorate of Admissions can confirm whether sample material is available for an upcoming test.
+  Links: Latest postgraduate admission notice -> /admissions/important-dates; Contact the Directorate of Admissions -> mailto:admissions@uswat.edu.pk
+### Scholarships and financial assistance (scholarships)
+Intro: Scholarship schemes are announced separately and have their own eligibility and deadlines. Check each notice before applying.
+Official URL: /admissions/information/scholarships
+  Section: University of Swat guidance
+    - The University published the KPEF Merit-cum-Inaffordability Scholarship Scheme 2025–26 in November 2026.
+    - HEC need-based scholarships and other schemes are announced through separate University notices.
+    - The linked notices may describe closed or time-limited application windows; verify their dates before applying.
+  Links: KPEF Scholarship Scheme 2025–26 -> /admissions/information/scholarships; HEC Need-Based Scholarship notice -> /admissions/information/scholarships; University scholarship announcements -> /announcements
+### Important admission dates (important-dates)
+Intro: Dates below are from the latest published notices located during this review; they are not an announcement of an open application window.
+Official URL: /admissions/important-dates
+  Section: University of Swat guidance
+    - The Fall 2026 BS Phase-II notice lists October 30, 2026 as the last date for new applications and option changes. That date has passed.
+    - The latest postgraduate notice located is for Spring 2026 and includes February 2026 merit-list and fee-submission updates. That intake has passed.
+    - No later admission schedule was verified. Check the official admissions page for a new intake.
+  Links: BS Fall 2026 Phase-II notice -> /admissions/important-dates; BS Fall 2026 Self-Finance notice -> /admissions/important-dates; MS/MPhil/PhD Spring 2026 notice -> /admissions/important-dates
+### International applicants (international-admissions)
+Intro: A separate current international-admission procedure for the University of Swat could not be verified in the public admissions information reviewed.
+Official URL: /admissions/information/contact
+  Section: University of Swat guidance
+    - International applicants should contact the Directorate of Admissions before applying to confirm programme availability, equivalence requirements, documents, and the application process.
+    - Do not use a previous domestic admission notice as confirmation of international eligibility.
+  Links: Email the Directorate of Admissions -> mailto:admissions@uswat.edu.pk; Official Directorate of Admissions -> /admissions/information/contact
+
+================================================================================
+ADMINISTRATION
+================================================================================
+--- VC Secretariat (Offices) ---
+Slug: vc-secretariat
+Summary: The Vice Chancellor's Secretariat coordinates the official correspondence, scheduling, and executive affairs of the University.
+Responsibilities:
+  - Handling official correspondence addressed to the Vice Chancellor
+  - Coordinating the Vice Chancellor's schedule, visits, and engagements
+  - Following up on decisions of the Syndicate, Academic Council, and other statutory bodies
+  - Liaison between the Vice Chancellor and university departments
+Officer: Prof. Dr. Husnul Amin — Vice Chancellor | email: vc@uswat.edu.pk | image: /uos/administration/vc.jpg
+Staff: University Secretariat Staff
+Contact: email vc@uswat.edu.pk | phone (n/a)
+--- Pro-VC (Offices) ---
+Slug: pro-vc
+Summary: The Office of the Pro-Vice Chancellor supports the Vice Chancellor in academic and administrative oversight of the University.
+Responsibilities:
+  - Assisting the Vice Chancellor in academic and administrative matters
+  - Overseeing quality assurance across faculties and departments
+  - Coordinating inter-departmental initiatives and reporting
+  - Acting for the Vice Chancellor when required
+Officer: Prof. Dr. Muhammad Qasim — Pro Vice Chancellor | image: /uos/administration/pro-vc.jpg
+Message: At the University of Swat, we are committed to creating a transformative educational environment for our students and faculty. The Office of the Pro Vice Chancellor stands at the intersection of strategy and service, working diligently to support academic growth, uphold institutional values, and enhance our regional and global impact.
+Contact: email (n/a) | phone +92 946-730510
+--- Registrar (Offices) ---
+Slug: registrar
+Summary: The Registrar's Office manages university records, admissions documentation, and statutory student services.
+Responsibilities:
+  - Maintenance of university records and official registers
+  - Processing of admissions, transfers, and student documentation
+  - Coordination of Syndicate and Academic Council meetings
+  - Issuance of official certificates and verification letters
+Officer: Dr. Arshad Ali Khan — Registrar | email: registrar@uswat.edu.pk | image: /uos/administration/registrar.jpg
+Staff: Mr. Tariq Kamal — Deputy Registrar (Establishment); Mr. Sadiq Ahmed — Deputy Registrar (Academics); Mr. Asghar Khan — PS to Registrar
+Message: We look forward to achieving excellence in imparting quality teaching and skills, promoting research culture, and developing an ideal industry-academia linkage programme. Students and faculty form the backbone of our university. We shall work with dedication, devotion, and commitment in an atmosphere of mutual trust, unity, discipline, and respect for one another.
+Contact: email pstoregistrar@uswat.edu.pk | phone 0946-920859
+--- Treasurer (Offices) ---
+Slug: treasurer
+Summary: The Treasurer's Office oversees the financial affairs, budgets, and accounts of the University.
+Responsibilities:
+  - Preparation and monitoring of the university budget
+  - Management of accounts, payments, and financial reporting
+  - Custody of university funds and financial records
+  - Coordination with internal and external auditors
+Officer: Mr. Mahboob Ur Rahman — Treasurer | email: mahboob@uswat.edu.pk | image: /uos/administration/treasurer.jpg
+Staff: Mr. Muhammad Khalid — Additional Treasurer; Mr. Amjad Iqbal — Deputy Treasurer / Director Accounts; Mr. Arshad Hussain — Deputy Director Audit; Mr. Shahab Khan — Deputy Treasurer; Mr. Mansoor Ahmad — Superintendent; Mr. Shoukat Ali — Store Officer; Mr. Rahmanullah — Student Accounts Advisor; Mr. Ziaul Haq — Junior Clerk; Mr. Yousuf Haroon — Junior Clerk; Mr. Bacha Hussain — Senior Clerk
+Contact: email pstotreasurer@uswat.edu.pk | phone 0946-920857
+--- Controller of Examination (Offices) ---
+Slug: controller-of-examination
+Summary: The Controller of Examinations conducts and supervises all university examinations, results, and transcripts.
+Responsibilities:
+  - Scheduling and conduct of semester and annual examinations
+  - Preparation and declaration of results
+  - Issuance of transcripts, degrees, and result cards
+  - Ensuring academic integrity of the examination process
+Officer: Aziz ur Rehman — Controller of Examinations | email: aziz@uswat.edu.pk | image: /uos/administration/controller.jpg
+Staff: Fayyaz Ahmed Khan — Additional Controller of Examinations; Shah Hussain — Deputy Controller of Examinations; Akhunzada Amir Faraz — Assistant Controller (Secrecy & Degree); Mr. Muhammad Imran — Assistant Controller of Examinations; Mehboob Alam — Senior Clerk
+Contact: email controller@uswat.edu.pk | phone 0946-920831
+--- Public Relations (Offices) ---
+Slug: public-relations
+Summary: The Public Relations Office manages the University's communication with the media, public, and community stakeholders.
+Responsibilities:
+  - Releasing official statements, notices, and press material
+  - Managing media relations and coverage of university events
+  - Maintaining the university's public information channels
+  - Coordinating community outreach and public awareness activities
+--- Provost (Offices) ---
+Slug: provost
+Summary: The Provost's Office oversees student hostels, residential facilities, and student welfare on campus.
+Responsibilities:
+  - Administration of male and female student hostels
+  - Allocation and maintenance of residential facilities
+  - Welfare and disciplinary matters of resident students
+  - Coordination with student representative bodies
+Officer: Dr. Muhammad Imad Khan — Provost & In-charge Guest House | email: provost@uswat.edu.pk | image: /uos/administration/provost.jpg
+Staff: Mr. Shahid Khan — Additional Provost; Dr. Mahrukh Anum — Warden Girls Hostel; Dr. Akhtar Rasool — Warden Boys Hostel; Dr. Neelam Akbar Marwat — Deputy Provost; Ms. Rohi Naz — Warden Female Hostel; Mr. Fazal Rahman — Office Assistant
+Contact: email provost@uswat.edu.pk | phone (n/a)
+--- University Advancement & Financial Aid (Offices) ---
+Slug: university-advancement-financial-aid
+Summary: This office develops alumni and donor relations and administers scholarships, fee concessions, and financial aid for students.
+Responsibilities:
+  - Administering scholarships, stipends, and need-based financial aid
+  - Processing fee concession and merit award applications
+  - Building relationships with alumni, donors, and partner organizations
+  - Fundraising and advancement initiatives for the University
+Officer: Dr. Umar Hayat — Director | email: umarhayat@uswat.edu.pk | image: /uos/administration/financial-aid.jpg
+Staff: Mr. Khurshid Alam — Manager, Advancement and Financial Aid; Mr. Muhammad Kaleem — Computer Operator
+--- Directorate of Administration (Offices) ---
+Slug: directorate-of-administration
+Summary: The Directorate of Administration coordinates institutional administration and support services across the University.
+Responsibilities:
+  - Coordination of university administrative support services
+  - Facilitation of administrative processes and office operations
+  - Liaison with academic and administrative units
+  - Support for institutional governance and administration
+Officer: Prof. Dr. Hazrat Bilal — Director Administration | email: ao@uswat.edu.pk | image: /uos/administration/director-admin.jpg
+--- IT (Directorates) ---
+Slug: it
+Summary: The Directorate of IT operates the University's networks, systems, and digital services for students and staff.
+Responsibilities:
+  - Operation and maintenance of campus networks and internet
+  - Support for the Campus Management System (CMS) and portals
+  - University email, websites, and digital services
+  - IT security, helpdesk, and technical support
+--- Sports (Directorates) ---
+Slug: sports
+Summary: The Directorate of Sports organizes athletic programs, facilities, and inter-university competitions.
+Responsibilities:
+  - Management of sports grounds, courts, and facilities
+  - Organizing inter-departmental and inter-university competitions
+  - Training and selection of university teams
+  - Promoting fitness and recreational activities on campus
+--- Planning & Development (Directorates) ---
+Slug: planning-development
+Summary: The Directorate of Planning & Development coordinates strategic planning, development projects, and institutional growth.
+Responsibilities:
+  - Preparing the university's annual and strategic development plans
+  - Managing development projects and physical expansion
+  - Monitoring performance against set targets
+  - Coordination with HEC and funding agencies on development schemes
+--- Works (Directorates) ---
+Slug: works
+Summary: The Works Directorate manages construction, maintenance, and repair of university buildings and infrastructure.
+Responsibilities:
+  - Construction and renovation of campus buildings
+  - Preventive and corrective maintenance of facilities
+  - Supervision of contractors and service providers
+  - Campus utilities, safety, and infrastructure upkeep
+Contact: email works@uswat.edu.pk | phone 0946-730505
+--- Proctorial Board (Units & Boards) ---
+Slug: proctorial-board
+Summary: The Proctorial Board maintains discipline and student conduct across the University.
+Responsibilities:
+  - Monitoring student discipline and code of conduct
+  - Handling disciplinary cases and student complaints
+  - Coordination with departmental proctors
+  - Organizing orientation on student rules and regulations
+Staff: Dr. Kefayat Ullah — Chief Proctor; Dr. Arshad Iqbal — Deputy Chief Proctor; Mr. Islahudin — Deputy Chief Proctor; Ms. Rohi Naz — Deputy Chief Proctor; Ms. Shazia — Deputy Chief Proctor
+--- YDC (Units & Boards) ---
+Slug: ydc
+Summary: The Youth Development Centre (YDC) supports student development through volunteering, leadership, and community engagement programs.
+Responsibilities:
+  - Running volunteering and community service programs
+  - Leadership and capacity-building workshops for students
+  - Coordination of student clubs and societies
+  - Career and personal development activities
+--- Directorate of Research & Technological Development (Directorates) ---
+Slug: directorate-of-research-technological-development
+Summary: The Directorate of Research and Technological Development strengthens research, innovation, and technological awareness across the University's academic units.
+Responsibilities:
+  - Strengthening research at the academic level
+  - Promoting quality research and technological development
+  - Coordinating funding and research support
+  - Facilitating publication and presentation of university research
+  - Preparing and disseminating annual research progress reports
+Officer: Dr. Ahmad Ali — Director | image: /uos/administration/research.jpg
+--- Media Cell (Units & Boards) ---
+Slug: media-cell
+Summary: The Media Cell produces and shares university news, announcements, and stories through official channels.
+Responsibilities:
+  - Publishing university news, notices, and announcements
+  - Producing content for the university website and social media
+  - Covering campus events, ceremonies, and achievements
+  - Supporting journalists and media inquiries
+--- Central Library (Units & Boards) ---
+Slug: central-library
+Summary: The Central Library provides information resources, research support, and study services to students and faculty.
+Responsibilities:
+  - Managing print and digital library collections
+  - Providing research and reference support
+  - Supporting student and faculty information needs
+  - Maintaining library services and study facilities
+Officer: Dr. Wajid Rashid — Librarian | email: wajid@uswat.edu.pk | image: /uos/administration/librarian.jpg
+Staff: Mr. Muhammad Salman Raziq — Library Assistant; Mr. Painda Mand — Library Assistant; Mr. Fazal Rabbi — Senior Library Attendant
+Contact: email librarian@uswat.edu.pk | phone (n/a)
+
+================================================================================
+ONLINE APPLICATION FORM (STEP-BY-STEP)
+================================================================================
+The online application (/apply) has 6 steps. Use this to guide applicants.
+Step 1 — Personal & Guardian Information:
+  Fields: applicant full name (as per SSC), applicant CNIC/Form-B, date of birth, gender, district of domicile, blood group, applicant mobile, applicant email, permanent address, postal address, father's name, father's CNIC, father's mobile, guardian name, guardian relation, emergency contact, applicant photo (passport size, JPG/PNG, max 2MB).
+  Validation: name, father name, CNICs, DOB, gender, phone, permanent address required.
+Step 2 — Academic Qualifications:
+  FSc/HSSC: group (Pre-Medical, Pre-Engineering, ICS, General Science, FA, I.Com, DAE, A-Levels), board, passing year, roll number, total marks, obtained marks. SSC/Matric: board, passing year, roll number, total marks, obtained marks. Percentage is auto-calculated.
+  Validation: HSSC roll number and obtained marks, SSC roll number and obtained marks required.
+Step 3 — Program Selection & Quota:
+  Quota category: Open Merit, District Swat Quota, FATA/Merged Districts, Sports Quota, Disable Quota, Hafiz-e-Quran (+20 marks). Hafiz-e-Quran checkbox triggers oral verification by Department of Islamic Studies.
+  Primary (1st) program choice (searchable), optional 2nd preference. Shows eligibility + annual fee for selected program.
+Step 4 — Fee & Payment Proof:
+  Fee voucher: Challan No, processing fee (PKR 1,500) + prospectus (PKR 500) = PKR 2,000 total. Bank details: Treasurer University of Swat - Admissions Account, HBL Saidu Sharif Branch (code 0142), account 0010023489110028, IBAN PK36HABIB00010023489110028.
+  Payment channels: Bank branch deposit, Easypaisa, JazzCash, Online banking/1Bill. Required: payment channel, transaction ID/reference/scroll no., payment date, screenshot/receipt (max 5MB).
+Step 5 — Review & Declaration:
+  Review all sections; can edit. Must agree to solemn declaration (accuracy) and terms (abide by statutes).
+Step 6 — Submission:
+  Generates Application ID (UOS-ADM-YYYY-XXXXXX), timestamp, printable docket. Next steps: merit list (Sep 05, 2026), document verification with originals, Hafiz-e-Quran test (Sep 07, 2026).
+
+================================================================================
+AFFILIATED COLLEGES
+================================================================================
+Public sector:
+- Govt. Girls Degree College Barikot (Swat, public) — since 2021 — programmes: BS English, BS Botany, BS Urdu
+- Govt. Girls Degree College Kanju (Swat, public) — since 2018 — programmes: BS Botany, BS Urdu
+- Govt. Degree College Khwaza Khela (Swat, public) — since 2018 — programmes: BS English
+- Govt. Girls Degree College Khwaza Khela (Swat, public) — since 2024 — programmes: BS Chemistry, BS Political Science
+- Govt. Degree College Mingora (Swat, public) — since 2018 — programmes: BS Physics, BS Chemistry, BS Economics
+- Govt. Degree College Madyan (Swat, public) — since 2018 — programmes: BS Chemistry, BS Geography, BS English, BS Computer Science
+- Govt. Girls Degree College Madyan (Swat, public) — since 2024 — programmes: BS Zoology, BS English
+- Dr. Khan Shaheed Govt. Degree College, Kabal (Swat, public) — since 2018 — programmes: BS Zoology, BS Urdu, BS Mathematics, BS Computer Science, BS Botany, BS Physics, BS Islamic Studies, BS Pakistan Studies
+- Govt. Afzal Khan Lala Postgraduate College, Matta (Swat, public) — since 2014 — programmes: BS Physics, BS Chemistry, BS Botany, BS Mathematics, BS Economics, BS English, BS Islamic Studies, BS Pakistan Studies, BS Computer Science, BS Zoology
+- Govt. Girls Degree College Matta (Swat, public) — since 2024 — programmes: BS Chemistry
+- Govt. College of Management Sciences, Sangota (Swat, public) — since 2018 — programmes: BS Commerce, BBA (Semester System), BS Computer Science
+- Govt. Postgraduate Jahanzeb College, Saidu Sharif (Swat, public) — since 2012 — programmes: BS English, BS Urdu, BS Physics, BS Computer Science, BS Chemistry, BS Botany, BS Zoology, BS Mathematics, BS Statistics, BS Political Science, BS History, BS Pakistan Studies, BS Economics, BS Islamic Studies, BS Pashto, BS Sociology, BS Health & Physical Education, BS Electronics
+- Govt. Degree College Saidu Sharif, Swat (Swat, public) — since 2024 — programmes: BS Computer Science
+- Govt. Girls Degree College No. 02, Saidu Sharif (Swat, public) — since 2024 — programmes: BS Pakistan Studies
+- Govt. Degree College Alpurai (Shangla, public) — since 2018 — programmes: BS Chemistry, BS Physics, BS Pakistan Studies
+- Govt. Degree College Chakesar (Shangla, public) — since 2024 — programmes: BS Computer Science
+- Govt. Degree College Puran (Shangla, public) — since 2024 — programmes: BS Botany, BS Urdu
+- Govt. College of Commerce and Management Sciences, Besham (Shangla, public) — since 2024 — programmes: BBA (Hons)
+- Govt. Degree College Daggar (Buner, public) — since 2018 — programmes: BS Pakistan Studies, BS Pashto, BS Islamic Studies
+Private sector:
+- Kabal Education Academy (Swat, private) — since 2018, Kabal, Swat — programmes: BS Zoology, BS English
+- Siratul Jannat Model College Kulader (Swat, private) — since 2021 — programmes: BS Islamic Studies
+- Imperial School and College of Excellence, Kanju Township (Swat, private) — since 2023 — programmes: BS English
+- Swat Educational Complex of Modern Studies, Shadara Watkey (Swat, private) — since 2023 — programmes: BS Botany, BS Pakistan Studies, BS Zoology, BS Chemistry, BS English, BS Physics, BS Computer Science, BS Education, B.Ed. (1.5)
+- Al-Madina Model School and College, Saidu Sharif (Swat, private) — since 2023 — programmes: BS English, BS Zoology
+- SPS College Girls Campus, Qambar Bypass Rahimabad (Swat, private) — since 2024 — programmes: BS Zoology, BS English, BS Chemistry
+- New Shangla Public School and College, Besham (Shangla, private) — since 2024 — programmes: BS English, BS Botany
+- Jinnah College of Modern Studies, Guljaba, Kabal (Swat, private) — since 2024 — programmes: BS English, BS Computer Science
+
+================================================================================
+PARTNERS AND MOUS
+================================================================================
+- National Bank of Pakistan [Banking & Finance] since 2026: Digital payment solutions (NBP 1-Bill & OTC), student loans and financial services. (source: https://uswat.edu.pk/2026/07/nbp-1-bill-otc-payment-system)
+- Helping Hand for Relief and Development (HHRD) [Community & Health] since 2026: Humanitarian action, student volunteerism and a campus Youth Empowerment Club. (source: https://uswat.edu.pk/2026/11/university-of-swat-signs-mou-with-helping-hand-for-relief-and-development-hhrd/)
+- Nagananda International Institute for Buddhist Studies, Sri Lanka [Academic & Research] since 2026: Student/faculty exchange and joint research on Gandhara heritage. (source: https://uswat.edu.pk/2026/11/university-of-swat-and-sri-lankan-niibs-sign-landmark-mou-to-strengthen-research-on-gandhara-civilization/)
+- International Islamic University Chittagong, Bangladesh [Academic & Research] since 2026: International academic collaboration and research partnership. (source: https://uswat.edu.pk/2026/11/university-of-swat-achieves-major-international-milestone-signs-mou-with-international-islamic-university-chittagong-bangladesh/)
+- University of Dhaka, Bangladesh [Academic & Research] since 2026: Joint academic programs and exchange of teachers, researchers and students. (source: https://uswat.edu.pk/2026/11/university-of-swat-and-university-of-dhaka-to-sign-mou-for-joint-academic-and-research-collaboration/)
+- House of Commons Academy, Islamabad [Professional & Media] since 2026: University-based digital civil services preparation programme. (source: https://uswat.edu.pk/2026/11/university-of-swat-has-signed-a-mou-with-house-of-commons-academy-islamabad-to-establish-and-operate-a-dedicated-university-based-digital-civil-services-preparation-program/)
+- NOVA CSS Academy, Islamabad [Professional & Media] since 2026: CSS/PMS coaching, career counselling and merit-based fee waivers. (source: https://uswat.edu.pk/2026/08/university-of-swat-and-nova-css-academy-islamabad-sign-a-two-year-mou)
+- Swat Chamber of Commerce & Industry [Industry & Commerce] since 2026: University–industry collaboration, internships and entrepreneurship. (source: https://uswat.edu.pk/2026/10/university-of-swat-and-swat-chamber-of-commerce-and-industry-scci-explore-strategic-collaboration/)
+- National Commission for Human Development (NCHD) [Community & Health] since 2026: “Each One Teach One” literacy initiative with BS students. (source: https://uswat.edu.pk/2026/11/university-of-swat-joins-hands-with-nchd-for-each-one-teach-one/)
+- Lahore University of Management Sciences (LUMS) [Academic & Research] since 2018: Academic and research collaboration. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Abbottabad University of Science & Technology [Academic & Research] since 2019: Academic and research collaboration. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Pakistan Agricultural Research Council [Government & Public] since 2019: Agricultural research and development. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- IdeaGist Pakistan [Industry & Commerce] since 2019: Innovation and entrepreneurship support. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- School of Leadership Foundation & UNDP [Community & Health] since 2020: Leadership development and community programmes. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Pakistan Poverty Alleviation Fund (PPAF) [Banking & Finance] since 2020: Poverty alleviation and social protection. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Khwaja Fareed University of Engineering & IT [Academic & Research] since 2020: Engineering and IT academic partnership. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Punjab & KP Information Technology Boards (PITB) [Government & Public] since 2020: IT services and digital transformation. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Pakistan Alliance for Math & Science (PAMS) [Academic & Research] since 2021: Mathematics and science education. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Sehat Kahani [Community & Health] since 2021: Digital health services and telemedicine. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- National Vocational & Technical Training Commission [Government & Public] since 2021: Vocational and technical training. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Social Welfare Department, Swat [Government & Public] since 2021: Social welfare and community services. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Quaid-e-Azam University, Islamabad [Academic & Research] since 2021: Academic and research collaboration. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- University of Engineering & Technology, Peshawar [Academic & Research] since 2021: Engineering education and research. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- National Business Education Accreditation Council (NBEAC) [Professional & Media] since 2021: Business education accreditation and quality. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- IM | Sciences Peshawar [Academic & Research] since 2021: Management and social sciences collaboration. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Pakistan Red Crescent Society [Community & Health] since 2021: Humanitarian and emergency response. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Extreme Commerce [Industry & Commerce] since 2021: Digital commerce skills and training. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Directorate of Archaeology & Museums, KP [Government & Public] since 2021: Heritage research, archaeology and museum studies. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- The Islamic University of Bahawalpur [Academic & Research] since 2022: Academic and research collaboration. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- College of Home Economics, University of Peshawar [Academic & Research] since 2023: Home economics and applied sciences. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Pakistan China Institute (PCI) [Academic & Research] since 2023: Pakistan–China academic and cultural exchange. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Pak Everbright Development Organization [Community & Health] since 2023: Community development programmes. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Pakistan Institute of Legislative Development and Transparency (PILDAT) [Professional & Media] since 2023: Legislative research and governance training. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Hunerkada [Community & Health] since 2023: Art, culture and creative industries. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Khyber Pakhtunkhwa Education Foundation [Government & Public] since 2024: Education sector development. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- LASOONA [Community & Health] since 2024: Community development and social services. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Saidu Group of Teaching Hospital [Community & Health] since 2024: Clinical training and health services. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Islamabad Diagnostic Centre (IDC) [Community & Health] since 2024: Diagnostic and laboratory services. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Study International SI-UK Pakistan [Professional & Media] since 2024: International study pathways and admissions guidance. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Sarhad Chamber of Commerce & Industry, Peshawar [Industry & Commerce] since 2024: Trade, industry and business linkages. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Media Matters for Democracy Trust [Professional & Media] since 2024: Media freedom and digital rights. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Environmental Protection Society [Community & Health] since 2024: Environmental protection and sustainability. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Sustainable Peace & Development Organization (SPADO) [Community & Health] since 2024: Peacebuilding and sustainable development. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Shaheed Benazir Bhutto Women University, Peshawar [Academic & Research] since 2024: Women's education and research collaboration. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- National Radio & Telecommunication Corporation [Government & Public] since 2024: Telecommunication and broadcast infrastructure. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Foundation University Islamabad [Academic & Research] since 2024: Academic partnership in health, tourism, media and social sciences. (source: https://uswat.edu.pk/2024/12/university-of-swat-uos-and-foundation-university-islamabad-fui-have-signed-a-landmark-mou)
+- Hashoo Foundation [Community & Health] since 2024: Community development and tourism skills. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+- Malakand Region Police [Government & Public] since 2024: Public safety and community policing. (source: https://uswat.edu.pk/wp-content/uploads/2025/01/MoU-Signed-Yearwise.pdf)
+
+================================================================================
+FREQUENTLY ASKED QUESTIONS
+================================================================================
+Q: How can I apply for admission?
+A: Choose your study level and program, review the current official notice, prepare the required documents and submit your application through the published University of Swat application procedure.
+Category: Admissions
+Q: Is an entry test required for BS admissions?
+A: Undergraduate applicants should follow the requirements in the current BS admission notice. Postgraduate test requirements do not automatically apply to undergraduate programmes.
+Category: Entry tests
+Q: Is an entry test required for MS/MPhil admissions?
+A: Test requirements depend on the current programme admission notice. Check the latest notice for the applicable test subjects and any exemption policy.
+Category: Entry tests
+Q: How can I check the merit list?
+A: Merit lists are published through official University of Swat announcements. Check the university notice and admission portal for the latest intake.
+Category: Merit lists
+Q: Are scholarships available?
+A: Merit-based scholarships and need-based financial assistance may be available according to current university and government policy. Always confirm eligibility in the latest official notice.
+Category: Scholarships
+Q: Where can I confirm deadlines and document requirements?
+A: The current admission notice is the authoritative source for deadlines, eligibility and document requirements. Review it before submitting your application.
+Category: Admissions
+
+================================================================================
+SITE PAGES (A-Z QUICK LINKS)
+================================================================================
+- About University → /about (About): History, mission and overview of the University of Swat.
+- Academic Calendar → /events (Academics): Semester dates and key academic timelines.
+- Administration → /administration (Administration): Offices, directorates and university leadership.
+- Admission Process → /admission-process (Admissions): Step-by-step guide to applying for admission.
+- Admissions → /admissions (Admissions): Choose BS, MS/MPhil or PhD pathways.
+- Affiliated Colleges → /affiliated-colleges (Academics): Public and private sector affiliated colleges.
+- Alumni → /alumni (Community): Stories and activities of UOS graduates.
+- Announcements → /announcements (News): Official notices and updates.
+- Apply Now → /apply (Admissions): Complete the online admission application.
+- Archaeology Department → /department/archaeology (Academics): Department of Archaeology at Main Campus.
+- BS Programs → /programs?level=undergraduate (Academics): Undergraduate degree programs.
+- Campus Map → /campus-map (Services): Interactive map of departments, offices and campus facilities.
+- Campuses → /campuses (About): Main Campus, Charbagh and Women Campus.
+- Careers → /careers (Community): Current job opportunities at the university.
+- Central Library → /library (Services): Learning resources, journals and digital access.
+- CMS → /login (Online Services): Campus Management System for enrolled students.
+- Complaints → /complaints (Services): Submit and track a university complaint.
+- Contact / Directory → /contact (About): Office and department contact details.
+- Contact List → /contact (About): Official telephone directory of offices and departments.
+- Current Students → /current-students (Students): Exams, CMS, scholarships and student services.
+- Decision Desk → /decision-desk (Admissions): Program, eligibility and fee on one screen.
+- Departments → /departments (Academics): Browse all teaching departments and faculties.
+- Digital Library → /library (Online Services): HEC digital library resources for UoS.
+- Digital Transformation of Payment → /fee-structure (Online Services): Online payment services for students.
+- Directorate of Admissions → /admissions/information/contact (Admissions): Official admissions directorate website.
+- Directorate of IT → /administration (Administration): Information technology services and support.
+- Downloads → /downloads (Services): Forms, documents and downloadable resources.
+- e-Office → /login (Online Services): Official e-Office portal.
+- Eligibility → /eligibility (Admissions): Entry requirements by study level.
+- Events → /events (News): Upcoming and past university events.
+- Event Gallery → /event-gallery (Community): Photographs from university events.
+- Examinations → /examinations (Students): Date sheets, results and exam office information.
+- Faculties → /faculties (Academics): The six academic faculties of the university.
+- Faculty Login → /login (Online Services): Faculty self-service portal.
+- Fee Structure → /fee-structure (Admissions): Fee information for undergraduate and postgraduate study.
+- Field Excursion → /events (News): Geology department field excursion update.
+- Gallery → /gallery (Community): Campus and student life photographs.
+- History → /history (About): The story of the University of Swat from 2010.
+- Hunerkada → /research (Academics): Centre of Excellence for Art & Culture.
+- International Admissions → /admissions/information/international-admissions (Admissions): Guidance for international applicants.
+- Jobs → /careers (Community): Current vacancies and job advertisements.
+- Laboratories → /laboratories (Academics): Teaching and research laboratories.
+- Leadership → /leadership (About): Vice Chancellor and university leadership.
+- Library → /library (Services): Official central library website.
+- Main Campus → /campuses/main-campus (About): Main Campus at Charbagh, Swat.
+- Media Cell → /announcements (News): Official press releases and media updates.
+- M-Varsities → /about (About): Universities of the Malakand division.
+- News → /news (News): Latest news from the University of Swat.
+- Newsroom → /news (News): Official university newsroom.
+- NCHD Literacy Initiative → /news/university-of-swat-joins-hands-with-nchd-for-each-one-teach-one (News): 'Each One Teach One' partnership announcement.
+- Office 365 → /login (Online Services): Microsoft 365 access for university users.
+- ORIC → /research (Research): Research, innovation and commercialisation.
+- PQR → /downloads (Online Services): Pakistan Qualification Register verification.
+- Partners & MoUs → /partners (Services): Verified academic, industry and community partners of the university.
+- Professional Development → /professional-development (Students): Workshops, short courses and skills pathways.
+- Programs → /programs (Academics): All undergraduate and postgraduate programs.
+- QEC → /research (Administration): Quality Enhancement Cell.
+- Quick Links → /quick-links (Services): This A–Z directory of pages and services.
+- Report an Issue → /report-issue (Services): Report a problem with this website.
+- Research → /research (Research): Research institutes, projects and journals.
+- Rules / Policies → /downloads (Administration): University rules and policies.
+- Scholarships → /admissions/information/scholarships (Admissions): Financial aid and scholarship schemes.
+- Search → /search (Services): Search the university website.
+- Seminar on Anti Drug Awareness → /news/seminar-on-anti-drug-awareness (News): Awareness session for students.
+- Student Life → /student-life (Students): Campus life, clubs and societies.
+- Students Loan Schemes → /admissions/information/scholarships (Services): Student loan scheme announcement.
+- Tenders → /tenders (Administration): Current procurement notices and tenders.
+- Treasurer Office → /administration/treasurer (Administration): Finance and treasury office.
+- Vice Chancellor's Message → /vice-chancellor (About): Message from Prof. Dr. Husnul Amin.
+- Whisper Map → /whisper-map (Students): Answers to the questions every new student asks.
+- Women Campus → /campuses/women-campus (About): University of Swat Women Campus.
+
+================================================================================
+FEE STRUCTURE (INDICATIVE)
+================================================================================
+All amounts in PKR. Confirm with Treasurer's Office / Directorate of Admissions.
+--- Department of Physics ---
+  BS in Physics: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  MS/M-Phil in Physics: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+--- Department of Archaeology ---
+  BS Archaeology: admission PKR 12,000, annual PKR 40,000, per semester PKR 20,000
+--- Faculty of Allied Health Sciences ---
+  BS Medical Laboratory Technology (MLT): admission PKR 18,000, annual PKR 58,000, per semester PKR 29,000
+  BS Dental Technology: admission PKR 18,000, annual PKR 56,000, per semester PKR 28,000
+  Doctor of Physical Therapy (DPT): admission PKR 20,000, annual PKR 72,000, per semester PKR 36,000
+  BS Radiography & Imaging Technology: admission PKR 18,000, annual PKR 58,000, per semester PKR 29,000
+--- Department of English and Foreign Languages ---
+  BS English: admission PKR 12,000, annual PKR 38,000, per semester PKR 19,000
+  MPhil (Linguistics): admission PKR 16,000, annual PKR 50,000, per semester PKR 25,000
+--- Department of Islamic and Arabic Studies ---
+  BS in Islamic Studies: admission PKR 10,000, annual PKR 32,000, per semester PKR 16,000
+  MPhil in Islamic Studies: admission PKR 16,000, annual PKR 48,000, per semester PKR 24,000
+  MPhil in Arabic Studies: admission PKR 20,000, annual PKR 62,000, per semester PKR 31,000
+  PhD in Islamic Studies: admission PKR 20,000, annual PKR 62,000, per semester PKR 31,000
+--- Department of Pashto ---
+  BS in Pashto: admission PKR 10,000, annual PKR 32,000, per semester PKR 16,000
+--- Department of Law & Shari'a ---
+  BA LL.B (Law & Sharia'h): admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  LLB (5 Years) Law & Shariah: admission PKR 18,000, annual PKR 55,000, per semester PKR 27,500
+  LLB (5 Years): admission PKR 18,000, annual PKR 55,000, per semester PKR 27,500
+--- Department of Urdu ---
+  BS in Urdu: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  BS Urdu: admission PKR 10,000, annual PKR 32,000, per semester PKR 16,000
+  MPhil Urdu: admission PKR 15,000, annual PKR 46,000, per semester PKR 23,000
+--- Department of Computer and Software Technology ---
+  BS Computer Science: admission PKR 15,000, annual PKR 46,000, per semester PKR 23,000
+  BS Software Engineering: admission PKR 15,000, annual PKR 48,000, per semester PKR 24,000
+  BS Information Technology: admission PKR 15,000, annual PKR 46,000, per semester PKR 23,000
+  BS Artificial Intelligence: admission PKR 15,000, annual PKR 48,000, per semester PKR 24,000
+  BS Data Science: admission PKR 15,000, annual PKR 48,000, per semester PKR 24,000
+  MS Computer Science: admission PKR 18,000, annual PKR 58,000, per semester PKR 29,000
+  PhD in Computer Science: admission PKR 20,000, annual PKR 65,000, per semester PKR 32,500
+--- Department of Mathematics and Statistics ---
+  BS Mathematics: admission PKR 12,000, annual PKR 40,000, per semester PKR 20,000
+  BS Statistics: admission PKR 12,000, annual PKR 40,000, per semester PKR 20,000
+  MPhil Mathematics: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  Phd Mathematics: admission PKR 20,000, annual PKR 62,000, per semester PKR 31,000
+--- Department of Geology ---
+  BS Geology: admission PKR 14,000, annual PKR 44,000, per semester PKR 22,000
+--- Department of Environmental Sciences ---
+  BS Environmental Sciences (04 Year): admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  BS Disaster Preparedness and Climate Change: 4 Years: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  MS/MPhil Environmental Sciences: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  PhD Environmental Sciences: admission PKR 20,000, annual PKR 62,000, per semester PKR 31,000
+--- Department of Chemistry ---
+  BS in Chemistry: admission PKR 14,000, annual PKR 44,000, per semester PKR 22,000
+  Master of Philosophy in Chemistry: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+--- Department of Zoology ---
+  BS Zoology: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  MSc in Zoology: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+--- Department of Agricultural Sciences and Forestry ---
+  BS Forestry: admission PKR 15,000, annual PKR 50,000, per semester PKR 25,000
+  M.Phil. Forestry: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  BS Agriculture: admission PKR 15,000, annual PKR 50,000, per semester PKR 25,000
+--- Department of Botany ---
+  BS in Botany: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  MPhil in Botany: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  PhD in Botany: admission PKR 20,000, annual PKR 62,000, per semester PKR 31,000
+--- Department of Biotechnology, Genetics, Forensic and Microbiology ---
+  BS Biotechnology: admission PKR 15,000, annual PKR 48,000, per semester PKR 24,000
+  BS Microbiology: admission PKR 15,000, annual PKR 46,000, per semester PKR 23,000
+  BS Genetics: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  BS Forensic Sciences: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  MPhil in Biotechnology: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  MPhil in Microbiology: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  PhD in Biotechnology: admission PKR 20,000, annual PKR 62,000, per semester PKR 31,000
+  PhD in Microbiology: admission PKR 20,000, annual PKR 62,000, per semester PKR 31,000
+--- Department of Economics and Development Studies ---
+  BS in Economics: admission PKR 12,000, annual PKR 38,000, per semester PKR 19,000
+  BS in Development Studies: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  MS Economics: admission PKR 17,000, annual PKR 52,000, per semester PKR 26,000
+--- Department of Tourism and Hospitality ---
+  BS Tourism and Hospitality: admission PKR 12,000, annual PKR 40,000, per semester PKR 20,000
+  BS Culinary Arts: admission PKR 14,000, annual PKR 44,000, per semester PKR 22,000
+--- Department of Management and Commerce ---
+  Bachelor of Business Administration (Hons): admission PKR 15,000, annual PKR 45,000, per semester PKR 22,500
+  BS Digital Marketing: admission PKR 14,000, annual PKR 44,000, per semester PKR 22,000
+  BS Business Analytics: admission PKR 14,000, annual PKR 44,000, per semester PKR 22,000
+  BS Accounting and Finance: admission PKR 14,000, annual PKR 44,000, per semester PKR 22,000
+  BS Islamic Banking and Finance: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  Master of Business Administration (MBA) for Business Stream -35 credit hours: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  Executive Master of Business Administration (EMBA) for Non-Business Stream - 65 Credit Hours: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  Executive Master of Business Administration (EMBA) for Business Stream -35 credit hours: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  Master of Business Administration (MBA) for Non-Business Stream - 65 Credit Hours: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  MS in Management Sciences: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  PhD in Management Sciences: admission PKR 20,000, annual PKR 62,000, per semester PKR 31,000
+  MBA (Business Stream): admission PKR 18,000, annual PKR 56,000, per semester PKR 28,000
+--- Department of Pakistan Studies ---
+  BS in Pakistan Studies: admission PKR 11,000, annual PKR 36,000, per semester PKR 18,000
+--- Department of Media and Communication Studies ---
+  BS Media & Communication Studies: admission PKR 13,000, annual PKR 42,000, per semester PKR 21,000
+  MS in Media & Communication Studies: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+--- Department of Social and Gender Studies ---
+  BS Sociology: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  BS Criminology: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  Master of Philosophy in Sociology: admission PKR 18,000, annual PKR 54,000, per semester PKR 27,000
+  PhD in Sociology: admission PKR 20,000, annual PKR 62,000, per semester PKR 31,000
+  BS Social & Gender Studies: admission PKR 12,000, annual PKR 38,000, per semester PKR 19,000
+--- Department of Psychological Studies ---
+  BS in Psychology: admission PKR 12,000, annual PKR 40,000, per semester PKR 20,000
+--- Department of Education and Staff Training ---
+  B.Ed (Hons): admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  ADE (2-Year): admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  MPhil (Education): admission PKR 12,000, annual PKR 38,000, per semester PKR 19,000
+  PhD in Education: admission PKR 16,000, annual PKR 50,000, per semester PKR 25,000
+--- Hunerkada (Center of Excellence for Art & Culture) ---
+  Bachelor of Fine Arts (BFA) 4-Year Degree Programme: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  Bachelor of Design (BDes) 4-Year Degree Programme: admission PKR 12,000, annual PKR 42,000, per semester PKR 21,000
+  BS Fine Arts: admission PKR 14,000, annual PKR 48,000, per semester PKR 24,000
+  BS Performing Arts: admission PKR 14,000, annual PKR 46,000, per semester PKR 23,000

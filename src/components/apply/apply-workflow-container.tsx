@@ -18,6 +18,8 @@ import {
   Printer,
   Copy,
   Info,
+  Search,
+  X,
 } from "lucide-react";
 import {
   DEGREE_PROGRAMS,
@@ -46,6 +48,7 @@ export function ApplyWorkflowContainer({ initialProgramId }: { initialProgramId?
   const [receiptPreview, setReceiptPreview] = React.useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [formErrors, setFormErrors] = React.useState<Record<string, string>>({});
+  const [programQuery, setProgramQuery] = React.useState("");
 
   // Calculate percentages directly from form values (avoiding setState in effect)
   const computedHsscPercentage = React.useMemo(() => {
@@ -188,6 +191,19 @@ export function ApplyWorkflowContainer({ initialProgramId }: { initialProgramId?
     (p) => p.id === formData.secondChoiceProgramId
   );
 
+  const normalizedProgramQuery = programQuery.trim().toLowerCase();
+  const filteredDegreePrograms = React.useMemo(
+    () =>
+      DEGREE_PROGRAMS.filter(
+        (prog) =>
+          !normalizedProgramQuery ||
+          `${prog.name} ${prog.code} ${prog.faculty} ${prog.level}`
+            .toLowerCase()
+            .includes(normalizedProgramQuery)
+      ),
+    [normalizedProgramQuery]
+  );
+
   return (
     <div className="w-full">
       {/* Editorial Header Banner - Clean, properly spaced below fixed header */}
@@ -200,8 +216,17 @@ export function ApplyWorkflowContainer({ initialProgramId }: { initialProgramId?
                 Directorate of Admissions
               </div>
               <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight text-white">
-                Online Admission Application
+                Admissions
               </h1>
+              {(currentStep === 1 || currentStep === 6) && (
+                <Link
+                  href="/admission-process"
+                  className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-[#b9d2bd] transition-colors hover:text-white"
+                >
+                  Admission process
+                  <ArrowRight aria-hidden="true" size={13} />
+                </Link>
+              )}
             </div>
 
             <div className="self-start sm:self-center border border-white/15 bg-white/5 px-3 py-1.5 text-xs shrink-0">
@@ -320,7 +345,8 @@ export function ApplyWorkflowContainer({ initialProgramId }: { initialProgramId?
                   </label>
                   {formData.applicantPhotoName && (
                     <span className="text-xs text-emerald-700 font-medium truncate max-w-xs">
-                      ✓ {formData.applicantPhotoName}
+                      <CheckCircle2 aria-hidden="true" className="mr-1 inline h-3 w-3" />
+                      {formData.applicantPhotoName}
                     </span>
                   )}
                 </div>
@@ -932,11 +958,42 @@ export function ApplyWorkflowContainer({ initialProgramId }: { initialProgramId?
 
             {/* Primary Program Selection */}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-brand mb-2">
-                1st Preference Program (Primary Choice) <span className="text-brand">*</span>
-              </label>
+              <div className="mb-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <label htmlFor="program-search" className="block text-xs font-semibold uppercase tracking-wider text-brand">
+                  1st Preference Program (Primary Choice) <span className="text-brand">*</span>
+                </label>
+                <div className="relative w-full sm:max-w-xs">
+                  <Search
+                    aria-hidden="true"
+                    size={15}
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  />
+                  <input
+                    id="program-search"
+                    type="search"
+                    value={programQuery}
+                    onChange={(e) => setProgramQuery(e.target.value)}
+                    placeholder="Search program, code or faculty"
+                    className="w-full border border-gray-300 bg-white py-2 pl-9 pr-9 text-sm outline-none transition-colors placeholder:text-gray-400 focus:border-brand"
+                  />
+                  {programQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setProgramQuery("")}
+                      aria-label="Clear program search"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-gray-500 transition-colors hover:text-brand"
+                    >
+                      <X aria-hidden="true" size={15} />
+                    </button>
+                  )}
+                </div>
+              </div>
+              <p className="mb-3 text-[11px] font-light text-gray-500">
+                Showing {filteredDegreePrograms.length} of {DEGREE_PROGRAMS.length} programs
+                {normalizedProgramQuery ? ` matching “${programQuery.trim()}”` : ""}
+              </p>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                {DEGREE_PROGRAMS.map((prog) => {
+                {filteredDegreePrograms.map((prog) => {
                   const isSelected = formData.firstChoiceProgramId === prog.id;
 
                   return (
@@ -974,6 +1031,19 @@ export function ApplyWorkflowContainer({ initialProgramId }: { initialProgramId?
                     </div>
                   );
                 })}
+                {filteredDegreePrograms.length === 0 && (
+                  <div className="md:col-span-2 lg:col-span-3 border border-dashed border-gray-300 bg-[#fafaf8] p-6 text-sm text-gray-600">
+                    No programs match “{programQuery.trim()}”. Try another keyword or{" "}
+                    <button
+                      type="button"
+                      onClick={() => setProgramQuery("")}
+                      className="font-medium text-brand underline underline-offset-4"
+                    >
+                      clear the search
+                    </button>
+                    .
+                  </div>
+                )}
               </div>
             </div>
 
@@ -1241,7 +1311,8 @@ export function ApplyWorkflowContainer({ initialProgramId }: { initialProgramId?
                         />
                       </div>
                       <div className="text-xs text-emerald-700 font-medium">
-                        ✓ {formData.feeReceiptFileName}
+                        <CheckCircle2 aria-hidden="true" className="mr-1 inline h-3 w-3" />
+                        {formData.feeReceiptFileName}
                       </div>
                       <label className="cursor-pointer inline-flex items-center gap-1.5 border border-gray-300 bg-white px-3 py-1 text-xs text-charcoal hover:border-brand">
                         Replace Screenshot

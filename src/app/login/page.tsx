@@ -42,18 +42,18 @@ export default function PortalLoginPage() {
   };
 
   return (
-    <main className="min-h-screen bg-paper px-5 py-16 sm:px-8 lg:px-12">
-      <div className="mx-auto max-w-5xl">
+    <main className="page-header-space min-h-screen bg-paper px-5 pb-16 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-4xl">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand">
           Role-based access · Phase 1 demo
         </p>
-        <h1 className="mt-3 text-4xl font-semibold text-charcoal md:text-5xl">Portal login</h1>
-        <p className="mt-4 max-w-2xl leading-7 text-ink-soft">
+        <h1 className="mt-2 text-3xl font-semibold text-charcoal md:text-4xl">Portal login</h1>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-ink-soft">
           This is a design demonstration only — it does not authenticate against university
           systems. Choose a role to preview the portal dashboard.
         </p>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_1.1fr]">
+        <div className="mt-8 grid gap-5 lg:grid-cols-[1fr_1.1fr]">
           <div className="space-y-3">
             {ROLES.map((item) => (
               <button
@@ -61,7 +61,7 @@ export default function PortalLoginPage() {
                 type="button"
                 onClick={() => chooseRole(item.id)}
                 aria-pressed={role === item.id}
-                className={`flex w-full items-start gap-4 rounded-lg border p-5 text-left transition-colors ${
+                className={`flex w-full items-start gap-3 rounded-lg border p-4 text-left transition-colors ${
                   role === item.id
                     ? "border-brand bg-brand/5"
                     : "border-line bg-white hover:border-brand"
@@ -78,13 +78,13 @@ export default function PortalLoginPage() {
             ))}
           </div>
 
-          <div className="rounded-lg border border-line bg-white p-6 sm:p-8">
+          <div className="rounded-lg border border-line bg-white p-5 sm:p-7">
             {signedIn ? (
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-green">
                   Demo session active
                 </p>
-                <h2 className="mt-3 text-2xl font-semibold text-charcoal">
+                <h2 className="mt-3 text-xl font-semibold text-charcoal">
                   {selectedRole.title} dashboard
                 </h2>
                 <p className="mt-3 leading-7 text-ink-soft">
@@ -94,14 +94,14 @@ export default function PortalLoginPage() {
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
                     href="/decision-desk"
-                    className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-medium text-white hover:bg-brand-hover"
+                    className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-hover"
                   >
                     Open Decision Desk <ArrowRight aria-hidden="true" size={16} />
                   </Link>
                   <button
                     type="button"
                     onClick={() => setSignedIn(false)}
-                    className="rounded-lg border border-line px-5 py-3 text-sm font-medium text-charcoal hover:border-brand hover:text-brand"
+                    className="rounded-lg border border-line px-5 py-2.5 text-sm font-medium text-charcoal hover:border-brand hover:text-brand"
                   >
                     Sign out
                   </button>
@@ -114,14 +114,14 @@ export default function PortalLoginPage() {
                   setSignedIn(true);
                 }}
               >
-                <h2 className="text-2xl font-semibold text-charcoal">Sign in to the portal</h2>
+                <h2 className="text-xl font-semibold text-charcoal">Sign in to the portal</h2>
                 <label className="mt-6 block text-sm font-medium text-charcoal">
                   Email
                   <input
                     type="email"
                     value={email}
                     onChange={(event) => setEmail(event.target.value)}
-                    className="mt-2 w-full rounded-lg border border-line bg-white px-4 py-3 font-normal outline-none focus:border-brand"
+                    className="mt-2 w-full rounded-lg border border-line bg-white px-4 py-2.5 font-normal outline-none focus:border-brand"
                   />
                 </label>
                 <label className="mt-4 block text-sm font-medium text-charcoal">
@@ -130,12 +130,12 @@ export default function PortalLoginPage() {
                     type="password"
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
-                    className="mt-2 w-full rounded-lg border border-line bg-white px-4 py-3 font-normal outline-none focus:border-brand"
+                    className="mt-2 w-full rounded-lg border border-line bg-white px-4 py-2.5 font-normal outline-none focus:border-brand"
                   />
                 </label>
                 <button
                   type="submit"
-                  className="mt-6 inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
+                  className="mt-6 inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-hover"
                 >
                   <LockKeyhole aria-hidden="true" size={16} /> Sign in (demo)
                 </button>
@@ -149,7 +149,7 @@ export default function PortalLoginPage() {
 
         <Link
           href="/"
-          className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline"
+          className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline"
         >
           <ArrowLeft aria-hidden="true" size={16} /> Back to public portal
         </Link>

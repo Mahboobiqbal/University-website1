@@ -22,7 +22,6 @@ export const QuickAccessSection = () => {
             "Open the portals, offices and campus resources students use most often."
           )}
           action={{ label: t(language, "All services"), href: "/quick-links" }}
-          actionClassName="glass-button-outline border-brand/30"
           className="mb-10 lg:mb-14"
         />
         <motion.div
@@ -35,29 +34,32 @@ export const QuickAccessSection = () => {
             <Link
               key={tile.label}
               href={tile.href}
-              className="surface-card card-hover group flex items-center gap-4 p-4"
+              className="group overflow-hidden rounded-[var(--radius-card)] border border-line/70 bg-white shadow-soft transition duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-lift"
             >
-              <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-[14px] border border-line bg-paper">
+              <span className="relative block aspect-[16/9] overflow-hidden bg-paper">
                 <Image
                   src={tile.image}
                   alt=""
                   fill
                   className={
                     tile.label === "ORIC"
-                      ? "object-contain p-2"
-                      : "object-cover"
+                      ? "object-contain p-8"
+                      : "object-cover transition-transform duration-700 group-hover:scale-105"
                   }
-                  sizes="56px"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
               </span>
-              <span className="min-w-0 flex-1 text-sm font-semibold leading-snug text-charcoal transition-colors group-hover:text-brand">
-                {t(language, tile.label)}
+              <span className="flex items-center justify-between gap-3 px-5 py-4">
+                <span className="text-sm font-semibold leading-snug text-charcoal transition-colors group-hover:text-brand">
+                  {t(language, tile.label)}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-ink-soft transition-colors group-hover:border-brand group-hover:bg-brand group-hover:text-white"
+                >
+                  <ArrowUpRight size={15} />
+                </span>
               </span>
-              <ArrowUpRight
-                aria-hidden="true"
-                size={16}
-                className="shrink-0 text-ink-soft transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
-              />
             </Link>
           ))}
         </motion.div>

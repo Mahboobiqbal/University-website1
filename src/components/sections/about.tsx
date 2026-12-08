@@ -3,7 +3,7 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { ArrowRight, BookOpen, Building2, GraduationCap } from "lucide-react";
+import { ArrowRight, BookOpen, GraduationCap } from "lucide-react";
 import { ABOUT } from "@/data/home";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -23,7 +23,7 @@ export const AboutSection = () => {
           className="relative w-full"
         >
           <div className="grid grid-cols-2 gap-3">
-            <div className="relative mt-8 aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] border border-line/70 shadow-soft">
+            <div className="relative aspect-[2/3] overflow-hidden rounded-[var(--radius-card)] border border-line/70 shadow-soft">
               <Image src="/au-demo/about-1.jpg" alt={t(language, "University of Swat campus")} fill className="object-cover" sizes="(max-width: 1024px) 50vw, 25vw" />
             </div>
             <div className="space-y-3">
@@ -40,9 +40,9 @@ export const AboutSection = () => {
             <div className="relative h-14 w-14 shrink-0">
               <Image src="/uos_logo.png" alt={t(language, "University of Swat Logo")} fill className="object-contain" sizes="56px" />
             </div>
-            <div className="text-center">
-              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">* 2010 EST *</div>
-              <div className="text-sm font-medium text-charcoal">{t(language, "Years of Quality Education")}</div>
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Est. 2010</div>
+              <div className="text-sm font-medium text-charcoal">{t(language, "Charbagh, Swat")}</div>
             </div>
           </div>
         </motion.div>
@@ -62,8 +62,8 @@ export const AboutSection = () => {
           />
 
           <div className="space-y-5">
-            <div className="group flex gap-4 border-b border-gray-100 pb-5">
-              <span className="icon-tile icon-tile-soft transition-colors group-hover:bg-brand group-hover:text-white">
+            <div className="flex gap-4 border-b border-gray-100 pb-5">
+              <span className="icon-tile icon-tile-soft">
                 <GraduationCap size={22} />
               </span>
               <div>
@@ -71,17 +71,8 @@ export const AboutSection = () => {
                 <p className="mt-1 text-sm leading-relaxed text-ink-soft">{t(language, "University of Swat empowers you with quality education, practical skills, and a supportive academic community.")}</p>
               </div>
             </div>
-            <div className="group flex gap-4 border-b border-gray-100 pb-5">
-              <span className="icon-tile icon-tile-soft transition-colors group-hover:bg-brand group-hover:text-white">
-                <Building2 size={22} />
-              </span>
-              <div>
-                <h3 className="text-h4 font-semibold text-charcoal">{t(language, "Growth and Recognition")}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-ink-soft">{t(language, "From its establishment in 2010, the university has grown into a leading public-sector institution serving Swat and beyond.")}</p>
-              </div>
-            </div>
-            <div className="group flex gap-4 pb-1">
-              <span className="icon-tile icon-tile-soft transition-colors group-hover:bg-brand group-hover:text-white">
+            <div className="flex gap-4 pb-1">
+              <span className="icon-tile icon-tile-soft">
                 <BookOpen size={22} />
               </span>
               <div>

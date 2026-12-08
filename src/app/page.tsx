@@ -24,18 +24,18 @@ export default function HomePage() {
   return (
     <div className="home-page relative">
       <Hero />
+      <ProgramsSection />
+      <DepartmentsSection />
       <AboutSection />
       <WhyChooseSection />
-      <ProgramsSection />
-      <ResearchSection />
-      <StatsSection />
-      <DepartmentsSection />
+      <VCMessageSection />
       <HistoryTeaserSection />
+      <StatsSection />
+      <ResearchSection />
       <EventsSection />
       <AdmissionsCtaSection />
       <UniversityGuideMapSection />
       <NewsSection />
-      <VCMessageSection />
       <TabsList />
       <QuickAccessSection />
       <GallerySection />

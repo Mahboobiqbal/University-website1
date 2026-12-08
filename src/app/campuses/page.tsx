@@ -12,22 +12,23 @@ export const metadata = {
 const campuses = [
   {
     id: "main-campus",
-    name: "Main Campus, Charbagh",
+    slug: "main",
+    name: "Main Campus",
     category: "Main campus",
+    location: "Charbagh, Swat, Khyber Pakhtunkhwa",
     description:
-      "The main academic campus and administrative offices of the University of Swat are located in Charbagh, Swat.",
-    image: "/class-picture.jpg",
-    href: "/campuses/main-campus",
+      "The primary academic and administrative campus, home to the major faculties, teaching blocks, libraries, examinations, ORIC and student services.",
+    image: "/uos/campus-main.jpg",
   },
   {
     id: "women-campus",
+    slug: "women",
     name: "Women Campus",
     category: "Constituent campus",
+    location: "Swat, Khyber Pakhtunkhwa",
     description:
-      "The Women Campus brings academic opportunities closer to women students in Swat. Check the university's official updates for current programs and facilities.",
-    image:
-      "/uos/campus-detail.jpg",
-    href: "/campuses/women-campus",
+      "A dedicated campus offering academic programs, campus services and support for women students of the Swat Valley.",
+    image: "/uos/offices/women-campus.jpg",
   },
 ];
 
@@ -48,42 +49,40 @@ export default function CampusesPage() {
             information about each location.
           </p>
         </div>
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+
+        <div className="grid gap-6 md:grid-cols-2">
           {campuses.map((campus) => (
             <article
               id={campus.id}
-              key={campus.name}
-              className="group overflow-hidden border border-gray-200 bg-white transition-all duration-300 hover:border-brand hover:shadow-[0_14px_36px_rgba(35,54,35,0.1)]"
+              key={campus.id}
+              className="group flex flex-col overflow-hidden border border-gray-200 bg-white transition-all duration-300 hover:border-brand hover:shadow-[0_14px_36px_rgba(35,54,35,0.1)]"
             >
-              <div className="relative h-56 overflow-hidden bg-[#233623]">
+              <div className="relative aspect-[16/10] overflow-hidden bg-[#233623]">
                 <Image
                   src={campus.image}
                   alt={campus.name}
                   fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#17231d]/70 to-transparent" />
-                <span className="absolute bottom-4 left-5 text-xs font-semibold uppercase tracking-[0.15em] text-white">
+                <span className="absolute left-4 top-4 bg-brand px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">
                   {campus.category}
                 </span>
               </div>
-              <div className="p-6">
+              <div className="flex flex-1 flex-col p-6">
                 <h2 className="text-xl font-medium text-charcoal">{campus.name}</h2>
-                <p className="mt-3 min-h-16 text-sm leading-relaxed text-gray-600">
+                <p className="mt-2 flex items-center gap-2 text-sm text-gray-500">
+                  <MapPin aria-hidden="true" size={15} className="shrink-0 text-brand" />
+                  {campus.location}
+                </p>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-gray-600">
                   {campus.description}
                 </p>
-                {campus.name === "Main Campus, Charbagh" && (
-                  <p className="mt-4 flex items-center gap-2 text-sm text-gray-500">
-                    <MapPin aria-hidden="true" size={16} className="text-brand" />
-                    Charbagh, Swat, Khyber Pakhtunkhwa
-                  </p>
-                )}
                 <Link
-                  href={campus.href}
+                  href={`/campuses/${campus.slug}`}
                   className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-brand transition-colors hover:text-brand-hover"
                 >
-                  Official campus information
+                  Explore campus
                   <ArrowUpRight aria-hidden="true" size={16} />
                 </Link>
               </div>

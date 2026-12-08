@@ -10,7 +10,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { LanguageProvider } from "@/components/providers/language-provider";
-import { Chatbot } from "@/components/chat/chatbot";
+import { ChatbotLoader } from "@/components/chat/chatbot-loader";
 import { ColorSwitcher } from "@/components/ui/color-switcher";
 import { CommandPalette } from "@/components/search/command-palette";
 import { SearchHighlight } from "@/components/search/search-highlight";
@@ -88,7 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
-          <Chatbot />
+          <ChatbotLoader />
           <ColorSwitcher />
           <CommandPalette />
           {/* useSearchParams needs a Suspense boundary on prerendered routes */}

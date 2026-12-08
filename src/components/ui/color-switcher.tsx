@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Palette, X, Pencil, Trash2, Plus, Check, Contrast as ContrastIcon } from "lucide-react";
+import { X, Pencil, Trash2, Plus, Check, Contrast as ContrastIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
@@ -138,42 +138,21 @@ export const ColorSwitcher = () => {
     setTheme(id);
   };
 
-  const handleContrast = () => {
-    const next = !highContrast;
-    setContrast(next);
-  };
-
   return (
     <>
-      <div className="fixed right-0 top-[26%] z-[60] max-sm:top-auto max-sm:bottom-24">
-        <button
-          type="button"
-          onClick={() => setOpen((value) => !value)}
-          aria-label={t(language, "Change colour theme")}
-          aria-expanded={open}
-          aria-controls="theme-switcher-panel"
-          className="group relative flex h-12 w-12 items-center justify-center rounded-l-xl bg-brand text-white shadow-[0_10px_30px_rgba(0,0,0,0.25)] transition-transform duration-300 hover:-translate-x-0.5 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-        >
-          <Palette
-            aria-hidden="true"
-            size={20}
-            className="transition-transform duration-500 group-hover:rotate-12"
-          />
-        </button>
-
-        <div
-          id="theme-switcher-panel"
-          role="dialog"
-          aria-modal="false"
-          aria-hidden={!open}
-          aria-label={t(language, "Appearance settings")}
-          className={cn(
-            "absolute right-[3.25rem] top-0 max-h-[min(44rem,calc(100vh-2rem))] w-[22rem] overflow-y-auto rounded-2xl border border-gray-200 bg-white shadow-2xl transition-all duration-300 max-sm:top-auto max-sm:bottom-0",
-            open
-              ? "visible translate-x-0 opacity-100"
-              : "pointer-events-none invisible translate-x-3 opacity-0"
-          )}
-        >
+      <div
+        id="theme-switcher-panel"
+        role="dialog"
+        aria-modal="false"
+        aria-hidden={!open}
+        aria-label={t(language, "Appearance settings")}
+        className={cn(
+          "fixed right-4 top-24 z-[70] max-h-[min(44rem,calc(100vh-7rem))] w-[22rem] overflow-y-auto rounded-2xl border border-gray-200 bg-white shadow-2xl transition-all duration-300 max-sm:right-3 max-sm:top-auto max-sm:bottom-4 max-sm:w-[min(22rem,calc(100vw-1.5rem))]",
+          open
+            ? "visible translate-y-0 opacity-100"
+            : "pointer-events-none invisible translate-y-2 opacity-0"
+        )}
+      >
           <div className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-100 bg-white/95 px-5 py-4 backdrop-blur">
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gray-400">
@@ -199,7 +178,57 @@ export const ColorSwitcher = () => {
           </div>
 
           <div className="space-y-5 px-5 py-5">
-            <div className="grid grid-cols-2 gap-2.5">
+            <div>
+              <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-gray-400">
+                {t(language, "Mode")}
+              </p>
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setContrast(false)}
+                  aria-pressed={!highContrast}
+                  className={cn(
+                    "flex items-center gap-3 rounded-xl border px-3 py-3 text-left transition-colors",
+                    !highContrast
+                      ? "border-brand bg-brand/[0.06] shadow-sm"
+                      : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
+                  )}
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700">
+                    <span className="h-4 w-4 rounded-full border border-gray-300 bg-white" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-gray-900">{t(language, "Default")}</span>
+                    <span className="block text-[11px] text-gray-500">{t(language, "Light")}</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setContrast(true)}
+                  aria-pressed={highContrast}
+                  className={cn(
+                    "flex items-center gap-3 rounded-xl border px-3 py-3 text-left transition-colors",
+                    highContrast
+                      ? "border-brand bg-brand/[0.06] shadow-sm"
+                      : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
+                  )}
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1a1a1a] text-white">
+                    <ContrastIcon aria-hidden="true" size={16} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-gray-900">{t(language, "High contrast")}</span>
+                    <span className="block text-[11px] text-gray-500">{t(language, "Dark")}</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-gray-400">
+                {t(language, "Themes")}
+              </p>
+              <div className="grid grid-cols-2 gap-2.5">
               {allThemes.map((option) => {
                 const selected = theme === option.id;
                 return (
@@ -277,41 +306,6 @@ export const ColorSwitcher = () => {
             >
               <Plus aria-hidden="true" size={16} />
               {t(language, "Create custom theme")}
-            </button>
-
-            <button
-              type="button"
-              onClick={handleContrast}
-              aria-pressed={highContrast}
-              className={cn(
-                "flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm transition-colors",
-                highContrast
-                  ? "border-brand bg-brand/[0.06] text-gray-900"
-                  : "border-gray-200 text-gray-700 hover:border-gray-300"
-              )}
-            >
-              <span className="flex items-center gap-2.5">
-                <ContrastIcon aria-hidden="true" size={16} className={highContrast ? "text-brand" : "text-gray-400"} />
-                <span>
-                  <span className="block font-medium">{t(language, "High contrast")}</span>
-                  <span className="block text-[11px] text-gray-500">
-                    {t(language, "Dark surfaces, light text")}
-                  </span>
-                </span>
-              </span>
-              <span
-                className={cn(
-                  "relative h-5 w-9 rounded-full transition-colors",
-                  highContrast ? "bg-brand" : "bg-gray-200"
-                )}
-              >
-                <span
-                  className={cn(
-                    "absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform",
-                    highContrast ? "translate-x-4" : "translate-x-0.5"
-                  )}
-                />
-              </span>
             </button>
 
             <p className="text-center text-[11px] leading-relaxed text-gray-400">

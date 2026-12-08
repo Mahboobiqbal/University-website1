@@ -13,7 +13,6 @@ import {
   Globe,
   UserRound,
   ChevronDown,
-  Contrast,
   Palette,
   GraduationCap,
   ArrowRight,
@@ -29,7 +28,6 @@ import {
   THEME_PANEL_EVENT,
   readStoredContrast,
   readStoredTheme,
-  setContrast,
   subscribeToTheme,
   type ThemeId,
 } from "@/lib/theme";
@@ -230,9 +228,8 @@ export const Header = () => {
         ref={headerRef}
         data-nav-root
         className={cn(
-          "header-main fixed inset-x-0 top-0 z-50 transition-shadow duration-500 ease-out",
-          atHeroTop ? "text-white" : "text-charcoal",
-          !atHeroTop && !highContrast && "shadow-lg"
+          "header-main fixed inset-x-0 top-0 z-50",
+          atHeroTop ? "text-white" : "text-charcoal"
         )}
       >
         <div
@@ -294,7 +291,7 @@ export const Header = () => {
           <div className="flex min-w-0 flex-1 flex-col">
             <div
               className={cn(
-                "hidden h-[58px] shrink-0 items-center justify-end gap-3 border-b px-6 transition-colors duration-500 xl:flex 2xl:px-8",
+                "hidden h-[58px] shrink-0 items-center justify-end gap-3 px-6 transition-colors duration-500 xl:flex 2xl:px-8",
                 atHeroTop ? "border-white/20" : "border-gray-200"
               )}
             >
@@ -328,18 +325,6 @@ export const Header = () => {
                   <span className="hidden text-[13px] 2xl:inline">
                     {THEMES.find((option) => option.id === theme)?.name ?? "Theme"}
                   </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setContrast(!highContrast)}
-                  aria-label={t(language, "Toggle high contrast mode")}
-                  aria-pressed={highContrast}
-                  className={cn(
-                    "inline-flex items-center justify-center rounded-md px-1.5 py-1 transition-colors duration-200 hover:text-brand",
-                    highContrast ? "text-brand" : atHeroTop ? "text-white/90" : "text-charcoal"
-                  )}
-                >
-                  <Contrast size={17} strokeWidth={ICON_STROKE} />
                 </button>
               </div>
             </div>
@@ -728,13 +713,11 @@ export const Header = () => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setContrast(!highContrast)}
-                    aria-pressed={highContrast}
-                    aria-label={t(language, "Toggle high contrast mode")}
+                    onClick={() => { setMobileOpen(false); window.dispatchEvent(new CustomEvent(THEME_PANEL_EVENT)); }}
                     className="inline-flex items-center gap-2 rounded-md border border-gray-200 px-3 py-2 text-sm text-charcoal"
                   >
-                    <Contrast size={ICON_SIZE} strokeWidth={ICON_STROKE} />
-                    {t(language, "High contrast")}
+                    <Palette size={ICON_SIZE} strokeWidth={ICON_STROKE} />
+                    {t(language, "Appearance")}
                   </button>
                   <Link
                     href={NAVIGATION.topBar.actions[0].href}
@@ -786,64 +769,84 @@ const MegaPanel = ({
           href: link.href,
         }))
       : []),
-  ].slice(0, 8);
+  ].slice(0, 12);
+
+  const panelVariants = {
+    hidden: { opacity: 0, y: -10, scale: 0.99 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: 0.22,
+        ease: "easeOut" as const,
+        staggerChildren: 0.02,
+        delayChildren: 0.04,
+      },
+    },
+    exit: { opacity: 0, y: -8, transition: { duration: 0.15 } },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: -4 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.18, ease: "easeOut" as const } },
+  };
 
   return (
     <motion.div
       data-nav-root
-      initial={{ opacity: 0, y: -8 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -8 }}
-      transition={{ duration: 0.2 }}
+      variants={panelVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
       style={{ top: top + 8 }}
-      className="fixed left-1/2 z-40 w-[min(92vw,860px)] -translate-x-1/2"
+      className="fixed left-1/2 z-40 w-[min(94vw,1080px)] -translate-x-1/2"
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
       <div
-        className="nav-scroll overflow-y-auto rounded-xl border border-gray-100 bg-white px-5 py-5 shadow-2xl sm:px-6 sm:py-6"
+        className="nav-scroll overflow-y-auto rounded-xl border border-gray-100 bg-white px-5 py-5 shadow-2xl sm:px-6"
         style={{ maxHeight: `calc(100vh - ${top + 20}px)` }}
       >
-        <div className="grid gap-5 lg:grid-cols-[200px_1fr] lg:gap-6">
-          <div>
+        <div className="grid gap-6 lg:grid-cols-[220px_1fr] lg:gap-8">
+          <motion.div variants={itemVariants} className="lg:border-r lg:border-line lg:pr-8">
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-soft">
               Under the UoS umbrella
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+            <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
               {t(language, content.promo.text)}
             </p>
             <Link
               href={content.promo.href}
               onClick={onNavigate}
-              className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-charcoal underline decoration-brand/60 underline-offset-4 transition-colors hover:text-brand"
+              className="group mt-3 inline-flex items-center gap-1 text-sm font-semibold text-charcoal underline decoration-brand/60 underline-offset-4 transition-colors hover:text-brand"
             >
-              {t(language, content.promo.button)} <ArrowRight size={15} />
+              {t(language, content.promo.button)}
+              <ArrowRight
+                size={15}
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              />
             </Link>
-          </div>
+          </motion.div>
 
-          <ul className="grid gap-x-4 sm:grid-cols-2">
+          <ul className="grid gap-x-6 gap-y-0.5 sm:grid-cols-2 xl:grid-cols-3">
             {rows.map((row, i) => (
-              <li key={`${row.title}-${i}`} className="border-b border-line">
+              <motion.li key={`${row.title}-${i}`} variants={itemVariants}>
                 <Link
                   href={row.href}
                   onClick={onNavigate}
-                  className="group flex min-h-10 items-center gap-2 py-2"
+                  className={cn(
+                    "group flex min-h-9 items-center justify-between gap-2 rounded-md px-2 py-1.5 text-[13px] font-medium text-charcoal transition-colors hover:bg-paper hover:text-brand",
+                    pathname === row.href && "text-brand"
+                  )}
                 >
-                  <span
-                    aria-hidden="true"
-                    className="h-1 w-1 shrink-0 bg-gray-300 transition-colors group-hover:bg-brand"
-                  />
-                  <span
-                    className={`min-w-0 flex-1 text-sm font-semibold text-charcoal transition-colors group-hover:text-brand ${pathname === row.href ? "text-brand" : ""}`}
-                  >
-                    {t(language, row.title)}
-                  </span>
+                  <span className="min-w-0">{t(language, row.title)}</span>
                   <ArrowRight
-                    size={14}
-                    className="shrink-0 text-gray-300 transition-all group-hover:translate-x-1 group-hover:text-brand"
+                    size={13}
+                    className="shrink-0 -translate-x-1 text-brand opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
                   />
                 </Link>
-              </li>
+              </motion.li>
             ))}
           </ul>
         </div>

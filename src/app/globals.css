@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/* Carre (numeric display face) — Freeware, Non-Commercial.
+   Source: https://www.fontspace.com/carre-font-f9002
+   The unicode-range limits it to digits and numeric punctuation so it can be
+   layered in front of any text font without touching letters. */
+@font-face {
+  font-family: "Carre";
+  src: url("/fonts/Carre.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0020, U+0025, U+0028-0029, U+002B-003A, U+00A0;
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
@@ -101,10 +113,14 @@
   /* English typography mirrors Bacha Khan University: Plus Jakarta Sans for
      UI/body, Cormorant Garamond for the italic accent words in headings. */
   --font-sans: var(--font-body), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-body), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  /* Carre is numerals-only (unicode-range in @font-face), so placing it first
+     turns every large number into the display face while letters keep the
+     original typography. */
+  --font-heading: "Carre", var(--font-body), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-cormorant), "Cormorant Garamond", "Playfair Display", Georgia, serif;
-  --font-display: var(--font-source-serif), "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --font-display: "Carre", var(--font-source-serif), "Source Serif 4", "Iowan Old Style", Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-numeric: "Carre", var(--font-heading), ui-sans-serif, system-ui, sans-serif;
   /* Body copy must never render thinner than weight 400 (design spec: no weight-300 text) */
   --font-weight-light: 400;
   /* Elevation — the only two shadows used on raised cards */
@@ -120,7 +136,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    /* `clip` (not `hidden`) so horizontal overflow is contained without
+       creating a scroll container, which would break position: sticky. */
+    overflow-x: clip;
   }
 
   body {
@@ -129,7 +147,7 @@
     font-family: var(--font-sans);
     font-feature-settings: "rlig" 1, "calt" 1;
     text-rendering: optimizeLegibility;
-    overflow-x: hidden;
+    overflow-x: clip;
     position: relative;
     width: 100%;
     font-size: 17px;
@@ -176,6 +194,16 @@
 @keyframes uos-brand-slide-in {
   from { opacity: 0; transform: translateX(-24px); }
   to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes uos-marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-25%); }
+}
+
+@keyframes uos-marquee-right {
+  from { transform: translateX(-25%); }
+  to { transform: translateX(0); }
 }
 
 @layer utilities {
@@ -1156,6 +1184,26 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .marquee-track {
+    animation: uos-marquee-left 90s linear infinite;
+  }
+
+  .marquee-track-reverse {
+    animation: uos-marquee-right 110s linear infinite;
+  }
+
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track,
+    .marquee-track-reverse {
+      animation: none;
+    }
   }
 }
 

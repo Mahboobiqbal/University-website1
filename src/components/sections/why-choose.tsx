@@ -8,7 +8,12 @@ import { useLanguage } from "@/components/providers/language-provider";
 import { t } from "@/lib/i18n";
 
 const ITEM_ICONS = [GraduationCap, FlaskConical, HandCoins, UsersRound];
-const ITEM_TILES = ["icon-tile-brand", "icon-tile-green", "icon-tile-gold", "icon-tile-brand"];
+const ITEM_TILES = [
+  "bg-brand text-white",
+  "bg-green text-white",
+  "bg-gold text-charcoal",
+  "bg-brand text-white",
+];
 
 export function WhyChooseSection() {
   const { language } = useLanguage();
@@ -67,7 +72,7 @@ export function WhyChooseSection() {
                 variants={itemVariants}
                 className="surface-card card-hover flex h-full flex-col p-6"
               >
-                <span className={`icon-tile ${ITEM_TILES[index] ?? "icon-tile-brand"}`}>
+                <span className={`icon-tile shadow-none ${ITEM_TILES[index] ?? "bg-brand text-white"}`}>
                   <Icon aria-hidden="true" size={21} />
                 </span>
                 <h3 className="mt-5 text-lg font-semibold leading-snug text-charcoal">
