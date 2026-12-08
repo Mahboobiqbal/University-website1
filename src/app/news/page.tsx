@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { InnerPageLayout } from "@/components/layout/inner-page-layout";
 import { NEWS } from "@/data/home";
 
@@ -36,40 +36,33 @@ export default function NewsPage() {
           </Link>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {articles.map((article) => (
-            <article
-              key={article.href}
-              className="group flex h-full flex-col overflow-hidden border border-gray-200 transition-all duration-300 hover:border-brand hover:shadow-[0_12px_30px_rgba(35,54,35,0.08)]"
-            >
-              <Link href={article.href} className="relative block h-52 overflow-hidden bg-[#233623]">
+            <article key={article.href}>
+              <Link
+                href={article.href}
+                className="group relative block aspect-square overflow-hidden rounded-xl border border-line/70 bg-green"
+              >
                 <Image
                   src={article.image}
-                  alt=""
+                  alt={article.title}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-              </Link>
-              <div className="flex flex-1 flex-col p-5">
-                <span className="text-xs font-medium uppercase tracking-wider text-brand">
-                  {article.date} {article.month}
-                </span>
-                <h2 className="mt-3 text-lg font-medium leading-snug text-charcoal transition-colors group-hover:text-brand">
-                  <Link href={article.href}>{article.title}</Link>
-                </h2>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-gray-600">
-                  {article.excerpt}
-                </p>
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4">
-                  <Link
-                    href={article.href}
-                    className="inline-flex items-center gap-2 text-sm font-medium text-brand"
-                  >
-                    Read story <ArrowRight aria-hidden="true" size={15} />
-                  </Link>
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/5"
+                />
+                <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4">
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-white/75">
+                    {article.date} {article.month}
+                  </p>
+                  <h2 className="mt-1 line-clamp-2 text-[13px] font-semibold leading-snug text-white sm:text-sm">
+                    {article.title}
+                  </h2>
                 </div>
-              </div>
+              </Link>
             </article>
           ))}
         </div>

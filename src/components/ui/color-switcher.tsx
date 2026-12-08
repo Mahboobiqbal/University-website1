@@ -138,11 +138,6 @@ export const ColorSwitcher = () => {
     setTheme(id);
   };
 
-  const handleContrast = () => {
-    const next = !highContrast;
-    setContrast(next);
-  };
-
   return (
     <>
       <div className="fixed right-0 top-[26%] z-[60] max-sm:top-auto max-sm:bottom-24">
@@ -199,7 +194,57 @@ export const ColorSwitcher = () => {
           </div>
 
           <div className="space-y-5 px-5 py-5">
-            <div className="grid grid-cols-2 gap-2.5">
+            <div>
+              <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-gray-400">
+                {t(language, "Mode")}
+              </p>
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setContrast(false)}
+                  aria-pressed={!highContrast}
+                  className={cn(
+                    "flex items-center gap-3 rounded-xl border px-3 py-3 text-left transition-colors",
+                    !highContrast
+                      ? "border-brand bg-brand/[0.06] shadow-sm"
+                      : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
+                  )}
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700">
+                    <span className="h-4 w-4 rounded-full border border-gray-300 bg-white" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-gray-900">{t(language, "Default")}</span>
+                    <span className="block text-[11px] text-gray-500">{t(language, "Light")}</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setContrast(true)}
+                  aria-pressed={highContrast}
+                  className={cn(
+                    "flex items-center gap-3 rounded-xl border px-3 py-3 text-left transition-colors",
+                    highContrast
+                      ? "border-brand bg-brand/[0.06] shadow-sm"
+                      : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
+                  )}
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1a1a1a] text-white">
+                    <ContrastIcon aria-hidden="true" size={16} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-gray-900">{t(language, "High contrast")}</span>
+                    <span className="block text-[11px] text-gray-500">{t(language, "Dark")}</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <p className="mb-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-gray-400">
+                {t(language, "Themes")}
+              </p>
+              <div className="grid grid-cols-2 gap-2.5">
               {allThemes.map((option) => {
                 const selected = theme === option.id;
                 return (
@@ -279,46 +324,12 @@ export const ColorSwitcher = () => {
               {t(language, "Create custom theme")}
             </button>
 
-            <button
-              type="button"
-              onClick={handleContrast}
-              aria-pressed={highContrast}
-              className={cn(
-                "flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm transition-colors",
-                highContrast
-                  ? "border-brand bg-brand/[0.06] text-gray-900"
-                  : "border-gray-200 text-gray-700 hover:border-gray-300"
-              )}
-            >
-              <span className="flex items-center gap-2.5">
-                <ContrastIcon aria-hidden="true" size={16} className={highContrast ? "text-brand" : "text-gray-400"} />
-                <span>
-                  <span className="block font-medium">{t(language, "High contrast")}</span>
-                  <span className="block text-[11px] text-gray-500">
-                    {t(language, "Dark surfaces, light text")}
-                  </span>
-                </span>
-              </span>
-              <span
-                className={cn(
-                  "relative h-5 w-9 rounded-full transition-colors",
-                  highContrast ? "bg-brand" : "bg-gray-200"
-                )}
-              >
-                <span
-                  className={cn(
-                    "absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform",
-                    highContrast ? "translate-x-4" : "translate-x-0.5"
-                  )}
-                />
-              </span>
-            </button>
-
             <p className="text-center text-[11px] leading-relaxed text-gray-400">
               {t(language, "Saved on this device. Presets can be duplicated and customised.")}
             </p>
           </div>
         </div>
+      </div>
       </div>
 
       {editorOpen && (

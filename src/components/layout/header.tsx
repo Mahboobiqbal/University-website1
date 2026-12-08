@@ -13,7 +13,6 @@ import {
   Globe,
   UserRound,
   ChevronDown,
-  Contrast,
   Palette,
   GraduationCap,
   ArrowRight,
@@ -29,7 +28,6 @@ import {
   THEME_PANEL_EVENT,
   readStoredContrast,
   readStoredTheme,
-  setContrast,
   subscribeToTheme,
   type ThemeId,
 } from "@/lib/theme";
@@ -327,18 +325,6 @@ export const Header = () => {
                   <span className="hidden text-[13px] 2xl:inline">
                     {THEMES.find((option) => option.id === theme)?.name ?? "Theme"}
                   </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setContrast(!highContrast)}
-                  aria-label={t(language, "Toggle high contrast mode")}
-                  aria-pressed={highContrast}
-                  className={cn(
-                    "inline-flex items-center justify-center rounded-md px-1.5 py-1 transition-colors duration-200 hover:text-brand",
-                    highContrast ? "text-brand" : atHeroTop ? "text-white/90" : "text-charcoal"
-                  )}
-                >
-                  <Contrast size={17} strokeWidth={ICON_STROKE} />
                 </button>
               </div>
             </div>
@@ -727,13 +713,11 @@ export const Header = () => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setContrast(!highContrast)}
-                    aria-pressed={highContrast}
-                    aria-label={t(language, "Toggle high contrast mode")}
+                    onClick={() => { setMobileOpen(false); window.dispatchEvent(new CustomEvent(THEME_PANEL_EVENT)); }}
                     className="inline-flex items-center gap-2 rounded-md border border-gray-200 px-3 py-2 text-sm text-charcoal"
                   >
-                    <Contrast size={ICON_SIZE} strokeWidth={ICON_STROKE} />
-                    {t(language, "High contrast")}
+                    <Palette size={ICON_SIZE} strokeWidth={ICON_STROKE} />
+                    {t(language, "Appearance")}
                   </button>
                   <Link
                     href={NAVIGATION.topBar.actions[0].href}
